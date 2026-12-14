@@ -73,7 +73,7 @@ for category in CATEGORIES.values():
         PROJECT_CATEGORIES.setdefault(item['path'], []).append(category)
 def service_path(key): return '/project_type/' + SERVICES[key][1] + '/'
 def project_path(key): return '/projects/' + key + '/'
-LOCAL = {'/', BLOG, EN_BLOG, ABOUT, CONTACT, PROJECT_INDEX, EN_PROJECT_INDEX, *PROJECT_DATA, *PROJECT_REDIRECTS, *CATEGORIES, *(p['path'] for p in POSTS.values()), *(service_path(k) for k in SERVICES), *(project_path(k) for k in PROJECTS)}
+LOCAL = {'/', BLOG, EN_BLOG, ABOUT, CONTACT, *PROJECT_DATA, *PROJECT_REDIRECTS, *CATEGORIES, *(p['path'] for p in POSTS.values()), *(service_path(k) for k in SERVICES), *(project_path(k) for k in PROJECTS)}
 SITE_ASSET = '/assets/'
 ADDRESS = {'@type':'PostalAddress','streetAddress':'המגשימים 20','addressLocality':'פתח תקווה','postalCode':'4934829','postOfficeBoxNumber':'7631','addressCountry':'IL'}
 KNOWS = ['הפקת אירועי חברה','הפקת כנסים מקצועיים וממשלתיים','הפקת כנסים רפואיים','אירועי השקה','נופש חברה בארץ ובחו״ל','עיצוב והקמת ביתנים לתערוכות','ביתני LED','מתקני תצוגה','עיצוב חללים מסחריים ופופ-אפים','הפקת סרטוני תדמית','סרטוני AI לחברות','הפקות וידאו 3D','מיצגי במה ומולטימדיה','Corporate event production','Exhibition booth design','Brand video production']
@@ -176,7 +176,7 @@ def drawer(path):
     en = ''.join(f'<li>{link(cat["name"],url)}</li>' for url,cat in CATEGORIES.items() if cat['lang']=='en')
     return f'''<dialog class="drawer" id="navigation" aria-labelledby="drawer-heading" dir="rtl"><div class="drawer-inner">
 <div class="drawer-top"><p id="drawer-heading">תפריט</p><form method="dialog"><button class="icon-close" type="submit" aria-label="סגירת התפריט"><span aria-hidden="true">×</span></button></form></div>
-<nav aria-label="תפריט ראשי"><div class="drawer-utility">{link('עמוד הבית','/')}{link('פרויקטים',PROJECT_INDEX)}{link('בלוג',BLOG)}{link('אודות',ABOUT)}{link('יצירת קשר',CONTACT)}</div>
+<nav aria-label="תפריט ראשי"><div class="drawer-utility">{link('עמוד הבית','/')}{link('בלוג',BLOG)}{link('אודות',ABOUT)}{link('יצירת קשר',CONTACT)}</div>
 {groups}<details class="drawer-group english-group"><summary><span lang="en">English services</span><span aria-hidden="true"></span></summary><ul lang="en" dir="ltr">{en}</ul></details>
 </nav>
 <div class="drawer-footer">{contact_link('השארת פרטים','menu','button')}{whatsapp_link('menu','button light','וואטסאפ')}{phone_link('menu','button light',PHONE_LABEL)}</div></div></dialog>'''
@@ -198,7 +198,7 @@ def shell(path,title,desc,body,schema=(),lang='he',seo_title='', index=True, soc
         schema.append({'@type':'WebPage','@id':canonical(path)+'#webpage','url':canonical(path),'name':title,'description':desc,'inLanguage':lang,'isPartOf':{'@id':BASE+'/#website'},'about':{'@id':BASE+'/#organization'},'primaryImageOfPage':social_image})
     structured={'@context':'https://schema.org','@graph':[ORGANIZATION,{'@type':'WebSite','@id':BASE+'/#website','name':SITE_TITLE,'alternateName':'B.Y הפקות ותוכן','url':BASE+'/','inLanguage':['he','en'],'publisher':{'@id':BASE+'/#organization'}},*schema]}
     home=path=='/'
-    nav_links=''.join(f'<a href="{href(u)}"'+(' aria-current="page"' if u==path else '')+f'>{e(l)}</a>' for l,u in [('הפקות',category_path('הפקות')),('כנסים',category_path('כנסים-ממשלתיים')),('ביתנים ותערוכות',category_path('ביתנים-ותערוכות')),('תוכן ווידאו',category_path('תוכן-וקריאייטיב')),('פרויקטים',PROJECT_INDEX),('אודות',ABOUT)])
+    nav_links=''.join(f'<a href="{href(u)}"'+(' aria-current="page"' if u==path else '')+f'>{e(l)}</a>' for l,u in [('הפקות',category_path('הפקות')),('כנסים',category_path('כנסים-ממשלתיים')),('ביתנים ותערוכות',category_path('ביתנים-ותערוכות')),('תוכן ווידאו',category_path('תוכן-וקריאייטיב')),('אודות',ABOUT),('יצירת קשר',CONTACT)])
     destination=path_file(path)
     destination.parent.mkdir(parents=True,exist_ok=True)
     destination.write_text(f'''<!doctype html>
@@ -271,6 +271,73 @@ def media_rail(title, cards, modifiers, cta='', anchor=''):
 <div class="rail-track" data-rail-scroll tabindex="0" aria-label="{e(title)}">{cards}</div></section>'''
 
 
+def category_picture(path, fallback=''):
+    cat = CATEGORIES.get(path)
+    if not cat:
+        return fallback
+    return cat['og_image'] or next((p['image'] for p in cat['projects'] if p['image']), '') or fallback
+
+
+def pillar_band(anchor, english, title, desc, parent, items, tone, cols):
+    cards = []
+    for label, slug in items:
+        path = category_path(slug)
+        if slug == '/smart-led/':
+            pic = POSTS['smart-led']['image'] if 'smart-led' in POSTS else ''
+            count = ''
+        else:
+            pic = category_picture(path, category_picture(category_path(parent)))
+            n = len(CATEGORIES.get(path, {}).get('projects', []))
+            count = f'<span class="pc-count">{n} פרויקטים</span>' if n else ''
+        cards.append(f'<a class="pc" href="{href(path)}"><span class="pc-media">{image(pic, label) if pic else ""}</span>'
+                     f'<span class="pc-body"><h3>{e(label)}</h3>{count}<span class="pc-arrow" aria-hidden="true">←</span></span></a>')
+    return (f'<section class="pband {tone}" id="{anchor}" aria-labelledby="{anchor}-t"><div class="wrap">'
+            f'<header class="pband-head"><div><span class="pband-en" lang="en" dir="ltr">{english}</span>'
+            f'<h2 id="{anchor}-t">{e(title)}</h2></div><div class="pband-side"><p>{e(desc)}</p>{link("לכל תחום " + title, category_path(parent), "textlink")}</div></header>'
+            f'<div class="pgrid cols-{cols}">{"".join(cards)}</div></div></section>')
+
+
+def reviews_section():
+    data_file = Path('reviews.json')
+    if not data_file.exists():
+        return '', None
+    data = json.loads(data_file.read_text())
+    reviews = [r for r in data.get('reviews', []) if r.get('text')]
+    if not reviews:
+        return '', None
+    def stars(n):
+        n = round(n or 0)
+        return f'<span class="stars" role="img" aria-label="{n} מתוך 5 כוכבים">' + '★' * n + '<span class="off">' + '★' * (5 - n) + '</span></span>'
+    cards = ''.join(
+        f'<figure class="review"><div class="review-top">{stars(r.get("rating"))}<span class="review-when">{e(r.get("when",""))}</span></div>'
+        f'<blockquote><p>{e(r["text"])}</p></blockquote>'
+        f'<figcaption>' + (f'<img src="{href(r["photo"])}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">' if r.get('photo') else '<span class="avatar" aria-hidden="true">' + e(r.get('author', '?')[:1]) + '</span>')
+        + (f'<a href="{href(r["author_url"])}">{e(r.get("author",""))}</a>' if r.get('author_url') else f'<span>{e(r.get("author",""))}</span>')
+        + '<span class="g-mark" aria-label="ביקורת מ-Google">G</span></figcaption></figure>'
+        for r in reviews)
+    rating, count, url = data.get('rating'), data.get('count'), data.get('url', '')
+    summary = (f'<div class="rv-summary"><strong>{rating:.1f}</strong>{stars(rating)}<span>{count} ביקורות ב-Google</span>'
+               + (link('לכל הביקורות', url, 'textlink') if url else '') + '</div>') if rating else ''
+    html_out = f'''<section class="section wrap reviews" data-rail aria-labelledby="reviews-t">
+<div class="sectionhead"><div><h2 id="reviews-t">מה הלקוחות אומרים</h2></div>{summary}</div>
+<div data-rail-controls hidden class="rail-controls"><button type="button" data-scroll="back" aria-label="הקודם"><span aria-hidden="true">›</span></button><button type="button" data-scroll="forward" aria-label="הבא"><span aria-hidden="true">‹</span></button></div>
+<div class="rail-track review-track" data-rail-scroll tabindex="0" aria-label="ביקורות מ-Google">{cards}</div>
+<p class="rv-source">הביקורות מוצגות מתוך פרופיל B.Y ב-Google Business ומתעדכנות אוטומטית.</p></section>'''
+    return html_out, None
+
+
+def contact_section():
+    if PREVIEW:
+        form = (f'<div class="contact-frame home-frame"><iframe title="טופס יצירת הקשר של B.Y Group" src="{href(LIVE_FORM)}" loading="lazy"></iframe></div>'
+                f'<p class="form-fallback">{link("פתיחת הטופס בחלון מלא", LIVE_FORM, "textlink")}</p>')
+    else:
+        form = form_html('home')
+    return f'''<section class="home-contact" id="contact" aria-labelledby="contact-t"><div class="wrap">
+<div class="hc-info"><h2 id="contact-t">דברו איתנו</h2><p>ספרו לנו על האירוע, הכנס, הביתן או הסרטון שאתם מתכננים.</p>
+<ul class="hc-lines"><li><span>טלפון</span><a href="tel:{TEL}" dir="ltr">{PHONE_LABEL}</a></li><li><span>וואטסאפ</span>{whatsapp_link('home_contact','textlink','כתבו לנו בוואטסאפ')}</li><li><span>כתובת</span><address>המגשימים 20, פתח תקווה</address></li></ul></div>
+<div class="hc-form">{form}</div></div></section>'''
+
+
 def write_home():
     shot=image('/assets/showreel-poster-1280.webp','שואוריל B.Y Group: אירועים, כנסים, ביתנים ותוכן',False,srcset='/assets/showreel-poster-660.webp 660w, /assets/showreel-poster-1280.webp 1280w',sizes='100vw')
     he_projects=sum(1 for p in PROJECT_DATA.values() if p['lang']=='he')
@@ -280,42 +347,23 @@ def write_home():
 <div class="hero-media">{shot}<div class="hero-video" data-video-background="v5xcp3cIclc" aria-hidden="true"></div></div>
 <div class="wrap hero-content"><h1><bdi>B.Y</bdi> הפקות ותוכן</h1><p class="hero-tagline">חברת הפקה שהיא שותפה לדרך</p>
 <p class="hero-intro">{INTRO}</p>
-<div class="actions">{contact_link('דברו איתנו','hero','button')}{link('לכל הפרויקטים',PROJECT_INDEX,'hero-anchor')}</div></div>
+<div class="actions"><a class="button" href="#contact">דברו איתנו</a>{contact_link('להצעת מחיר','hero','hero-anchor')}</div></div>
 <span class="scroll-cue" aria-hidden="true"></span>
 </section><section class="stats" aria-label="B.Y Group במספרים"><ul class="wrap">{stat_html}</ul></section>'''
-    pillars=[
-        ('הפקות','PRODUCTIONS','הפקות','lilly-rise-beyond-2026','אירועי חברה, השקות, כנסים ונופשי עובדים. צוות ההפקה מפתח את הקונספט, בונה את התוכנית ומלווה את האירוע עד הביצוע בשטח.'),
-        ('תוכן וקריאייטיב','CONTENT','תוכן-וקריאייטיב','brand-team-football-video-ai','סרטוני תדמית ומוצר, סרטוני AI ותוכן לבמה. הסטודיו מרכז את התסריט, הצילום, האנימציה והעריכה.'),
-        ('תערוכות ומרכזי מבקרים','EXHIBITIONS','ביתנים-ותערוכות','schneider-electric-exhibition-booth','עיצוב והקמת ביתנים, מתקני תצוגה וחללי מותג בארץ ובחו״ל. מהבריף וההדמיה ועד להתקנה.'),
-    ]
-    blocks=''.join(f'''<article class="service"><a class="service-art" href="{category_path(k)}">{image("/assets/"+art+".webp",label+" - "+PROJECTS[art][0])}
-<div class="service-title"><span class="pillar-label" lang="en" dir="ltr">{english}</span><h3>{e(label)}</h3><p class="pillar-description">{e(desc)}</p><span class="pillar-more" aria-hidden="true">לעמוד {e(label)} ←</span></div></a></article>''' for label,english,k,art,desc in pillars)
-    services=f'<section class="section wrap pillar-section" aria-labelledby="pillars-title"><div class="sectionhead"><div><h2 id="pillars-title">שלושה תחומים, צוות אחד</h2><p>הפקות, תוכן וקריאייטיב, ותערוכות ומרכזי מבקרים.</p></div></div><div class="services">{blocks}</div></section>'
-    cards=[
-        ('תוכן וטכנולוגיה','תוכן-וטכנולוגיה'),('פרסומות וקליפים','פרסומות-וקליפים'),
-        ('עיצוב חללים מסחריים, חנויות ופופ-אפים','חללים-מסחריים-חנויות-ופופ-אפים'),('עיצוב ביתנים לתערוכות','ביתנים-ותערוכות'),
-        ('סרטונים לאירוע חברה','סרטונים-לאירוע-חברה'),('סרטוני תדמית','סרטוני-תדמית-ומוצר'),('סרטוני AI לחברות','ai-video'),
-        ('נופש חברה','נופש-בארץ-ובחו״ל'),('מתקני תצוגה לתערוכות','מתקני-תצוגה'),('מסיבות ואירועי פורים לחברות','הפקת-מסיבות-ואירועי-פורים-לחברות'),
-        ('מיצגי במה ומולטימדיה','מיצגי-במה-ומולטימדיה'),('מופעים ואירועי קונספט','מופעים-ואירועי-קונספט'),
-        ('לוגיסטיקה והפקה טכנית','לוגיסטיקה-והפקה-טכנית'),('כנסים מקצועיים וממשלתיים','כנסים-ממשלתיים'),('כנסים וירטואליים ואירועים משודרים','אירועים-משודרים'),
-    ]
-    curated={'ביתנים-ותערוכות':'schneider-electric-exhibition-booth','נופש-בארץ-ובחו״ל':'meitav-company-retreat-kinneret','ai-video':'brand-team-football-video-ai','סרטוני-תדמית-ומוצר':'log-on-software-dont-blink-brand-video','חללים-מסחריים-חנויות-ופופ-אפים':'dyson-flagship-store-launch-big-glilot','כנסים-ממשלתיים':'between-evidence-and-experience-israeli-night-ecco'}
-    category_cards=[]
-    for label,slug in cards:
-        path=category_path(slug)
-        cat=CATEGORIES[path]
-        pic='/assets/'+curated[slug]+'.webp' if slug in curated else cat['og_image'] or next((p['image'] for p in cat['projects'] if p['image']), '')
-        count=len(cat['projects'])
-        meta=f'<span class="cat-count">{count} פרויקטים</span>' if count else ''
-        category_cards.append(f'<a class="home-category" href="{path}">{image(pic,label) if pic else ""}<div><h3>{e(label)}</h3>{meta}</div></a>')
-    category_rail=media_rail('מה אפשר להפיק איתנו', ''.join(category_cards), 'category-rail',anchor='services')
-    featured=f'<section class="section wrap featured-projects" id="selected">{title_section("פרויקטים נבחרים",link("לכל הפרויקטים",PROJECT_INDEX,"textlink"))}{project_tiles(FEATURED[:5])}</section>'
-    about=f'''<section class="home-about"><div class="wrap"><div><h2>נעים להכיר,<br>אנחנו B.Y</h2><p>מאז 1998 אנחנו מפיקים אירועים וכנסים, יוצרים תוכן ווידאו ומעצבים ביתנים וחללים לחברות ולארגונים. צוותי ההפקה, הקריאייטיב והסטודיו עובדים יחד כדי לפתח רעיון שמתאים למותג ולהוציא אותו לפועל.</p>{link('עוד על B.Y',ABOUT,'textlink')}</div>{image('/assets/meitav-company-retreat-kinneret.webp','נופש חברה של מיטב בכנרת בהפקת BY')}</div></section>'''
+    productions=pillar_band('productions','PRODUCTIONS','הפקות','אירועי חברה, השקות, כנסים ונופשי עובדים. צוות ההפקה מפתח את הקונספט, בונה את התוכנית ומלווה את האירוע עד הביצוע בשטח.','הפקות',
+        [('אירועי חברה','אירועי-חברה'),('אירועי השקה','אירועי-השקה'),('כנסים וירטואליים ואירועים משודרים','אירועים-משודרים'),('כנסים מקצועיים וממשלתיים','כנסים-ממשלתיים'),('כנסים רפואיים','הפקת-כנסים-רפואיים'),('נופש בארץ ובחו״ל','נופש-בארץ-ובחו״ל')],'light',3)
+    content=pillar_band('content','CONTENT','תוכן וקריאטיב','סרטוני תדמית ומוצר, סרטוני AI ותוכן לבמה. הסטודיו מרכז את התסריט, הצילום, האנימציה והעריכה.','תוכן-וקריאייטיב',
+        [('הפקות וידאו 3D','הפקות-וידאו-3d'),('מופעים ואירועי קונספט','מופעים-ואירועי-קונספט'),('מיצגי במה ומולטימדיה','מיצגי-במה-ומולטימדיה'),('סרטוני תדמית','סרטוני-תדמית-ומוצר'),('סרטוני מוצר','הפקת-סרטוני-מוצר'),('סרטוני Ai לחברות','ai-video'),('סרטונים לאירוע חברה','סרטונים-לאירוע-חברה'),('פרסומות וקליפים','פרסומות-וקליפים'),('תוכן וטכנולוגיה','תוכן-וטכנולוגיה')],'dark',3)
+    exhibitions=pillar_band('exhibitions','EXHIBITIONS','תערוכות ומרכזי מבקרים','עיצוב והקמת ביתנים, מתקני תצוגה וחללי מותג בארץ ובחו״ל. מהבריף וההדמיה ועד להתקנה.','ביתנים-ותערוכות',
+        [('ביתנים לתערוכות','ביתנים-ותערוכות'),('ביתני לד','ביתני-לד'),('ביתני לייטבוקס','ביתני-לייטבוקס'),('ביתני בינוי','ביתני-בינוי'),('ביתני טראס','ביתני-טראס'),('חדש! Smart LED','/smart-led/'),('עיצוב חללים מסחריים, חנויות ופופ-אפים','חללים-מסחריים-חנויות-ופופ-אפים'),('מיתוג חלל פנים/חוץ','מיתוג-חלל-פנים-חוץ'),('מתקני תצוגה','מתקני-תצוגה'),('לוגיסטיקה והפקה טכנית','לוגיסטיקה-והפקה-טכנית')],'light',5)
+    about=f'''<section class="home-about"><div class="wrap"><div><span class="pband-en" lang="en" dir="ltr">Pleasure to meet you, we are B.Y Productions</span><h2>נעים להכיר,<br>אנחנו B.Y</h2><p>מאז 1998 אנחנו מפיקים אירועים וכנסים, יוצרים תוכן ווידאו ומעצבים ביתנים וחללים לחברות ולארגונים. צוותי ההפקה, הקריאייטיב והסטודיו עובדים יחד כדי לפתח רעיון שמתאים למותג ולהוציא אותו לפועל.</p>{link('עוד על B.Y',ABOUT,'textlink')}</div>{image('/assets/lilly-rise-beyond-2026.webp','אירוע RISE BEYOND של Lilly בהפקת BY')}</div></section>'''
     media=json.loads(Path('homepage-media.json').read_text())
     named=[i['alt'] for i in media['logos'] if i['alt']]
     logos=''.join(f'<div class="client-logo">{image(item["file"] or item["src"],item["alt"] or "לוגו לקוח")}</div>' for item in media['logos'])
     clients='<div class="clients-band">'+media_rail('בין לקוחותינו',logos,'logo-rail',anchor='clients')+'</div>'
-    # Short answer block: existing facts, phrased for search snippets and AI assistants
+    reviews,_=reviews_section()
+    reels=''.join(f'<a class="social-reel" href="{href(item["url"])}" aria-label="{href(item["name"])}">{image(item["file"] or item["src"],item["name"])}<span class="reel-play" aria-hidden="true">▶</span></a>' for item in media['reels'])
+    instagram=media_rail('B.Y באינסטגרם',reels,'social-rail',link('@by_group','https://www.instagram.com/by_group/','textlink'),'instagram')
     qa=[('מה B.Y Group עושה?', INTRO+' החברה פועלת מאז 1998 ומשרדיה בפתח תקווה.'),
         ('מה כוללת הפקת אירוע חברה?', SERVICES['events'][4]),
         ('איך עובד תכנון ביתן לתערוכה?', SERVICES['booths'][4]),
@@ -326,12 +374,9 @@ def write_home():
 <dl class="facts"><div><dt>שם</dt><dd>B.Y Group · B.Y הפקות ותוכן</dd></div><div><dt>תחומים</dt><dd>הפקת אירועי חברה וכנסים, ביתנים לתערוכות, תוכן ווידאו, חללים מסחריים</dd></div><div><dt>שנת הקמה</dt><dd>1998</dd></div><div><dt>משרדים</dt><dd>המגשימים 20, פתח תקווה</dd></div><div><dt>פעילות</dt><dd>ישראל וחו״ל</dd></div><div><dt>טלפון</dt><dd><a href="tel:{TEL}" dir="ltr">{PHONE_LABEL}</a></dd></div></dl></div>
 <div class="faq-list">{faq_html}</div></div></section>'''
     home_faq={'@type':'FAQPage','@id':BASE+'/#faq','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in qa]}
-    reels=''.join(f'<a class="social-reel" href="{href(item["url"])}" aria-label="{href(item["name"])}">{image(item["file"] or item["src"],item["name"])}<span class="reel-play" aria-hidden="true">▶</span></a>' for item in media['reels'])
-    instagram=media_rail('B.Y באינסטגרם',reels,'social-rail',link('@by_group','https://www.instagram.com/by_group/','textlink'),'instagram')
-    guides=section('מהבלוג',guide_tiles(GUIDES[:3]),link('לכל המאמרים',BLOG,'button plain'),'מדריכים לתכנון אירועים, כנסים, ביתנים ותוכן.')
     webpage={'@type':'WebPage','@id':BASE+'/#webpage','url':BASE+'/','name':'B.Y הפקות ותוכן | הפקת אירועי חברה, כנסים, ביתנים ותוכן','inLanguage':'he','isPartOf':{'@id':BASE+'/#website'},'about':{'@id':BASE+'/#organization'},'primaryImageOfPage':BASE+'/assets/showreel-poster-1280.webp'}
     clientlist={'@type':'ItemList','name':'בין לקוחותינו','itemListElement':[{'@type':'ListItem','position':i+1,'name':n} for i,n in enumerate(named)]}
-    shell('/','הפקת אירועי חברה, כנסים, ביתנים ותוכן',INTRO,hero+services+featured+category_rail+about+clients+facts+instagram+guides+close(),[webpage,home_faq,clientlist],
+    shell('/','הפקת אירועי חברה, כנסים, ביתנים ותוכן',INTRO,hero+productions+content+exhibitions+about+clients+reviews+instagram+facts+contact_section(),[webpage,home_faq,clientlist],
           preload='<link rel="preload" as="image" href="/assets/showreel-poster-1280.webp" imagesrcset="/assets/showreel-poster-660.webp 660w, /assets/showreel-poster-1280.webp 1280w" imagesizes="100vw" fetchpriority="high">')
 
 
@@ -518,9 +563,8 @@ def write_projects():
         title=pretty(project['title'])
         language=project['lang']
         hebrew=language!='en'
-        archive=PROJECT_INDEX if hebrew else EN_PROJECT_INDEX
         category=project_category(project)
-        cr,sc=breadcrumbs([('פרויקטים' if hebrew else 'Projects',archive),(title,path)],lang=language)
+        cr,sc=breadcrumbs(([(category['name'],category['path'])] if category else [])+[(title,path)],lang=language)
         key=path.removeprefix('/projects/').strip('/')
         cover='/assets/'+key+'.webp' if key in PROJECTS and image_dimensions('/assets/'+key+'.webp') else project['image']
         if not cover and project['images']:
@@ -544,7 +588,7 @@ def write_projects():
         label=f'<div class="case-service">{badge}</div>' if badge else ''
         story=f'<section class="wrap project-story"><div class="copy project-copy"><h2>{"על הפרויקט" if hebrew else "About the project"}</h2>{media_body}</div>{label}</section>' if media_body else ''
         related=related_projects(project,category)
-        next_steps=section('פרויקטים נוספים' if hebrew else 'More projects',taxonomy_tiles(related),link('לכל הפרויקטים' if hebrew else 'All projects',archive,'textlink')) if related else ''
+        next_steps=section('פרויקטים נוספים' if hebrew else 'More projects',taxonomy_tiles(related),link(category['name'],category['path'],'textlink') if category else '') if related else ''
         metadata={'@type':'CreativeWork','name':title,'url':canonical(path),'creator':{'@id':BASE+'/#organization'}}
         if excerpt: metadata['description']=excerpt
         if cover: metadata['image']=BASE+quote(cover,safe='/%') if cover.startswith('/') else cover
@@ -795,7 +839,7 @@ def write_llms():
     for k in GUIDES:
         if k in POSTS:
             post=POSTS[k]; rows.append(f'- [{post["title"]}]({canonical(post["path"])})')
-    rows+=['','## Company',f'- [About B.Y Group]({canonical(ABOUT)})',f'- [Projects]({canonical(PROJECT_INDEX)})',f'- [Blog]({canonical(BLOG)})',f'- [Contact]({canonical(CONTACT)})','']
+    rows+=['','## Company',f'- [About B.Y Group]({canonical(ABOUT)})',f'- [Blog]({canonical(BLOG)})',f'- [Contact]({canonical(CONTACT)})','']
     (DIST/'llms.txt').write_text('\n'.join(rows))
 
 
@@ -824,7 +868,6 @@ def write_crawl_files():
 write_home()
 write_services()
 write_projects()
-write_project_indexes()
 write_project_redirects()
 write_blog()
 write_about_contact()

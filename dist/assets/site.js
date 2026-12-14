@@ -216,7 +216,7 @@ if (topBar?.classList.contains('over-hero')) {
   setTop();
 }
 if ('IntersectionObserver' in window && !motionPreference.matches) {
-  const targets = document.querySelectorAll('.sectionhead, .service, .tile, .home-category, .home-about .wrap > *, .answer-grid > *, .stats li, .detail-card, .faq-list');
+  const targets = document.querySelectorAll('.sectionhead, .pband-head, .pc, .service, .tile, .home-category, .home-about .wrap > *, .answer-grid > *, .stats li, .detail-card, .faq-list, .hc-info, .hc-form');
   for (const node of targets) node.setAttribute('data-reveal', '');
   document.documentElement.classList.add('reveal-ready');
   const seen = new IntersectionObserver((entries) => {
