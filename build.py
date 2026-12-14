@@ -622,7 +622,7 @@ def write_services():
         c=section('על השירות',details,anchor='category-details') if details else ''
         related_services=related
         related_posts=section('מדריכים לתכנון',guide_tiles(guides),link('לבלוג',BLOG,'textlink'),anchor='category-guides')
-        gallery=category_gallery(path,'פרויקטים שהפקנו',projects)
+        gallery=category_gallery(path,projects_heading(path),projects)
         body=top+category_navigation(bool(gallery),bool(guides),has_details=bool(c),has_faq=bool(faq))+subcategory_strip(path)+gallery+c+category_faq(faq,path)+related_posts+related_services+close()
         service={'@type':'Service','@id':canonical(path)+'#service','name':title,'serviceType':label,'description':intro,'url':canonical(path),'provider':{'@id':BASE+'/#organization'},'areaServed':ORGANIZATION['areaServed'],'image':BASE+'/assets/'+projects[0]+'.webp'}
         shell(path,title,desc,body,[schema,service,faq_schema(faq,path)],social_image=cover or '/assets/'+projects[0]+'.webp')
@@ -724,6 +724,12 @@ def subcategory_strip(path):
 def other_departments(path):
     return [(label, category_path(slug)) for label, slug, _ in GROUPS if category_path(slug) != path]
 
+
+PROJECT_HEADINGS = {category_path(k): v for k, v in {'הפקות': 'אירועים והפקות שהובלנו', 'אירועי-חברה': 'אירועי חברה שהפקנו', 'אירועי-השקה': 'השקות שהפקנו', 'הפקת-מסיבות-ואירועי-פורים-לחברות': 'מסיבות ואירועי פורים שהפקנו', 'נופש-בארץ-ובחו״ל': 'נופשים וטיולי חברה שהפקנו', 'מופעים-ואירועי-קונספט': 'מופעים ואירועי קונספט שיצרנו', 'כנסים-ממשלתיים': 'כנסים שהפקנו', 'הפקת-כנסים-רפואיים': 'כנסים רפואיים שהפקנו', 'אירועים-משודרים': 'כנסים ואירועים ששידרנו', 'ביתנים-ותערוכות': 'ביתנים שתכננו והקמנו', 'ביתני-בינוי': 'ביתני בינוי שהקמנו', 'ביתני-לד': 'ביתני לד שהקמנו', 'ביתני-לייטבוקס': 'ביתני לייטבוקס שהקמנו', 'ביתני-טראס': 'ביתני טראס שהקמנו', 'ביתנים-מודולוריים': 'ביתנים מודולריים שהקמנו', 'מתקני-תצוגה': 'מתקני תצוגה שייצרנו', 'לוגיסטיקה-והפקה-טכנית': 'הפקות טכניות שליווינו', 'ביתנים-וחללים-מסחריים': 'חללים מסחריים שעיצבנו והקמנו', 'חללים-מסחריים-חנויות-ופופ-אפים': 'חנויות ופופ-אפים שעיצבנו', 'מיתוג-חלל-פנים-חוץ': 'חללים שמיתגנו', 'תוכן-וקריאייטיב': 'תוכן ווידאו שיצרנו', 'סרטוני-תדמית-ומוצר': 'סרטוני תדמית שהפקנו', 'הפקת-סרטוני-מוצר': 'סרטוני מוצר שהפקנו', 'ai-video': 'סרטוני AI שיצרנו', 'סרטונים-לאירוע-חברה': 'סרטונים לאירועים שהפקנו', 'הפקות-וידאו-3d': 'הפקות תלת-ממד שיצרנו', 'פרסומות-וקליפים': 'פרסומות וקליפים שהפקנו', 'מיצגי-במה-ומולטימדיה': 'מיצגים ומולטימדיה שיצרנו', 'תוכן-וטכנולוגיה': 'חוויות תוכן וטכנולוגיה שיצרנו'}.items()}
+
+
+def projects_heading(path):
+    return PROJECT_HEADINGS.get(path, 'פרויקטים שהפקנו')
 
 def category_gallery(path,title,curated=(),lang='he'):
     current=CATEGORY_CONTENT.get(path,{}).get('gallery',[])
@@ -1445,7 +1451,7 @@ def write_taxonomies():
         if lang=='he':
             contact=contact_link("לתכנון פרויקט","category","button")
             guide=f'<h2>מה כדאי להכין לפני שפונים?</h2><p>{e(CATEGORY_GUIDE[slug])}</p>' if slug in CATEGORY_GUIDE else ''
-            project_title='פרויקטים שהפקנו'
+            project_title=projects_heading(path)
             related_links = [(category_title(parent),category_path(parent))] if parent!=slug else []
             related_links += [(related,category_path(key)) for related,key in relatives if key!=slug]
             if group_parent(path):
