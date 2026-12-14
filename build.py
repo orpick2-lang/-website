@@ -551,11 +551,15 @@ def category_gallery(path,title,curated=(),lang='he'):
         return ''
     first=len(current) or 8
     first=min(first,len(displayed))
+    if first%3 and len(displayed)>first:
+        first=min(len(displayed),first+3-first%3)   # keep full rows of three
     more=''
     if first<len(displayed):
         label='פרויקטים נוספים' if lang=='he' else 'More projects'
         more=f'<details class="category-more"><summary class="button plain">{label}</summary>{taxonomy_tiles(displayed[first:], title)}</details>'
-    return section(title,taxonomy_tiles(displayed[:first],title)+more,anchor='category-projects')
+    return (f'<section class="work-band" id="category-projects" aria-labelledby="work-t"><div class="wrap">'
+            f'<p class="work-outline" aria-hidden="true" lang="en" dir="ltr">LATEST EVENTS</p><h2 id="work-t" class="work-title">{e(title)}</h2>'
+            f'{taxonomy_tiles(displayed[:first],title)}{more}</div></section>')
 
 def category_navigation(has_projects, has_guides=False, lang='he', has_details=True, has_faq=False):
     if lang=='he':
@@ -849,7 +853,7 @@ def taxonomy_tiles(projects, tag=None, searchable=False):
             pic = '/assets/'+pick+'.webp'
         picture = f'<span class="photo">{image(pic,"")}</span>' if pic else ''
         searchable_attr=' data-topic="project"' if searchable else ''
-        parts.append(f'<a class="tile" href="{href(url)}"{searchable_attr}>{picture}<div class="tile-copy"><h3><bdi>{e(pretty(project["title"]))}</bdi></h3></div></a>')
+        parts.append(f'<a class="tile" href="{href(url)}"{searchable_attr}>{picture}<div class="tile-copy"><h3><bdi>{e(pretty(project["title"]))}</bdi></h3><span class="tile-go" aria-hidden="true">לפרויקט ←</span></div></a>')
     return '<div class="cards bloggrid taxonomy-cards">'+''.join(parts)+'</div>'
 
 

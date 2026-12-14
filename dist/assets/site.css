@@ -1338,3 +1338,35 @@ html, body, .pband.light, .section, .is-inner main { background-color: var(--bas
 /* Never let a tap reach the YouTube frame (that is what brings its controls back) */
 .hero-media { pointer-events: none; }
 .hero-content, .hero .actions { position: relative; z-index: 2; }
+
+/* ===== Project grids (categories + related projects): image-led, premium ===== */
+.work-band { background: var(--black); color: #fff; padding-block: clamp(72px,8vw,130px); margin-top: clamp(24px,3vw,48px); }
+.work-outline { margin: 0; text-align: center; font: 900 clamp(48px,10.5vw,170px)/.9 'Arial Black', 'Helvetica Neue', Arial, sans-serif; letter-spacing: -.01em; color: transparent; -webkit-text-stroke: 1.3px #ffffff6b; white-space: nowrap; user-select: none; }
+.work-title { text-align: center; color: #ffffffb3; font-size: clamp(16px,1.3vw,19px); font-weight: 300; letter-spacing: .02em; margin: 14px 0 clamp(36px,4vw,60px); }
+.taxonomy-cards { grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(8px,1vw,14px); }
+.taxonomy-cards .tile { position: relative; isolation: isolate; overflow: hidden; border-radius: 14px; background: #15171b; box-shadow: none; aspect-ratio: 4/3; transform: none; }
+.taxonomy-cards .tile .photo { position: absolute; inset: 0; z-index: -2; background: #15171b; }
+.taxonomy-cards .tile img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; transform: scale(1.001); transition: transform 1.2s var(--ease), filter .6s; filter: saturate(.95); }
+.taxonomy-cards .tile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg,#0b0c0ee6 0%,#0b0c0e66 34%,transparent 62%); transition: opacity .5s var(--ease); }
+.taxonomy-cards .tile-copy { position: absolute; inset: auto 0 0 0; padding: clamp(16px,1.8vw,26px); display: grid; gap: 8px; }
+.taxonomy-cards .tile h3 { color: #fff; font-size: clamp(17px,1.4vw,22px); font-weight: 400; letter-spacing: -.015em; line-height: 1.25; transform: translateY(6px); transition: transform .5s var(--ease); }
+.tile-go { justify-self: start; font-size: .82rem; color: #fff; border-bottom: 1px solid #ffffff80; padding-bottom: 2px; opacity: 0; transform: translateY(8px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
+.taxonomy-cards .tile:hover img { transform: scale(1.06); filter: saturate(1.05); }
+.taxonomy-cards .tile:hover h3 { transform: none; }
+.taxonomy-cards .tile:hover .tile-go, .taxonomy-cards .tile:focus-visible .tile-go { opacity: 1; transform: none; }
+.taxonomy-cards .tile:hover { transform: none; box-shadow: none; }
+.taxonomy-cards .tile:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.work-band .category-more { margin-top: 28px; text-align: center; }
+.work-band .category-more summary.button.plain { color: #fff; border-color: #ffffff4d; background: transparent; }
+.work-band .category-more summary.button.plain:hover { background: #fff; color: var(--black); }
+.work-band .category-more[open] > .cards { margin-top: 28px; text-align: start; }
+/* related projects on project pages sit on the light page */
+.section .taxonomy-cards .tile { box-shadow: 0 24px 50px -30px #0b0c0e80; }
+@media (hover: none) { .tile-go { opacity: 1; transform: none; } .taxonomy-cards .tile h3 { transform: none; } }
+@media (max-width: 880px) { .taxonomy-cards { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 560px) {
+  .taxonomy-cards .tile { aspect-ratio: 3/4; border-radius: 12px; }
+  .taxonomy-cards .tile h3 { font-size: 15.5px; }
+  .tile-go { display: none; }
+  .work-outline { font-size: clamp(36px,12vw,60px); white-space: normal; }
+}
