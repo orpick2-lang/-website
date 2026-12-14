@@ -1056,10 +1056,7 @@ def write_blog():
         mod = p['modified'][:10]
         updated = '.'.join(reversed(mod.split('-')))
         topic_label = TOPICS[topic] if he else 'Blog'
-        meta = [f'<span class="pm-by">{"מערכת B.Y Group" if he else "B.Y Group editorial"}</span>',
-                f'<span>{"פורסם" if he else "Published"} <time datetime="{t}" dir="ltr">{published}</time></span>']
-        if mod > t:
-            meta.append(f'<span>{"עודכן" if he else "Updated"} <time datetime="{mod}" dir="ltr">{updated}</time></span>')
+        meta = [f'<span class="pm-by">{"מערכת B.Y Group" if he else "B.Y Group editorial"}</span>']
         meta.append(f'<span>{minutes} {"דקות קריאה" if he else "min read"}</span>')
         if art['videos']:
             n = len(art['videos'])
