@@ -67,13 +67,14 @@ CATEGORIES = {p['path']: p for p in json.loads(Path('categories.json').read_text
 # Category cover images chosen by the client (used for the hero, the menu, social sharing and related tiles)
 # Images shown only in the menu
 MENU_COVERS = {'/project_type/תוכן-וקריאייטיב/': '/assets/menu-content-creative.webp'}
+# Categories with no suitable photo yet: shown as designed typographic cards
+NO_IMAGE = {'/project_type/מיתוג-חלל-פנים-חוץ/': 'SPACE BRANDING'}
 CATEGORY_COVERS = {
     '/project_type/ביתנים-וחללים-מסחריים/': '/assets/פופ-אפ-פקטורי-54.webp',
     '/project_type/הפקות/': '/assets/lilly-rise-beyond-2026.webp',
     '/project_type/כנסים-ממשלתיים/': '/assets/hybrid-conference-production.webp',
     '/project_type/ביתנים-ותערוכות/': '/assets/roche.webp',
     '/project_type/תוכן-וקריאייטיב/': '/assets/showreel-poster-1280.webp',
-    '/project_type/מיתוג-חלל-פנים-חוץ/': '/assets/dyson-flagship-store-launch-big-glilot.webp',
     '/project_type/אירועי-חברה/': 'https://www.by-p.com/wp-content/uploads/2024/05/פוסט-אירוע-מופע-scaled.jpg',
 }
 for _path, _cover in CATEGORY_COVERS.items():
@@ -91,6 +92,8 @@ def _allocate_covers():
     used, covers = set(), {}
     order = sorted(CATEGORIES, key=lambda k: (k not in CATEGORY_COVERS, not CATEGORIES[k].get('og_image')))
     for path in order:
+        if path in NO_IMAGE:
+            continue
         cat = CATEGORIES[path]
         pics = [cat.get('og_image')] if cat.get('og_image') else []
         projects = [x.get('image') for x in cat.get('projects', []) if x.get('image')]
@@ -161,6 +164,8 @@ def related_areas(pairs, hebrew=True):
     for label, address in pairs:
         pic = CATEGORY_COVER.get(address, '')
         img = f'<img src="{href(pic)}" alt="" loading="lazy" decoding="async">' if pic else ''
+        if not pic:
+            img = f'<span class="rel-type" aria-hidden="true" lang="en" dir="ltr">{NO_IMAGE.get(address, "B.Y GROUP")}</span>'
         tiles.append(f'<a class="rel-tile{"" if pic else " no-img"}" href="{href(address)}">{img}<span class="rel-copy"><strong>{e(label)}</strong><span class="rel-go">{"לתחום" if hebrew else "Explore"} <span aria-hidden="true">←</span></span></span></a>')
     if not tiles:
         return ''
@@ -435,6 +440,8 @@ def media_rail(title, cards, modifiers, cta='', anchor=''):
 
 def category_picture(path, fallback=''):
     cat = CATEGORIES.get(path)
+    if path in NO_IMAGE:
+        return ''
     if not cat:
         return fallback
     return CATEGORY_COVER.get(path) or cat['og_image'] or next((p['image'] for p in cat['projects'] if p['image']), '') or fallback
@@ -453,7 +460,8 @@ def pillar_band(anchor, english, title, desc, parent, items, tone, cols, feature
             count = ''
         lead = feature and index == 0
         extra = f'<span class="pc-cta">לכל הביתנים לתערוכות</span>' if lead else ''
-        cards.append(f'<a class="pc{" pc-feature" if lead else ""}" href="{href(path)}"><span class="pc-media">{image(pic, label, not lead) if pic else ""}</span>'
+        media = image(pic, label, not lead) if pic else f'<span class="pc-type" aria-hidden="true"><span lang="en" dir="ltr">{NO_IMAGE.get(path, "B.Y GROUP")}</span></span>'
+        cards.append(f'<a class="pc{" pc-feature" if lead else ""}{"" if pic else " pc-noimg"}" href="{href(path)}"><span class="pc-media">{media}</span>'
                      f'<span class="pc-body"><h3>{e(label)}</h3>{count}{extra}<span class="pc-arrow" aria-hidden="true">←</span></span></a>')
     return (f'<section class="pband {tone}" id="{anchor}" aria-labelledby="{anchor}-t"><div class="wrap">'
             f'<header class="pband-head"><div><span class="pband-en" lang="en" dir="ltr">{english}</span>'

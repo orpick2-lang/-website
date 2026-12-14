@@ -2025,3 +2025,20 @@ dialog.drawer.dw[open] { animation: dw-in .55s cubic-bezier(.2,.7,.1,1) both; }
   .stats.kpi .kpi-sub { font-size: .78rem; }
 }
 .stats.kpi .kpi-en { display: inline-flex; align-self: flex-start; }
+
+/* ===== Cards without a photo: typographic treatment ===== */
+.pc-noimg .pc-media, .rel-tile.no-img { background:
+  radial-gradient(120% 90% at 100% 0%, #2a4d78 0%, transparent 55%),
+  radial-gradient(90% 70% at 0% 100%, #1e3a5f 0%, transparent 60%),
+  #0e1116 !important; }
+.pc-type, .rel-type { position: absolute; inset: 0; display: block; overflow: hidden; }
+.pc-type::before, .rel-type::before { content: ""; position: absolute; inset: -20%; background:
+  repeating-linear-gradient(90deg, #ffffff0f 0 1px, transparent 1px 56px),
+  repeating-linear-gradient(0deg, #ffffff0a 0 1px, transparent 1px 56px);
+  transform: perspective(600px) rotateX(58deg) translateY(28%); transform-origin: bottom; mask-image: linear-gradient(0deg, #000 10%, transparent 75%); -webkit-mask-image: linear-gradient(0deg, #000 10%, transparent 75%); transition: transform 1.2s var(--ease); }
+.pc:hover .pc-type::before, .rel-tile:hover .rel-type::before { transform: perspective(600px) rotateX(58deg) translateY(22%); }
+.pc-type::after, .rel-type::after { content: ""; position: absolute; top: 18%; inset-inline-start: 14%; width: 46%; aspect-ratio: 1; border: 1px solid #ffffff2e; border-radius: 50%; box-shadow: 0 0 0 18px #ffffff08, 0 0 80px #8fb3dc33 inset; }
+.pc-type > span, .rel-type { font: 500 .68rem/1 Heebo, sans-serif; letter-spacing: .3em; color: #ffffff8c; }
+.pc-type > span { position: absolute; top: 22px; left: 22px; }
+.rel-type { padding: 22px; }
+.pc-noimg .pc-media img { display: none; }
