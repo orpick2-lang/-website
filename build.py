@@ -72,7 +72,7 @@ CATEGORY_COVERS = {
     '/project_type/ביתנים-ותערוכות/': '/assets/roche.webp',
     '/project_type/תוכן-וקריאייטיב/': '/assets/showreel-poster-1280.webp',
     '/project_type/מיתוג-חלל-פנים-חוץ/': '/assets/dyson-flagship-store-launch-big-glilot.webp',
-    '/project_type/אירועי-חברה/': 'https://www.by-p.com/wp-content/uploads/2026/01/DC0_8305-scaled.jpg',
+    '/project_type/אירועי-חברה/': 'https://www.by-p.com/wp-content/uploads/2024/05/פוסט-אירוע-מופע-scaled.jpg',
 }
 for _path, _cover in CATEGORY_COVERS.items():
     if _path in CATEGORIES:
