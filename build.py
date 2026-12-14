@@ -71,7 +71,7 @@ MENU_COVERS = {'/project_type/תוכן-וקריאייטיב/': '/assets/menu-con
 NO_IMAGE = {'/project_type/מיתוג-חלל-פנים-חוץ/': 'SPACE BRANDING'}
 CATEGORY_COVERS = {
     '/project_type/ביתנים-וחללים-מסחריים/': '/assets/פופ-אפ-פקטורי-54.webp',
-    '/project_type/הפקות/': '/assets/lilly-rise-beyond-2026.webp',
+    '/project_type/הפקות/': 'https://www.by-p.com/wp-content/uploads/2023/12/Tomer-Foltyn-2022_11_29-Mobileye-IPO-0482-scaled.jpg',
     '/project_type/כנסים-ממשלתיים/': '/assets/hybrid-conference-production.webp',
     '/project_type/ביתנים-ותערוכות/': '/assets/roche.webp',
     '/project_type/תוכן-וקריאייטיב/': 'https://www.by-p.com/wp-content/uploads/2025/09/תמונת-רקע-scaled.jpg',
@@ -705,8 +705,39 @@ def group_parent(path):
     return None
 
 
+# Service cards copied from the live category page (title, link, description)
+SUBCAT_CARDS = {
+    '/project_type/הפקות/': [
+        ('אירועי חברה', 'אירועי-חברה', 'מהפקת אירועי בוטיק, להפקת אירועים עסקיים בקנה מידה גדול, ועד למסיבות והופעות ענק עם האמנים הכי מבוקשים בארץ ובעולם.'),
+        ('כנסים ממשלתיים', 'כנסים-ממשלתיים', 'כנסים, ימי עיון וסמינרים לגופים ממשלתיים ומקצועיים. ליווי צמוד מרגע הגשת המכרז ועד סיום האירוע.'),
+        ('אירועים משודרים', 'אירועים-משודרים', 'הפקת כנסים וירטואליים, בעלי אופי טכנולוגי חדשני ופורץ דרך, המשודרים ״לייב״ לכל מקום בעולם.'),
+        ('נופש/אינסנטיב בארץ ובחו"ל', 'נופש-בארץ-ובחו״ל', 'הפקת נופש חברה, טיולים ואירועי אינסנטיב בארץ ובחו״ל, בשילוב אטרקציות, סדנאות, פעילויות ODT ועוד.'),
+        ('אירועי השקה', 'אירועי-השקה', 'השקת מוצר/ מיתוג/ פרזנטורים/ פרויקטים חדשים – הפקה המשלבת צרכים לוגיסטיים עם צרכים פירסומיים ושיווקיים.'),
+    ],
+}
+
+
+def service_cards(path):
+    found = group_parent(path)
+    label = found[0] if found else ''
+    cards = []
+    for i, (title, slug, desc) in enumerate(SUBCAT_CARDS[path]):
+        address = category_path(slug)
+        pic = CATEGORY_COVER.get(address, '')
+        img = f'<span class="svc-card-img"><img src="{href(pic)}" alt="" loading="lazy" decoding="async"></span>' if pic else ''
+        cards.append(f'<li><a class="svc-card" href="{href(address)}">{img}<span class="svc-card-body"><span class="svc-card-n">{i + 1:02d}</span>'
+                     f'<h3>{e(title)}</h3><p>{e(desc)}</p><span class="svc-card-go">לתחום <span aria-hidden="true">←</span></span></span></a></li>')
+    listed = {category_path(slug) for _, slug, _ in SUBCAT_CARDS[path]}
+    extra = [(c, category_path(slug)) for c, slug in (found[1] if found else []) if category_path(slug) not in listed]
+    more = ('<p class="svc-more"><span>עוד בתחום:</span>' + ''.join(link(c, a) for c, a in extra) + '</p>') if extra else ''
+    return (f'<section class="subcats svc-cards-band" aria-labelledby="subcats-t"><div class="wrap"><div class="subcats-head"><span class="pband-en" lang="en" dir="ltr">OUR SERVICES</span>'
+            f'<h2 id="subcats-t">התחומים שלנו ב{e(label)}</h2></div><ul class="svc-cards">{"".join(cards)}</ul>{more}</div></section>')
+
+
 def subcategory_strip(path):
     """Main categories: their sub-categories as a visual strip right under the hero."""
+    if path in SUBCAT_CARDS:
+        return service_cards(path)
     found = group_parent(path)
     if not found:
         return ''
@@ -1481,6 +1512,8 @@ def write_taxonomies():
         top=portfolio_header(crumb,data.get('title') or label,summary,banner,contact,"service-header",summary_html=lead)
         projects=category_gallery(path,project_title,lang=lang)
         detail_text=original_body if data else intro+guide
+        if path in SUBCAT_CARDS:
+            detail_text=''
         details=section('על השירות' if lang=='he' else 'About the service',service_story(detail_text,lang),anchor='category-details') if detail_text else ''
         body=top+category_navigation(bool(projects),bool(guides_html),lang=lang,has_details=bool(details),has_faq=bool(faq))+(subcategory_strip(path) if lang=='he' else '')+projects+details+category_faq(faq,path,lang)+guides_html
         service={'@type':'Service','@id':canonical(path)+'#service','name':name,'serviceType':label,'description':desc,'url':canonical(path),'provider':{'@id':BASE+'/#organization'},'areaServed':ORGANIZATION['areaServed']}

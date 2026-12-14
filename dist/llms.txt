@@ -22,7 +22,7 @@
 - [הפקת מופעים ואירועי קונספט](https://www.by-p.com/project_type/%D7%9E%D7%95%D7%A4%D7%A2%D7%99%D7%9D-%D7%95%D7%90%D7%99%D7%A8%D7%95%D7%A2%D7%99-%D7%A7%D7%95%D7%A0%D7%A1%D7%A4%D7%98/): אירוע קונספט נבנה סביב רעיון שמנחה את התוכן, המרחב והבמה. ב-BY העבודה מתחילה במטרה עסקית או ארגונית וממשיכה לפיתוח השפה, התסריט והיישום בשטח.
 
 ## Service categories
-- [הפקות ואירועי חברה](https://www.by-p.com/project_type/%D7%94%D7%A4%D7%A7%D7%95%D7%AA/)
+- [הפקות](https://www.by-p.com/project_type/%D7%94%D7%A4%D7%A7%D7%95%D7%AA/)
   - [אירועי חברה](https://www.by-p.com/project_type/%D7%90%D7%99%D7%A8%D7%95%D7%A2%D7%99-%D7%97%D7%91%D7%A8%D7%94/)
   - [אירועי השקה](https://www.by-p.com/project_type/%D7%90%D7%99%D7%A8%D7%95%D7%A2%D7%99-%D7%94%D7%A9%D7%A7%D7%94/)
   - [מסיבות פורים לחברות](https://www.by-p.com/project_type/%D7%94%D7%A4%D7%A7%D7%AA-%D7%9E%D7%A1%D7%99%D7%91%D7%95%D7%AA-%D7%95%D7%90%D7%99%D7%A8%D7%95%D7%A2%D7%99-%D7%A4%D7%95%D7%A8%D7%99%D7%9D-%D7%9C%D7%97%D7%91%D7%A8%D7%95%D7%AA/)
