@@ -572,7 +572,7 @@ def write_services():
         c=section('על השירות',details,anchor='category-details') if details else ''
         related_services=related
         related_posts=section('מדריכים לתכנון',guide_tiles(guides),link('לבלוג',BLOG,'textlink'),anchor='category-guides')
-        gallery=category_gallery(path,'פרויקטים בתחום',projects)
+        gallery=category_gallery(path,'פרויקטים שהפקנו',projects)
         body=top+category_navigation(bool(gallery),bool(guides),has_details=bool(c),has_faq=bool(faq))+gallery+c+category_faq(faq,path)+related_posts+related_services+close()
         service={'@type':'Service','@id':canonical(path)+'#service','name':title,'serviceType':label,'description':intro,'url':canonical(path),'provider':{'@id':BASE+'/#organization'},'areaServed':ORGANIZATION['areaServed'],'image':BASE+'/assets/'+projects[0]+'.webp'}
         shell(path,title,desc,body,[schema,service,faq_schema(faq,path)],social_image='/assets/'+projects[0]+'.webp')
@@ -1240,7 +1240,7 @@ def write_taxonomies():
         if lang=='he':
             contact=contact_link("לתכנון פרויקט","category","button")+whatsapp_link("category","button light","וואטסאפ")
             guide=f'<h2>מה כדאי להכין לפני שפונים?</h2><p>{e(CATEGORY_GUIDE[slug])}</p>' if slug in CATEGORY_GUIDE else ''
-            project_title='פרויקטים בתחום'
+            project_title='פרויקטים שהפקנו'
             related_links = [(category_title(parent),category_path(parent))] if parent!=slug else []
             related_links += [(related,category_path(key)) for related,key in relatives if key!=slug]
             related = related_areas(related_links)
