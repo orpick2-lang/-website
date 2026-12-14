@@ -1104,7 +1104,19 @@ def article_layout(post, service_key):
         items = []
         while node is not None and node.tag != 'h2':
             nxt = node.getnext()
-            if node.tag == 'h3':
+            strong = node[0] if node.tag == 'p' and len(node) and node[0].tag in ('strong', 'b') and not (node.text or '').strip() else None
+            if strong is not None and strong.text_content().strip().endswith('?'):
+                question = ' '.join(strong.text_content().split())
+                rest = (strong.tail or '')
+                answer_p = html.Element('p'); answer_p.text = rest.lstrip()
+                for child in list(node)[1:]:
+                    if child.tag == 'br' and not answer_p.text and not len(answer_p):
+                        answer_p.text = (child.tail or '').lstrip(); continue
+                    answer_p.append(child)
+                det = html.Element('details'); summ = html.Element('summary'); summ.text = question
+                det.append(summ); answer = html.Element('div', {'class': 'faq-a'}); answer.append(answer_p); det.append(answer)
+                items.append((question, answer)); box.append(det); node.getparent().remove(node)
+            elif node.tag == 'h3':
                 det = html.Element('details'); summ = html.Element('summary')
                 summ.text = ' '.join(node.text_content().split()); summ.set('id', node.get('id', ''))
                 det.append(summ); answer = html.Element('div', {'class': 'faq-a'}); det.append(answer)
@@ -1133,7 +1145,9 @@ def write_blog():
     titles=''.join(f'<a class="articlelink" data-topic="{p["topic"]}" href="{href(p["path"])}">{e(p["title"])}</a>' for p in POSTS.values())
     blog=f'<div class="inner wrap archive-header">{cr}<h1>הבלוג של BY</h1><p class="deck">מדריכים, רעיונות ותכנון מעשי לאירועי חברה, לכנסים, לתערוכות ולהפקות וידאו.</p></div>'
     listing=f'<section class="listing wrap" data-filter-group>{title_section("כל המאמרים")}<div class="search"><label for="blog-search">חיפוש בבלוג</label><input id="blog-search" type="search" placeholder="למשל תקציב, תערוכה או סרטון"></div>{tabs}<p role="status" data-status></p><div class="articles">{titles}</div></section>'
-    shell(BLOG,'בלוג ומדריכי הפקה','מדריכים מקצועיים על אירועי חברה, כנסים, ביתנים, נופשי חברה וסרטוני תדמית מבית B.Y Group.',blog+section('מדריכים נבחרים',guide_tiles(GUIDES))+listing+close(),[sc])
+    blog_schema={'@type':'Blog','@id':canonical(BLOG)+'#blog','name':'הבלוג של B.Y Group','url':canonical(BLOG),'inLanguage':'he','publisher':{'@id':BASE+'/#organization'},
+                 'blogPost':[{'@type':'BlogPosting','headline':pp['title'],'url':canonical(pp['path']),'datePublished':pp['date'][:10]} for pp in POSTS.values() if pp['lang']=='he']}
+    shell(BLOG,'בלוג ומדריכי הפקה','מדריכים מקצועיים על אירועי חברה, כנסים, ביתנים, נופשי חברה וסרטוני תדמית מבית B.Y Group.',blog+section('מדריכים נבחרים',guide_tiles(GUIDES))+listing+close(),[sc,blog_schema])
     for p in POSTS.values():
         key,pth,title,topic=p['slug'],p['path'],p['title'],p['topic']
         service=next((v for v in SERVICES if key in SERVICES[v][-1]),PRIMARY[topic])
@@ -1444,7 +1458,8 @@ def write_taxonomies():
 
 def write_english_blog():
     english = ''.join(f'<a class="articlelink" href="{href(p["path"])}">{e(p["title"])}</a>' for p in POSTS.values() if p['lang']=='en')
-    shell(EN_BLOG,'Blog','Articles by B.Y Group about corporate events and employee experience.',f'<header class="inner wrap"><h1>B.Y Group blog</h1></header><div class="section wrap articles">{english}</div>',lang='en',index=False)
+    crumb_schema={'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':BASE+'/en/'},{'@type':'ListItem','position':2,'name':'Blog','item':canonical(EN_BLOG)}]}
+    shell(EN_BLOG,'Blog','Articles by B.Y Group about corporate events and employee experience.',f'<header class="inner wrap"><h1>B.Y Group blog</h1></header><div class="section wrap articles">{english}</div>',[crumb_schema],lang='en',index=False)
 
 
 def write_project_redirects():
