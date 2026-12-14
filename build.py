@@ -112,7 +112,9 @@ for category in CATEGORIES.values():
         PROJECT_CATEGORIES.setdefault(item['path'], []).append(category)
 def service_path(key): return '/project_type/' + SERVICES[key][1] + '/'
 def project_path(key): return '/projects/' + key + '/'
-LOCAL = {'/', BLOG, EN_BLOG, ABOUT, CONTACT, *(ABOUT+t['slug']+'/' for t in TEAM_PAGES), *PROJECT_DATA, *PROJECT_REDIRECTS, *CATEGORIES, *(p['path'] for p in POSTS.values()), *(service_path(k) for k in SERVICES), *(project_path(k) for k in PROJECTS)}
+FOOTER_PAGES = json.loads(Path('footer-pages.json').read_text())
+FOOTER_PATHS = [x['path'] for x in FOOTER_PAGES['landing'] + FOOTER_PAGES['legal']] + [FOOTER_PAGES['jobs']['path']]
+LOCAL = {'/', BLOG, *FOOTER_PATHS, EN_BLOG, ABOUT, CONTACT, *(ABOUT+t['slug']+'/' for t in TEAM_PAGES), *PROJECT_DATA, *PROJECT_REDIRECTS, *CATEGORIES, *(p['path'] for p in POSTS.values()), *(service_path(k) for k in SERVICES), *(project_path(k) for k in PROJECTS)}
 SITE_ASSET = '/assets/'
 import hashlib
 ASSET_VERSION = hashlib.md5((Path('dist/assets/site.css').read_bytes()+Path('dist/assets/site.js').read_bytes())).hexdigest()[:10]
@@ -1194,6 +1196,96 @@ def write_blog():
         shell(pth,title,pretty(p.get('seo_description') or desc),article+projects+articles+close(),[sc,data,*extra],lang=p['lang'],seo_title=p.get('seo_title',''),index=p['lang']=='he',social_image=p.get('image',''))
 
 
+
+# ---------- Footer pages: landing pages, legal pages and jobs ----------
+def page_label(address):
+    if address in CATEGORIES:
+        return category_title(CATEGORIES[address]['slug']) if CATEGORIES[address]['lang'] == 'he' else CATEGORIES[address]['name']
+    found = next((x for x in FOOTER_PAGES['landing'] if x['path'] == address), None)
+    return found['title'] if found else address.strip('/')
+
+
+def landing_projects_band(title, paths):
+    cards = []
+    for address in paths:
+        entry = PROJECT_DATA.get(address)
+        if entry:
+            cards.append({'path': address, 'title': entry['title'], 'image': entry.get('thumb') or entry.get('image', '')})
+    if not cards:
+        return ''
+    first = min(len(cards), 9)
+    more = ''
+    if len(cards) > first:
+        more = f'<details class="category-more"><summary class="button plain">עוד {len(cards) - first} פרויקטים</summary>{taxonomy_tiles(cards[first:])}</details>'
+    return (f'<section class="work-band" id="page-projects" aria-labelledby="work-t"><div class="wrap">'
+            f'<h2 id="work-t" class="work-title">{e(title)}</h2>{taxonomy_tiles(cards[:first])}{more}</div></section>')
+
+
+def write_footer_pages():
+    # Landing pages
+    for page in FOOTER_PAGES['landing']:
+        path = page['path']
+        crumb, crumb_schema = breadcrumbs([(page['title'], path)])
+        cover = page['cover']
+        visual = image(cover, page['title'], False, 'banner')
+        actions = contact_link('לתכנון פרויקט', 'landing', 'button') + whatsapp_link('landing', 'button light', 'וואטסאפ')
+        top = portfolio_header(crumb, page['title'], page['lead'], visual, actions, 'service-header')
+        projects = landing_projects_band(page['projects_title'], page['projects'])
+        steps = ''
+        if page.get('steps'):
+            items = ''.join(f'<li><span class="lp-n">{i + 1:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(page['steps']))
+            steps = (f'<section class="lp-steps" id="page-process" aria-labelledby="steps-t"><div class="wrap"><span class="pband-en" lang="en" dir="ltr">OUR PROCESS</span>'
+                     f'<h2 id="steps-t">{e(page.get("steps_title", "התהליך"))}</h2><ol>{items}</ol></div></section>')
+        story = section('על השירות', service_story(sanitize(page['body'], path)), anchor='page-details')
+        faq_records = [{'question': q, 'answer': f'<p>{e(a)}</p>'} for q, a in page.get('faq', [])]
+        if not faq_records and page.get('service') in SERVICES:
+            faq_records = [{'question': q, 'answer': f'<p>{e(a)}</p>'} for q, a in SERVICES[page['service']][5]]
+        faq_html = category_faq(faq_records, path)
+        nav_items = [('פרויקטים', '#page-projects', bool(projects)), ('התהליך', '#page-process', bool(steps)),
+                     ('על השירות', '#page-details', True), ('שאלות ותשובות', '#category-faq', bool(faq_html))]
+        nav = '<nav class="wrap page-links" aria-label="ניווט בעמוד">' + ''.join(link(n, a) for n, a, show in nav_items if show) + '</nav>'
+        related = related_areas([(page_label(a), a) for a in page.get('related', []) if a in LOCAL])
+        service = {'@type': 'Service', '@id': canonical(path) + '#service', 'name': page['title'], 'serviceType': page['title'], 'description': page['desc'],
+                   'url': canonical(path), 'provider': {'@id': BASE + '/#organization'}, 'areaServed': ORGANIZATION['areaServed'],
+                   'image': cover if cover.startswith('http') else BASE + cover}
+        body = top + nav + projects + steps + story + faq_html + related
+        shell(path, page['title'], page['desc'], body, [crumb_schema, service, faq_schema(faq_records, path)], seo_title=page['seo_title'], social_image=cover)
+
+    # Legal pages
+    for page in FOOTER_PAGES['legal']:
+        path = page['path']
+        crumb, crumb_schema = breadcrumbs([(page['title'], path)])
+        contact = ''
+        if page.get('contact'):
+            rows = ''.join(f'<div><dt>{e(k)}</dt><dd>' + (f'<a href="mailto:{v}">{e(v)}</a>' if '@' in v else (f'<a href="tel:+972{re.sub(r"[^0-9]", "", v)[1:]}" dir="ltr">{e(v)}</a>' if re.fullmatch(r'[0-9-]+', v) else e(v))) + '</dd></div>' for k, v in page['contact']['rows'])
+            contact = f'<aside class="legal-contact"><h2>{e(page["contact"]["title"])}</h2><dl>{rows}</dl></aside>'
+        top = (f'<header class="legal-hero"><div class="wrap">{crumb}<span class="pband-en" lang="en" dir="ltr">{e(page["eyebrow"])}</span>'
+               f'<h1>{e(page["title"])}</h1><p>{e(page["desc"])}</p></div></header>')
+        body = top + f'<div class="wrap legal-body">{service_story(sanitize(page["body"], path))}{contact}</div>'
+        webpage = {'@type': 'WebPage', 'url': canonical(path), 'name': page['seo_title'], 'inLanguage': 'he', 'isPartOf': {'@id': BASE + '/#website'}, 'publisher': {'@id': BASE + '/#organization'}}
+        shell(path, page['title'], page['desc'], body, [crumb_schema, webpage], seo_title=page['seo_title'])
+
+    # Jobs
+    jobs = FOOTER_PAGES['jobs']
+    path = jobs['path']
+    crumb, crumb_schema = breadcrumbs([(jobs['title'], path)])
+    cards = []
+    for i, job in enumerate(jobs['positions']):
+        about = ''.join(f'<p>{e(x)}</p>' for x in job['about'])
+        duties = (f'<h4>תיאור התפקיד</h4><ul>' + ''.join(f'<li>{e(x)}</li>' for x in job['duties']) + '</ul>') if job['duties'] else ''
+        reqs = (f'<h4>דרישות התפקיד</h4><ul>' + ''.join(f'<li>{e(x)}</li>' for x in job['reqs']) + '</ul>') if job['reqs'] else ''
+        subject = quote('מועמדות למשרה: ' + job['title'])
+        apply = (f'<div class="job-apply"><p>להגשת מועמדות: {e(job["apply"])} ל-<a href="mailto:{job["email"]}?subject={subject}" dir="ltr">{e(job["email"])}</a></p>'
+                 f'<a class="button" href="mailto:{job["email"]}?subject={subject}">שליחת קורות חיים <span aria-hidden="true">←</span></a></div>')
+        cards.append(f'<details class="job" id="{job["id"]}"{" open" if i == 0 else ""}><summary><span class="job-n">{i + 1:02d}</span><span class="job-t"><strong>{e(job["title"])}</strong><small>{e(job["team"])}</small></span><span class="job-x" aria-hidden="true"></span></summary>'
+                     f'<div class="job-body"><h3>{e(job["headline"])}</h3>{about}<div class="job-cols">{duties}{reqs}</div>{apply}</div></details>')
+    top = (f'<header class="legal-hero jobs-hero"><div class="wrap">{crumb}<span class="pband-en" lang="en" dir="ltr">CAREERS</span>'
+           f'<h1>דרושים</h1><p>{len(jobs["positions"])} משרות פתוחות ב-B.Y Group, בהפקה, בסטודיו ובמחלקת הביתנים.</p></div></header>')
+    body = top + f'<section class="wrap jobs-list" aria-label="משרות פתוחות">{"".join(cards)}</section>'
+    listing = {'@type': 'ItemList', 'name': 'משרות פתוחות ב-B.Y Group', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': j['title'], 'url': canonical(path) + '#' + j['id']} for i, j in enumerate(jobs['positions'])]}
+    shell(path, jobs['title'], jobs['desc'], body, [crumb_schema, listing], seo_title=jobs['seo_title'])
+
+
 def write_team_pages():
     for t in TEAM_PAGES:
         path = ABOUT + t['slug'] + '/'
@@ -1419,6 +1511,7 @@ write_project_redirects()
 write_blog()
 write_about_contact()
 write_team_pages()
+write_footer_pages()
 write_taxonomies()
 write_english_blog()
 write_crawl_files()
