@@ -781,7 +781,7 @@ def category_gallery(path,title,curated=(),lang='he'):
     if path in CATEGORY_FILTERS:
         pattern, sources = CATEGORY_FILTERS[path]
         allowed = {c['path'] for src in sources for c in CATEGORIES.get(src, {}).get('projects', [])}
-        displayed = [c for c in displayed if c['path'] in allowed or pattern.search(c.get('title', ''))]
+        displayed = [c for c in displayed if (c['path'] in allowed or pattern.search(c.get('title', ''))) and not re.search(r'אירוע השקת|השקת חנות הדגל', c.get('title', ''))]
     if not displayed and curated:
         return section(title,project_tiles(curated),anchor='category-projects')
     if not displayed:

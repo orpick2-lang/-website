@@ -57,7 +57,7 @@
 - [Schneider Electric](https://www.by-p.com/projects/schneider-electric-exhibition-booth/): ביתנים לתערוכות. ביתן שנבנה סביב השפה הגיאומטרית של המיתוג הגלובלי של Schneider Electric.
 - [דניה סיבוס | על המגרש](https://www.by-p.com/projects/brand-team-football-video-ai/): תוכן ווידאו. סרטון מצטיינים שחיבר צילום על מגרש כדורגל אמיתי עם סצנות משלימות שנוצרו ב-AI.
 - [AbbVie | Israeli Night @ ECCO](https://www.by-p.com/projects/between-evidence-and-experience-israeli-night-ecco/): כנסים רפואיים. כנס גסטרואנטרולוגיה בסטוקהולם שנבנה סביב מפגש מקצועי למומחים.
-- [Dyson | השקת חנות הדגל](https://www.by-p.com/projects/dyson-flagship-store-launch-big-glilot/): חללים מסחריים. אירוע השקת חנות הדגל של Dyson בביג גלילות.
+- [Dyson | השקת חנות הדגל](https://www.by-p.com/projects/dyson-flagship-store-launch-big-glilot/): אירועי השקה. אירוע השקת חנות הדגל של Dyson בביג גלילות.
 - [מיטב | FIREFLY](https://www.by-p.com/projects/meitav-company-retreat-kinneret/): נופש חברה. נופש חברה בן יומיים על שפת הכנרת, במלונות נבל דוד וגומא.
 
 ## Guides
