@@ -566,6 +566,8 @@ def write_services():
                 for address,label in family.items():
                     if address != path:
                         links.setdefault(address,label)
+        if group_parent(path):
+            links = {address: lbl for lbl, address in other_departments(path)} | {service_path(k): SERVICES[k][0] for k in extras[key]}
         related=related_areas([(label,address) for address,label in links.items()])
         details=f'<div class="copy taxonomy-copy">{original_body}</div>' if original_body else (f'<div class="detail-grid">{info}</div>' if not original else '')
         details=service_story(original_body) if original_body else details
@@ -573,7 +575,7 @@ def write_services():
         related_services=related
         related_posts=section('מדריכים לתכנון',guide_tiles(guides),link('לבלוג',BLOG,'textlink'),anchor='category-guides')
         gallery=category_gallery(path,'פרויקטים שהפקנו',projects)
-        body=top+category_navigation(bool(gallery),bool(guides),has_details=bool(c),has_faq=bool(faq))+gallery+c+category_faq(faq,path)+related_posts+related_services+close()
+        body=top+category_navigation(bool(gallery),bool(guides),has_details=bool(c),has_faq=bool(faq))+subcategory_strip(path)+gallery+c+category_faq(faq,path)+related_posts+related_services+close()
         service={'@type':'Service','@id':canonical(path)+'#service','name':title,'serviceType':label,'description':intro,'url':canonical(path),'provider':{'@id':BASE+'/#organization'},'areaServed':ORGANIZATION['areaServed'],'image':BASE+'/assets/'+projects[0]+'.webp'}
         shell(path,title,desc,body,[schema,service,faq_schema(faq,path)],social_image='/assets/'+projects[0]+'.webp')
 
@@ -642,6 +644,40 @@ def category_faq(faq,path,lang='he'):
     return section('שאלות ותשובות' if lang=='he' else 'Questions and answers',f'<div class="faq-list">{questions}</div>',anchor='category-faq')
 
 
+CATEGORY_FILTERS = {
+    '/project_type/ביתנים-וחללים-מסחריים/': (re.compile(r'חנות|פופ.?אפ|מרכז מבקרים|מרכז מסירת|משרדי|מטה|פופקולנד|showroom', re.I),
+                                             ['/project_type/חללים-מסחריים-חנויות-ופופ-אפים/', '/project_type/מיתוג-חלל-פנים-חוץ/']),
+}
+
+
+def group_parent(path):
+    for label, slug, children in GROUPS:
+        if category_path(slug) == path:
+            return label, children
+    return None
+
+
+def subcategory_strip(path):
+    """Main categories: their sub-categories as a visual strip right under the hero."""
+    found = group_parent(path)
+    if not found:
+        return ''
+    label, children = found
+    cards = []
+    for caption, slug in children:
+        address = category_path(slug)
+        cat = CATEGORIES.get(address, {})
+        pic = cat.get('og_image') or next((x['image'] for x in cat.get('projects', []) if x.get('image')), '')
+        img = f'<span class="sc-img"><img src="{href(pic)}" alt="" loading="lazy" decoding="async"></span>' if pic else '<span class="sc-img empty" aria-hidden="true"></span>'
+        cards.append(f'<li><a href="{href(address)}">{img}<span class="sc-name">{e(caption)}</span><span class="sc-go" aria-hidden="true">←</span></a></li>')
+    return (f'<section class="subcats" aria-labelledby="subcats-t"><div class="wrap"><div class="subcats-head"><span class="pband-en" lang="en" dir="ltr">OUR SERVICES</span>'
+            f'<h2 id="subcats-t">התחומים שלנו ב{e(label)}</h2></div><ul class="subcats-list count-{min(len(cards), 8)}">{"".join(cards)}</ul></div></section>')
+
+
+def other_departments(path):
+    return [(label, category_path(slug)) for label, slug, _ in GROUPS if category_path(slug) != path]
+
+
 def category_gallery(path,title,curated=(),lang='he'):
     current=CATEGORY_CONTENT.get(path,{}).get('gallery',[])
     source=CATEGORIES[path]['projects']
@@ -655,6 +691,10 @@ def category_gallery(path,title,curated=(),lang='he'):
         used.add(p)
         image_url=card.get('image') or complete.get(p,{}).get('image','')
         displayed.append({**card,'image':image_url})
+    if path in CATEGORY_FILTERS:
+        pattern, sources = CATEGORY_FILTERS[path]
+        allowed = {c['path'] for src in sources for c in CATEGORIES.get(src, {}).get('projects', [])}
+        displayed = [c for c in displayed if c['path'] in allowed or pattern.search(c.get('title', ''))]
     if not displayed and curated:
         return section(title,project_tiles(curated),anchor='category-projects')
     if not displayed:
@@ -668,7 +708,7 @@ def category_gallery(path,title,curated=(),lang='he'):
         label='פרויקטים נוספים' if lang=='he' else 'More projects'
         more=f'<details class="category-more"><summary class="button plain">{label}</summary>{taxonomy_tiles(displayed[first:], title)}</details>'
     return (f'<section class="work-band" id="category-projects" aria-labelledby="work-t"><div class="wrap">'
-            f'<p class="work-outline" aria-hidden="true" lang="en" dir="ltr">LATEST EVENTS</p><h2 id="work-t" class="work-title">{e(title)}</h2>'
+            f'<p class="work-outline" aria-hidden="true" lang="en" dir="ltr">SELECTED WORK</p><h2 id="work-t" class="work-title">{e(title)}</h2>'
             f'{taxonomy_tiles(displayed[:first],title)}{more}</div></section>')
 
 def category_navigation(has_projects, has_guides=False, lang='he', has_details=True, has_faq=False):
@@ -1243,6 +1283,8 @@ def write_taxonomies():
             project_title='פרויקטים שהפקנו'
             related_links = [(category_title(parent),category_path(parent))] if parent!=slug else []
             related_links += [(related,category_path(key)) for related,key in relatives if key!=slug]
+            if group_parent(path):
+                related_links = other_departments(path)
             related = related_areas(related_links)
             end=close()
         else:
@@ -1255,11 +1297,21 @@ def write_taxonomies():
             crumb = f'<nav class="crumb" aria-label="Breadcrumb">{link("English",BASE+"/en/")}<span aria-hidden="true">/</span>{e(label)}</nav>'
             schema = {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'English','item':BASE+'/en/'},{'@type':'ListItem','position':2,'name':label,'item':canonical(path)}]}
         data,lead,original_body,faq=original_category(path)
+        group_service={'/project_type/ביתנים-וחללים-מסחריים/':'spaces','/project_type/הפקות/':'events'}.get(path) if lang=='he' else None
+        guides_html=''
+        if group_service:
+            if not faq:
+                faq=[{'question':q,'answer':f'<p>{e(a)}</p>'} for q,a in SERVICES[group_service][5]]
+            topic_key={'spaces':'spaces','events':'events'}[group_service]
+            picks=[k for k in SERVICES[group_service][-1] if k in POSTS]
+            picks+=[k for k,pp in POSTS.items() if pp['topic']==topic_key and k not in picks and pp['lang']=='he']
+            if picks:
+                guides_html=section('מדריכים לתכנון',guide_tiles(picks[:3]),link('לבלוג',BLOG,'textlink'),anchor='category-guides')
         top=portfolio_header(crumb,data.get('title') or label,summary,banner,contact,"service-header",summary_html=lead)
         projects=category_gallery(path,project_title,lang=lang)
         detail_text=original_body if data else intro+guide
         details=section('על השירות' if lang=='he' else 'About the service',service_story(detail_text,lang),anchor='category-details') if detail_text else ''
-        body=top+category_navigation(bool(projects),lang=lang,has_details=bool(details),has_faq=bool(faq))+projects+details+category_faq(faq,path,lang)
+        body=top+category_navigation(bool(projects),bool(guides_html),lang=lang,has_details=bool(details),has_faq=bool(faq))+(subcategory_strip(path) if lang=='he' else '')+projects+details+category_faq(faq,path,lang)+guides_html
         service={'@type':'Service','@id':canonical(path)+'#service','name':name,'serviceType':label,'description':desc,'url':canonical(path),'provider':{'@id':BASE+'/#organization'},'areaServed':ORGANIZATION['areaServed']}
         shell(path,label,desc,body+related+end,[schema,service,faq_schema(faq,path)],lang=lang,seo_title=cat['seo_title'],index=cat['live_index'],social_image=picture)
 
