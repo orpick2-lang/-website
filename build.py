@@ -1188,14 +1188,40 @@ def article_layout(post, service_key):
 
 
 def write_blog():
-    tabs='<div class="filters" aria-label="סינון לפי נושא"><button type="button" data-filter="all" aria-pressed="true">כל הנושאים</button>'+''.join(f'<button type="button" data-filter="{k}" aria-pressed="false">{v}</button>' for k,v in TOPICS.items())+'</div>'
     cr,sc=breadcrumbs([('בלוג',BLOG)])
-    titles=''.join(f'<a class="articlelink" data-topic="{p["topic"]}" href="{href(p["path"])}">{e(p["title"])}</a>' for p in POSTS.values())
-    blog=f'<div class="inner wrap archive-header">{cr}<h1>הבלוג של BY</h1><p class="deck">מדריכים, רעיונות ותכנון מעשי לאירועי חברה, לכנסים, לתערוכות ולהפקות וידאו.</p></div>'
-    listing=f'<section class="listing wrap" data-filter-group>{title_section("כל המאמרים")}<div class="search"><label for="blog-search">חיפוש בבלוג</label><input id="blog-search" type="search" placeholder="למשל תקציב, תערוכה או סרטון"></div>{tabs}<p role="status" data-status></p><div class="articles">{titles}</div></section>'
+    hebrew=[pp for pp in POSTS.values() if pp['lang']=='he']
+    def minutes(pp):
+        return max(2, round(len(plain(pp['body']).split())/200))
+    def excerpt(pp, n=140):
+        t=' '.join(pp['intro'].split())
+        return t if len(t)<=n else t[:n].rsplit(' ',1)[0]+'…'
+    counts={k:sum(1 for pp in hebrew if pp['topic']==k) for k in TOPICS}
+    chips='<button type="button" class="bchip" data-bfilter="all" aria-pressed="true">כל הנושאים <span>'+str(len(hebrew))+'</span></button>'+''.join(
+        f'<button type="button" class="bchip" data-bfilter="{k}" aria-pressed="false">{v} <span>{counts[k]}</span></button>' for k,v in TOPICS.items() if counts[k])
+    def card(pp, cls='bcard'):
+        pic=post_image(pp)
+        img=f'<span class="bc-img">{image(pic, pp["title"])}</span>' if pic else '<span class="bc-img empty" aria-hidden="true"></span>'
+        return (f'<a class="{cls}" href="{href(pp["path"])}" data-topic="{pp["topic"]}" data-search="{href((pp["title"]+" "+pp["intro"]).lower())}">{img}'
+                f'<span class="bc-body"><span class="bc-meta"><span class="bc-topic">{TOPICS[pp["topic"]]}</span><span>{minutes(pp)} דקות קריאה</span></span>'
+                f'<h3>{e(pp["title"])}</h3><p>{e(excerpt(pp))}</p><span class="bc-go">לקריאה <span aria-hidden="true">←</span></span></span></a>')
+    featured=[POSTS[k] for k in GUIDES if k in POSTS][:4]
+    lead_post, side_posts = featured[0], featured[1:4]
+    hero=(f'<header class="blog-hero"><div class="wrap">{cr}<span class="pband-en" lang="en" dir="ltr">B.Y JOURNAL</span>'
+          f'<h1>הבלוג של BY</h1><p class="blog-deck">מדריכים, רעיונות ותכנון מעשי לאירועי חברה, לכנסים, לתערוכות ולהפקות וידאו.</p>'
+          f'<label class="blog-search"><span class="bs-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.3 4.3-1.4 1.4-4.3-4.3A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg></span>'
+          f'<span class="sr-only">חיפוש בבלוג</span><input type="search" data-bsearch placeholder="חפשו נושא: תקציב, ביתן, סרטון, כנס…"></label></div></header>')
+    feat=(f'<section class="blog-featured wrap" aria-labelledby="feat-t"><h2 id="feat-t" class="blog-sec-t">מדריכים נבחרים</h2>'
+          f'<div class="bf-grid">{card(lead_post,"bcard bf-lead")}<div class="bf-side">{"".join(card(x,"bcard bf-small") for x in side_posts)}</div></div></section>')
+    allcards=''.join(card(pp) for pp in hebrew)
+    listing=(f'<section class="blog-all wrap" id="all-articles" aria-labelledby="all-t" data-blog><div class="ba-head"><h2 id="all-t" class="blog-sec-t">כל המאמרים</h2>'
+             f'<div class="ba-chips" role="group" aria-label="סינון לפי נושא">{chips}</div></div>'
+             f'<p class="ba-status" role="status" data-bstatus></p><div class="bgrid">{allcards}</div>'
+             f'<div class="ba-more"><button type="button" class="button plain" data-bmore>מאמרים נוספים</button></div></section>')
+    cta=(f'<section class="blog-cta"><div class="wrap"><div><span class="pband-en" lang="en" dir="ltr">PLANNING SOMETHING?</span><h2>רוצים לתכנן את הפרויקט הבא?</h2>'
+         f'<p>ספרו לנו מה אתם מתכננים, ונחזור אליכם עם רעיון, פורמט והצעה.</p></div>{contact_link("לקבלת הצעת מחיר","blog_cta","button")}</div></section>')
     blog_schema={'@type':'Blog','@id':canonical(BLOG)+'#blog','name':'הבלוג של B.Y Group','url':canonical(BLOG),'inLanguage':'he','publisher':{'@id':BASE+'/#organization'},
-                 'blogPost':[{'@type':'BlogPosting','headline':pp['title'],'url':canonical(pp['path']),'datePublished':pp['date'][:10]} for pp in POSTS.values() if pp['lang']=='he']}
-    shell(BLOG,'בלוג ומדריכי הפקה','מדריכים מקצועיים על אירועי חברה, כנסים, ביתנים, נופשי חברה וסרטוני תדמית מבית B.Y Group.',blog+section('מדריכים נבחרים',guide_tiles(GUIDES))+listing+close(),[sc,blog_schema])
+                 'blogPost':[{'@type':'BlogPosting','headline':pp['title'],'url':canonical(pp['path']),'datePublished':pp['date'][:10]} for pp in hebrew]}
+    shell(BLOG,'בלוג ומדריכי הפקה','מדריכים מקצועיים על אירועי חברה, כנסים, ביתנים, נופשי חברה וסרטוני תדמית מבית B.Y Group.',hero+feat+listing+cta,[sc,blog_schema])
     for p in POSTS.values():
         key,pth,title,topic=p['slug'],p['path'],p['title'],p['topic']
         service=next((v for v in SERVICES if key in SERVICES[v][-1]),PRIMARY[topic])

@@ -432,3 +432,33 @@ for (const input of document.querySelectorAll('[data-cv]')) {
   }, { passive: true });
   top.addEventListener('focusin', () => top.classList.remove('is-hidden'));
 })();
+
+// Blog index: topic filter, search and "load more"
+(() => {
+  const box = document.querySelector('[data-blog]');
+  if (!box) return;
+  const cards = [...box.querySelectorAll('.bcard')];
+  const chips = [...box.querySelectorAll('[data-bfilter]')];
+  const search = document.querySelector('[data-bsearch]');
+  const more = box.querySelector('[data-bmore]');
+  const status = box.querySelector('[data-bstatus]');
+  const step = 12; let limit = step, topic = 'all';
+  const apply = () => {
+    const q = (search?.value || '').trim().toLowerCase();
+    const matches = cards.filter((c) => (topic === 'all' || c.dataset.topic === topic) && (!q || c.dataset.search.includes(q)));
+    cards.forEach((c) => { c.hidden = true; });
+    matches.forEach((c, i) => { c.hidden = i >= limit; });
+    more.parentElement.hidden = matches.length <= limit;
+    status.textContent = q || topic !== 'all' ? (matches.length ? `נמצאו ${matches.length} מאמרים` : 'לא נמצאו מאמרים. נסו מילה אחרת או נושא אחר.') : '';
+  };
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    topic = chip.dataset.bfilter; limit = step; apply();
+  }));
+  search?.addEventListener('input', () => {
+    limit = step; apply();
+    if (search.value.trim() && window.scrollY < box.offsetTop - 300) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  more.addEventListener('click', () => { limit += step; apply(); });
+  apply();
+})();
