@@ -66,7 +66,7 @@ POSTS = {p['slug']: p for p in snapshot['posts']}
 CATEGORIES = {p['path']: p for p in json.loads(Path('categories.json').read_text())}
 # Category cover images chosen by the client (used for the hero, the menu, social sharing and related tiles)
 # Images shown only in the menu
-MENU_COVERS = {'/project_type/תוכן-וקריאייטיב/': '/assets/menu-content-creative.webp'}
+MENU_COVERS = {'/project_type/תוכן-וקריאייטיב/': '/assets/menu-content-creative.webp', '/project_type/הפקות/': 'https://www.by-p.com/wp-content/uploads/2026/01/DC0_8305-scaled.jpg'}
 # Categories with no suitable photo yet: shown as designed typographic cards
 NO_IMAGE = {'/project_type/מיתוג-חלל-פנים-חוץ/': 'SPACE BRANDING'}
 CATEGORY_COVERS = {
