@@ -119,7 +119,7 @@ function setupHeroVideo() {
           // and hide it again whenever it stops (so no pause/replay UI is ever seen).
           if (event.data === YT.PlayerState.PLAYING) {
             clearTimeout(background._reveal);
-            background._reveal = setTimeout(() => background.classList.add('is-playing'), 3200);
+            background._reveal = setTimeout(() => background.classList.add('is-playing'), 2600);
           } else {
             clearTimeout(background._reveal);
             background.classList.remove('is-playing');
@@ -160,8 +160,8 @@ if (background) {
       requestAnimationFrame(() => requestAnimationFrame(setupHeroVideo));
     }
   };
-  const poster = background.previousElementSibling;
-  if (poster?.tagName === 'IMG' && !poster.complete) {
+  const poster = background.parentElement.querySelector('img');
+  if (poster && !poster.complete) {
     poster.addEventListener('load', afterPoster, { once: true });
     poster.addEventListener('error', afterPoster, { once: true });
   } else {

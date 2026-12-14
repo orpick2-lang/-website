@@ -413,7 +413,7 @@ def write_home():
     stats=[('3','עשורים','של ותק, מאז 1998','count'),('מאות','','פרויקטים לחברות ולארגונים',''),('3','מחלקות','הפקת אירועים, תוכן ותערוכות','count'),('בארץ','ובחו״ל','אירועים, כנסים וביתנים בכל העולם','')]
     stat_html=''.join(f'<li><strong><span class="stat-num"'+(f' data-count="{a}"' if c else '')+f'>{e(a)}</span>'+(f' <span class="stat-unit">{e(u)}</span>' if u else '')+f'</strong><span class="stat-label">{e(b)}</span></li>' for a,u,b,c in stats)
     hero=f'''<section class="hero" aria-label="B.Y הפקות ותוכן">
-<div class="hero-media">{shot}<div class="hero-video" data-video-background="v5xcp3cIclc" aria-hidden="true"></div></div>
+<div class="hero-media"><div class="hero-glow" aria-hidden="true"></div><div class="hero-video" data-video-background="v5xcp3cIclc" aria-hidden="true"></div></div>
 <div class="wrap hero-content"><h1><bdi>B.Y</bdi> הפקות ותוכן</h1><p class="hero-tagline">חברת הפקה שהיא שותפה לדרך</p>
 <p class="hero-intro">{INTRO}</p>
 <div class="actions"><a class="button" href="#contact">דברו איתנו</a>{contact_link('להצעת מחיר','hero','hero-anchor')}</div></div>
@@ -452,7 +452,7 @@ def write_home():
     webpage={'@type':'WebPage','@id':BASE+'/#webpage','url':BASE+'/','name':'B.Y הפקות ותוכן | הפקת אירועי חברה, כנסים, ביתנים ותוכן','inLanguage':'he','isPartOf':{'@id':BASE+'/#website'},'about':{'@id':BASE+'/#organization'},'primaryImageOfPage':BASE+'/assets/showreel-poster-1280.webp'}
     clientlist={'@type':'ItemList','name':'בין לקוחותינו','itemListElement':[{'@type':'ListItem','position':i+1,'name':n} for i,n in enumerate(named)]}
     shell('/','הפקת אירועי חברה, כנסים, ביתנים ותוכן',INTRO,hero+productions+content+exhibitions+about+clients+instagram+reviews+facts,[webpage,home_faq,clientlist],
-          preload='<link rel="preload" as="image" href="/assets/showreel-poster-1280.webp" imagesrcset="/assets/showreel-poster-660.webp 660w, /assets/showreel-poster-1280.webp 1280w" imagesizes="100vw" fetchpriority="high">')
+          preload='<link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com">')
 
 
 def portfolio_header(crumb, title, summary, visual='', actions='', kind='', summary_html=''):

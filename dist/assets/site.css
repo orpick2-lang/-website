@@ -1309,3 +1309,15 @@ html, body, .pband.light, .section, .is-inner main { background-color: var(--bas
 /* Outline display type: a static face (variable fonts show overlapping contours when stroked) */
 .team-outline, .ig-head { font-family: 'Arial Black', 'Helvetica Neue', Arial, sans-serif; font-weight: 900; letter-spacing: -.01em; }
 .team-outline { -webkit-text-stroke-width: 1.4px; }
+
+/* Hero while the showreel loads: deep black with a slow, soft light (no poster) */
+.hero { background: #050506; }
+.hero-glow { position: absolute; inset: -20%; z-index: 0; background:
+  radial-gradient(38% 42% at 72% 38%, #1e3a5f59 0%, transparent 70%),
+  radial-gradient(30% 34% at 24% 70%, #ffffff12 0%, transparent 70%),
+  radial-gradient(60% 60% at 50% 120%, #0b0c0e 0%, transparent 70%);
+  filter: blur(10px); animation: glow-drift 18s ease-in-out infinite alternate; }
+.hero-glow::after { content: ""; position: absolute; inset: 0; opacity: .07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@keyframes glow-drift { 0% { transform: translate3d(-2%,-1%,0) scale(1); } 100% { transform: translate3d(3%,2%,0) scale(1.08); } }
+.hero-video { z-index: 1; transition: opacity 1.4s ease; }
+@media (prefers-reduced-motion: reduce) { .hero-glow { animation: none; } }
