@@ -311,9 +311,9 @@ def shell(path,title,desc,body,schema=(),lang='he',seo_title='', index=True, soc
 </head><body class="{'is-home' if home else 'is-inner'}">
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="top{' over-hero' if home else ''}" data-top><div class="wrap nav" dir="rtl">
-<div class="header-identity"><button type="button" class="menu" data-menu aria-controls="navigation" aria-haspopup="dialog" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span>תפריט</span></button>
-<a class="brand" href="/" aria-label="B.Y Group, עמוד הבית">{brand}</a></div>
-<div class="header-actions">{switch}{contact_link('להצעת מחיר','header','button header-lead')}</div></div></header>
+<div class="header-identity"><button type="button" class="menu" data-menu aria-controls="navigation" aria-haspopup="dialog" aria-expanded="false"><span class="menu-icon" aria-hidden="true"><i></i><i></i></span><span class="menu-label">תפריט</span></button></div>
+<a class="brand" href="/" aria-label="B.Y Group, עמוד הבית">{brand}</a>
+<div class="header-actions">{switch}{contact_link('להצעת מחיר','header','header-lead')}</div></div></header>
 {drawer(path)}
 <main id="main" tabindex="-1">{body}</main>
 {footer_html(path!=CONTACT)}

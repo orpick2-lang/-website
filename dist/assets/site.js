@@ -415,3 +415,20 @@ for (const input of document.querySelectorAll('[data-cv]')) {
     input.closest('.cv-drop').classList.toggle('has-file', !!input.files[0]);
   });
 }
+
+// Header: hide when scrolling down, show when scrolling up
+(() => {
+  const top = document.querySelector('[data-top]');
+  if (!top) return;
+  let last = window.scrollY, ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      const open = document.querySelector('dialog[open]');
+      if (!open) top.classList.toggle('is-hidden', y > last && y > 240);
+      last = y; ticking = false;
+    });
+  }, { passive: true });
+  top.addEventListener('focusin', () => top.classList.remove('is-hidden'));
+})();
