@@ -228,3 +228,26 @@ if ('IntersectionObserver' in window && !motionPreference.matches) {
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   for (const node of targets) seen.observe(node);
 }
+
+// Counter: count up the numeric stats once they enter the viewport
+if ('IntersectionObserver' in window && !motionPreference.matches) {
+  const counters = document.querySelectorAll('[data-count]');
+  const run = (node) => {
+    const target = Number(node.dataset.count);
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / 1400);
+      node.textContent = String(Math.max(1, Math.round(target * (1 - Math.pow(1 - t, 3)))));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const countWatch = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      run(entry.target);
+      countWatch.unobserve(entry.target);
+    }
+  }, { threshold: 0.6 });
+  for (const node of counters) countWatch.observe(node);
+}

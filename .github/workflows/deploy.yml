@@ -30,6 +30,8 @@ jobs:
         env:
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
           GOOGLE_PLACE_ID: ${{ vars.GOOGLE_PLACE_ID }}
+      - name: Copy live breadcrumbs
+        run: python tools/fetch_crumbs.py
       - run: python build.py
       - run: python tools/relativize.py dist _site
       - uses: actions/upload-pages-artifact@v3

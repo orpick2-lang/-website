@@ -68,6 +68,7 @@ SITE_MEDIA = json.loads(Path('site-media.json').read_text())
 CATEGORY_CONTENT = json.loads(Path('category-content.json').read_text())
 PROJECT_DATA = {entry['path']: entry for entry in json.loads(Path('projects-content.json').read_text())}
 PROJECT_CATEGORIES = {}
+CRUMBS = json.loads(Path('crumbs.json').read_text()) if Path('crumbs.json').exists() else {}
 for category in CATEGORIES.values():
     for item in category['projects']:
         PROJECT_CATEGORIES.setdefault(item['path'], []).append(category)
@@ -341,8 +342,8 @@ def contact_section():
 def write_home():
     shot=image('/assets/showreel-poster-1280.webp','שואוריל B.Y Group: אירועים, כנסים, ביתנים ותוכן',False,srcset='/assets/showreel-poster-660.webp 660w, /assets/showreel-poster-1280.webp 1280w',sizes='100vw')
     he_projects=sum(1 for p in PROJECT_DATA.values() if p['lang']=='he')
-    stats=[('1998','שנת הקמה'),(f'{he_projects}','פרויקטים בתיק העבודות'),('3','מחלקות: הפקה, סטודיו וביתנים'),('בארץ ובחו״ל','אירועים, כנסים ותערוכות')]
-    stat_html=''.join(f'<li><strong><bdi>{e(a)}</bdi></strong><span>{e(b)}</span></li>' for a,b in stats)
+    stats=[('3','עשורים','של ותק, מאז 1998','count'),('מאות','','פרויקטים לחברות ולארגונים',''),('3','מחלקות','הפקת אירועים, תוכן ותערוכות','count'),('בארץ','ובחו״ל','אירועים, כנסים וביתנים בכל העולם','')]
+    stat_html=''.join(f'<li><strong><span class="stat-num"'+(f' data-count="{a}"' if c else '')+f'>{e(a)}</span>'+(f' <span class="stat-unit">{e(u)}</span>' if u else '')+f'</strong><span class="stat-label">{e(b)}</span></li>' for a,u,b,c in stats)
     hero=f'''<section class="hero" aria-label="B.Y הפקות ותוכן">
 <div class="hero-media">{shot}<div class="hero-video" data-video-background="v5xcp3cIclc" aria-hidden="true"></div></div>
 <div class="wrap hero-content"><h1><bdi>B.Y</bdi> הפקות ותוכן</h1><p class="hero-tagline">חברת הפקה שהיא שותפה לדרך</p>
@@ -530,7 +531,7 @@ def project_video_section(videos,hebrew=True):
         else:
             player=''
         players.append(f'<div>{player}{link(open_label,url,"textlink")}</div>')
-    return section(title,f'<div class="case-videos">{"".join(players)}</div>',anchor='case-video')
+    return '<div class="film-band">'+section(title,f'<div class="case-videos">{"".join(players)}</div>',anchor='case-video')+'</div>'
 
 
 def directory_project(project):
@@ -564,7 +565,14 @@ def write_projects():
         language=project['lang']
         hebrew=language!='en'
         category=project_category(project)
-        cr,sc=breadcrumbs(([(category['name'],category['path'])] if category else [])+[(title,path)],lang=language)
+        live=CRUMBS.get(path)
+        if live:
+            trail=[(name,(p if p in LOCAL else BASE+quote(p,safe='/'))) for name,p in live['trail']]
+            cr,sc=breadcrumbs(trail+[(pretty(live['label']) or title,path)],lang=language)
+            last=live['trail'][-1][1] if live['trail'] else ''
+            if last in CATEGORIES: category=CATEGORIES[last]
+        else:
+            cr,sc=breadcrumbs(([(category['name'],category['path'])] if category else [])+[(title,path)],lang=language)
         key=path.removeprefix('/projects/').strip('/')
         cover='/assets/'+key+'.webp' if key in PROJECTS and image_dimensions('/assets/'+key+'.webp') else project['image']
         if not cover and project['images']:
@@ -580,12 +588,13 @@ def write_projects():
         action=contact_link('לתכנון פרויקט דומה' if hebrew else 'Discuss a project','project','button')
         if project['videos']:
             action+=link('לסרטוני הפרויקט' if hebrew else 'Project films','#case-video','button plain')
-        top=portfolio_header(cr,title,'',big,action,'project-header')
         badge=link(category['name'],category['path'],'textlink') if category else ''
+        eyebrow=link(category['name'],category['path'],'case-eyebrow') if category else ''
+        top=f'<header class="case-hero">{big}<div class="wrap case-hero-in">{cr}{eyebrow}<h1>{e(title)}</h1><div class="actions">{action}</div></div></header>'
         media_body=sanitize(project['body'],path)
         if not has_content and not media_body.strip().replace('<div>','').replace('</div>','').strip():
             media_body=''
-        label=f'<div class="case-service">{badge}</div>' if badge else ''
+        label=f'<aside class="case-service"><span>{"תחום" if hebrew else "Service"}</span>{badge}{contact_link("לתכנון פרויקט דומה" if hebrew else "Discuss a project","project_aside","button")}</aside>' if badge else ''
         story=f'<section class="wrap project-story"><div class="copy project-copy"><h2>{"על הפרויקט" if hebrew else "About the project"}</h2>{media_body}</div>{label}</section>' if media_body else ''
         related=related_projects(project,category)
         next_steps=section('פרויקטים נוספים' if hebrew else 'More projects',taxonomy_tiles(related),link(category['name'],category['path'],'textlink') if category else '') if related else ''
