@@ -243,7 +243,7 @@ def group_links(group, current_path, index=0):
     pic = MENU_COVERS.get(parent) or CATEGORY_COVER.get(parent, '')
     sub_id = f'dw-sub-{index}'
     current = ' aria-current="page"' if current_path == parent else ''
-    return (f'<div class="dw-group{" is-active" if active else ""}" data-dw-group data-image="{href(pic)}">'
+    return (f'<div class="dw-group{" is-active" if active else ""}" data-dw-group>'
             f'<button type="button" class="dw-dept" aria-expanded="{"true" if active else "false"}" aria-controls="{sub_id}">'
             f'<span class="dw-num" aria-hidden="true">{index + 1:02d}</span><span class="dw-label">{e(label)}</span><span class="dw-arrow" aria-hidden="true"></span></button>'
             f'<div class="dw-sub" id="{sub_id}"><div class="dw-sub-in"><a class="dw-all" href="{href(parent)}"{current}><span>{e(label)}</span><small>לכל התחום ←</small></a>'
@@ -262,7 +262,7 @@ def drawer(path):
         '<form method="dialog"><button class="dw-close" type="submit" aria-label="סגירת התפריט"><span aria-hidden="true"></span></button></form></div>'
         '<div class="dw-body"><nav class="dw-nav" aria-label="תפריט ראשי"><p class="dw-eyebrow" lang="en" dir="ltr">OUR DEPARTMENTS</p>'
         f'<div class="dw-groups">{groups}</div></nav>'
-        '<aside class="dw-side"><figure class="dw-visual" aria-hidden="true"><img data-dw-image alt="" decoding="async"></figure>'
+        '<aside class="dw-side">'
         '<div class="dw-contact"><p class="dw-eyebrow" lang="en" dir="ltr">LET&#39;S TALK</p>'
         f'<a class="dw-phone mobile-phone" href="tel:{TEL}" data-channel="phone" data-placement="menu"><bdi>{PHONE_LABEL}</bdi></a>'
         '<p class="dw-address">המגשימים 20, פתח תקווה</p>'

@@ -2096,3 +2096,9 @@ body.is-home .foot-contact h2 { font-size: clamp(34px,4.4vw,64px); }
 }
 @media (max-width: 360px) { .contact-float .float-lead { font-size: .9rem; padding-inline: 14px 5px; } }
 @media (prefers-reduced-motion: reduce) { .contact-float, .contact-float .float-lead::after { animation: none !important; } }
+
+/* ===== Menu without images: contact column ===== */
+.dw-side { grid-template-rows: auto; align-content: end; padding: clamp(24px,2.6vw,36px); border-radius: 24px; background: linear-gradient(160deg, #ffffff0d, #ffffff03); border: 1px solid #ffffff14; align-self: start; margin-top: calc(clamp(14px,2.4vh,26px) + .7rem); }
+.dw-side .dw-phone { font-size: clamp(30px,2.8vw,44px); }
+@media (max-width: 1100px) { .dw-side { margin-top: 0; padding: 22px; } }
+@media (max-width: 860px) { .dw-side { background: none; border: 0; padding: 0; } }
