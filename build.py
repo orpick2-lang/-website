@@ -226,7 +226,6 @@ def shell(path,title,desc,body,schema=(),lang='he',seo_title='', index=True, soc
 <header class="top{' over-hero' if home else ''}" data-top><div class="wrap nav" dir="rtl">
 <div class="header-identity"><button type="button" class="menu" data-menu aria-controls="navigation" aria-haspopup="dialog" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span>תפריט</span></button>
 <a class="brand" href="/" aria-label="B.Y Group, עמוד הבית">{brand}</a></div>
-<nav class="desk-nav" aria-label="ניווט מהיר">{nav_links}</nav>
 <div class="header-actions">{switch}{contact_link('להצעת מחיר','header','button header-lead')}</div></div></header>
 {drawer(path)}
 <main id="main" tabindex="-1">{body}</main>
@@ -404,8 +403,12 @@ def write_home():
     about=f'''<section class="home-about"><div class="wrap"><div><span class="pband-en" lang="en" dir="ltr">Pleasure to meet you, we are B.Y Productions</span><h2>נעים להכיר,<br>אנחנו B.Y</h2><p>מאז 1998 אנחנו מפיקים אירועים וכנסים, יוצרים תוכן ווידאו ומעצבים ביתנים וחללים לחברות ולארגונים. צוותי ההפקה, הקריאייטיב והסטודיו עובדים יחד כדי לפתח רעיון שמתאים למותג ולהוציא אותו לפועל.</p>{link('עוד על B.Y',ABOUT,'textlink')}</div>{image('/assets/lilly-rise-beyond-2026.webp','אירוע RISE BEYOND של Lilly בהפקת BY')}</div></section>'''
     media=json.loads(Path('homepage-media.json').read_text())
     named=[i['alt'] for i in media['logos'] if i['alt']]
-    logos=''.join(f'<div class="client-logo">{image(item["file"] or item["src"],item["alt"] or "לוגו לקוח")}</div>' for item in media['logos'])
-    clients='<div class="clients-band">'+media_rail('בין לקוחותינו',logos,'logo-rail',anchor='clients')+'</div>'
+    def logo_row(items, hidden=False):
+        return ''.join(f'<li class="lg"{" aria-hidden=\"true\"" if hidden else ""}>{image(item["file"] or item["src"], "" if hidden else (item["alt"] or "לוגו לקוח"))}</li>' for item in items)
+    half=(len(media['logos'])+1)//2
+    rows=[media['logos'][:half], media['logos'][half:]]
+    marquee=''.join(f'<div class="mq{" mq-rev" if i else ""}"><ul class="mq-track">{logo_row(r)}{logo_row(r,True)}</ul></div>' for i,r in enumerate(rows))
+    clients=f'''<section class="clients-band" id="clients" aria-labelledby="clients-t"><div class="wrap clients-head"><span class="pband-en" lang="en" dir="ltr">OUR CLIENTS</span><h2 id="clients-t">בין לקוחותינו</h2><p>חברות, מותגים וארגונים שבחרו ב-B.Y להפקות, לתוכן ולתערוכות.</p></div><div class="mq-wrap">{marquee}</div></section>'''
     reviews,_=reviews_section()
     reels=''.join(f'<a class="social-reel" href="{href(item["url"])}" aria-label="{href(item["name"])}">{image(item["file"] or item["src"],item["name"])}<span class="reel-play" aria-hidden="true">▶</span></a>' for item in media['reels'])
     instagram=media_rail('B.Y באינסטגרם',reels,'social-rail',link('@by_group','https://www.instagram.com/by_group/','textlink'),'instagram')
@@ -421,7 +424,7 @@ def write_home():
     home_faq={'@type':'FAQPage','@id':BASE+'/#faq','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in qa]}
     webpage={'@type':'WebPage','@id':BASE+'/#webpage','url':BASE+'/','name':'B.Y הפקות ותוכן | הפקת אירועי חברה, כנסים, ביתנים ותוכן','inLanguage':'he','isPartOf':{'@id':BASE+'/#website'},'about':{'@id':BASE+'/#organization'},'primaryImageOfPage':BASE+'/assets/showreel-poster-1280.webp'}
     clientlist={'@type':'ItemList','name':'בין לקוחותינו','itemListElement':[{'@type':'ListItem','position':i+1,'name':n} for i,n in enumerate(named)]}
-    shell('/','הפקת אירועי חברה, כנסים, ביתנים ותוכן',INTRO,hero+productions+content+exhibitions+about+clients+reviews+instagram+facts,[webpage,home_faq,clientlist],
+    shell('/','הפקת אירועי חברה, כנסים, ביתנים ותוכן',INTRO,hero+productions+content+exhibitions+about+clients+instagram+facts+reviews,[webpage,home_faq,clientlist],
           preload='<link rel="preload" as="image" href="/assets/showreel-poster-1280.webp" imagesrcset="/assets/showreel-poster-660.webp 660w, /assets/showreel-poster-1280.webp 1280w" imagesizes="100vw" fetchpriority="high">')
 
 
