@@ -1321,3 +1321,15 @@ html, body, .pband.light, .section, .is-inner main { background-color: var(--bas
 @keyframes glow-drift { 0% { transform: translate3d(-2%,-1%,0) scale(1); } 100% { transform: translate3d(3%,2%,0) scale(1.08); } }
 .hero-video { z-index: 1; transition: opacity 1.4s ease; }
 @media (prefers-reduced-motion: reduce) { .hero-glow { animation: none; } }
+
+/* ===== Mobile dock v2 ===== */
+@media (max-width: 767px) {
+  .contact-float { left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom,0px)); display: flex; align-items: center; gap: 8px; padding: 7px; border: 1px solid #ffffff1a; border-radius: 999px; background: #0b0c0ee6 !important; backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 18px 40px -14px #0b0c0e99, 0 2px 6px #0b0c0e33; }
+  .contact-float > a { min-height: 50px; }
+  .contact-float .float-phone { flex: none; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: #ffffff14; border: 1px solid #ffffff26; color: #fff; padding: 0; }
+  .contact-float .float-phone:active { background: #ffffff2e; }
+  .contact-float .float-lead { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 8px 0 22px; padding-inline-start: 22px; padding-inline-end: 8px; border-radius: 999px; background: #fff; color: var(--black); font: 500 1rem/1 Heebo, sans-serif; }
+  .fl-arrow { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--black); color: #fff; font-size: 15px; }
+  .wa-fab { bottom: calc(84px + env(safe-area-inset-bottom,0px)); }
+  .footer { padding-bottom: calc(100px + env(safe-area-inset-bottom,0px)); }
+}
