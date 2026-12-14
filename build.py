@@ -552,22 +552,24 @@ def video_embed(url):
     return ''
 
 
-def project_video_section(videos,hebrew=True):
+def video_player(url,label):
+    embed=video_embed(url)
+    if embed:
+        return f'<iframe class="case-video" src="{href(embed)}" title="{e(label)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+    if urlsplit(url).path.lower().endswith(('.mp4','.webm')):
+        return f'<video class="case-video" src="{href(url)}" controls playsinline preload="none"></video>'
+    return ''
+
+
+def project_video_section(videos,hebrew=True,start=1):
     if not videos:
         return ''
     players=[]
     title='וידאו מהפרויקט' if hebrew else 'Project films'
     open_label='פתיחת הסרטון' if hebrew else 'Open video'
-    for number,url in enumerate(videos,1):
-        embed=video_embed(url)
-        if embed:
-            player=f'<iframe class="case-video" src="{href(embed)}" title="{title} {number}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
-        elif urlsplit(url).path.lower().endswith(('.mp4','.webm')):
-            player=f'<video class="case-video" src="{href(url)}" controls playsinline preload="none"></video>'
-        else:
-            player=''
-        players.append(f'<div>{player}{link(open_label,url,"textlink")}</div>')
-    return '<div class="film-band">'+section(title,f'<div class="case-videos">{"".join(players)}</div>',anchor='case-video')+'</div>'
+    for number,url in enumerate(videos,start):
+        players.append(f'<div>{video_player(url,f"{title} {number}")}{link(open_label,url,"textlink")}</div>')
+    return '<div class="film-band">'+section(title,f'<div class="case-videos">{"".join(players)}</div>',anchor='case-video' if start==1 else 'more-videos')+'</div>'
 
 
 def directory_project(project):
@@ -631,14 +633,22 @@ def write_projects():
         if not has_content and not media_body.strip().replace('<div>','').replace('</div>','').strip():
             media_body=''
         label=f'<aside class="case-service"><span>{"תחום" if hebrew else "Service"}</span>{badge}{contact_link("לתכנון פרויקט דומה" if hebrew else "Discuss a project","project_aside","button")}</aside>' if badge else ''
-        story=f'<section class="wrap project-story"><div class="copy project-copy"><h2>{"על הפרויקט" if hebrew else "About the project"}</h2>{media_body}</div>{label}</section>' if media_body else ''
+        side_film=''
+        rest_videos=project['videos']
+        if media_body and project['videos'] and video_player(project['videos'][0],title):
+            side_film=f'<div class="story-film" id="case-video">{video_player(project["videos"][0],title)}</div>'
+            rest_videos=project['videos'][1:]
+        if side_film:
+            story=f'<section class="wrap project-story has-film"><div class="copy project-copy"><h2>{"על הפרויקט" if hebrew else "About the project"}</h2>{media_body}{label}</div>{side_film}</section>'
+        else:
+            story=f'<section class="wrap project-story"><div class="copy project-copy"><h2>{"על הפרויקט" if hebrew else "About the project"}</h2>{media_body}</div>{label}</section>' if media_body else ''
         related=related_projects(project,category)
         next_steps=section('פרויקטים נוספים' if hebrew else 'More projects',taxonomy_tiles(related),link(category['name'],category['path'],'textlink') if category else '') if related else ''
         metadata={'@type':'CreativeWork','name':title,'url':canonical(path),'creator':{'@id':BASE+'/#organization'}}
         if excerpt: metadata['description']=excerpt
         if cover: metadata['image']=BASE+quote(cover,safe='/%') if cover.startswith('/') else cover
         if category: metadata['genre']=category['name']
-        shell(path,title,excerpt,top+story+project_gallery(title,project['images'],hebrew)+project_video_section(project['videos'],hebrew)+next_steps+close(),[sc,metadata],lang=language,seo_title=project['seo_title'],index=project['original_index'],social_image=cover or '')
+        shell(path,title,excerpt,top+story+project_gallery(title,project['images'],hebrew)+project_video_section(rest_videos,hebrew,start=2 if side_film else 1)+next_steps+close(),[sc,metadata],lang=language,seo_title=project['seo_title'],index=project['original_index'],social_image=cover or '')
 
 
 def write_project_indexes():

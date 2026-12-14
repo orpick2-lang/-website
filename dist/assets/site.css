@@ -1045,3 +1045,22 @@ body { background: var(--base); }
   .stats .stat-label { font-size: .8rem; margin-top: 10px; color: var(--muted); }
 }
 @media (max-width: 380px) { .stats strong, .stats li:last-child strong { font-size: 32px; } }
+
+/* ===== Ceramic background (Dec 2026) — warm grey porcelain, never yellow/gold ===== */
+:root { --base: #ebe7e1; --surface: #f5f2ed; --stone: #e1dcd4; --line: #d6d0c6; --muted: #5a5f66; --accent-soft: #dfe4e8; }
+html, body, .pband.light, .section, .is-inner main { background-color: var(--base); }
+.home-about { background: var(--stone); }
+.review, .hc-form, .case-service, .tile, .stats ul { background: var(--surface); }
+.stats ul { background: color-mix(in srgb, var(--surface) 97%, transparent); }
+.drawer, .drawer-top, .drawer-footer { background: var(--base); }
+@media (max-width: 767px) { .contact-float { background: color-mix(in srgb, var(--base) 94%, transparent); } }
+
+/* ===== Project story with the film beside the text (as on the live site) ===== */
+.project-story.has-film { grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); align-items: start; column-gap: clamp(32px,5vw,88px); }
+.story-film { position: sticky; top: calc(var(--header) + 28px); }
+.story-film .case-video { width: 100%; aspect-ratio: 16/9; border-radius: var(--r); background: #15171b; box-shadow: 0 34px 70px -34px #0b0c0e8c, 0 0 0 1px #0b0c0e14; margin: 0; }
+.project-story.has-film .case-service { position: static; margin-top: 36px; }
+@media (max-width: 880px) {
+  .project-story.has-film { grid-template-columns: 1fr; row-gap: 32px; }
+  .story-film { position: static; order: -1; }
+}
