@@ -370,3 +370,37 @@ for (const button of document.querySelectorAll('[data-copy-link]')) {
 // FAQ question linked from the table of contents opens its answer
 window.addEventListener('hashchange', () => { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t?.tagName === 'SUMMARY') t.parentElement.open = true; });
 document.querySelectorAll('.post-toc a').forEach((a) => a.addEventListener('click', () => { const t = document.getElementById(decodeURIComponent(a.hash.slice(1))); if (t?.tagName === 'SUMMARY') t.parentElement.open = true; }));
+
+// ---------- Full-screen menu ----------
+const dwGroups = [...document.querySelectorAll('[data-dw-group]')];
+if (dwGroups.length) {
+  const wideMenu = window.matchMedia('(min-width: 861px)');
+  const visual = document.querySelector('[data-dw-image]');
+  const show = (group) => {
+    for (const g of dwGroups) {
+      const on = g === group;
+      g.classList.toggle('is-active', on);
+      g.querySelector('.dw-dept').setAttribute('aria-expanded', on ? 'true' : 'false');
+    }
+    const src = group?.dataset.image;
+    if (visual && src && visual.getAttribute('src') !== src) {
+      visual.classList.remove('is-in');
+      const next = new Image();
+      next.onload = () => { visual.src = src; requestAnimationFrame(() => visual.classList.add('is-in')); };
+      next.src = src;
+    }
+  };
+  const ensureDesktop = () => { if (wideMenu.matches && !dwGroups.some((g) => g.classList.contains('is-active'))) show(dwGroups[0]); };
+  for (const g of dwGroups) {
+    const button = g.querySelector('.dw-dept');
+    button.addEventListener('mouseenter', () => { if (wideMenu.matches) show(g); });
+    button.addEventListener('focus', () => { if (wideMenu.matches) show(g); });
+    button.addEventListener('click', () => {
+      if (wideMenu.matches) { show(g); return; }
+      if (g.classList.contains('is-active')) { g.classList.remove('is-active'); button.setAttribute('aria-expanded', 'false'); }
+      else show(g);
+    });
+  }
+  menu?.addEventListener('click', () => { ensureDesktop(); const active = dwGroups.find((g) => g.classList.contains('is-active')); if (active && wideMenu.matches) show(active); });
+  wideMenu.addEventListener?.('change', ensureDesktop);
+}

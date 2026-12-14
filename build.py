@@ -189,25 +189,44 @@ def contact_controls():
 </div></div></dialog>'''
 
 
-def group_links(group, current_path):
+def group_links(group, current_path, index=0):
     label, slug, children = group
     parent = category_path(slug)
-    pairs = [(CATEGORIES[parent]['name'], parent)]
-    pairs += [(caption, category_path(child)) for caption, child in children]
-    link_list = ''.join(f'<li><a href="{href(url)}"'+(' aria-current="page"' if url == current_path else '')+f'>{e(caption)}</a></li>' for caption,url in pairs)
-    active = any(current_path == url for _,url in pairs)
-    return f'<details class="drawer-group"{" open" if active else ""}><summary>{e(label)}<span aria-hidden="true"></span></summary><ul>{link_list}</ul></details>'
+    pairs = [(caption, category_path(child)) for caption, child in children]
+    items = ''.join(f'<li><a href="{href(url)}"' + (' aria-current="page"' if url == current_path else '') + f'>{e(caption)}</a></li>' for caption, url in pairs)
+    active = current_path == parent or any(current_path == url for _, url in pairs)
+    cat = CATEGORIES.get(parent, {})
+    pic = cat.get('og_image') or next((x['image'] for x in cat.get('projects', []) if x.get('image')), '')
+    sub_id = f'dw-sub-{index}'
+    current = ' aria-current="page"' if current_path == parent else ''
+    return (f'<div class="dw-group{" is-active" if active else ""}" data-dw-group data-image="{href(pic)}">'
+            f'<button type="button" class="dw-dept" aria-expanded="{"true" if active else "false"}" aria-controls="{sub_id}">'
+            f'<span class="dw-num" aria-hidden="true">{index + 1:02d}</span><span class="dw-label">{e(label)}</span><span class="dw-arrow" aria-hidden="true"></span></button>'
+            f'<div class="dw-sub" id="{sub_id}"><div class="dw-sub-in"><a class="dw-all" href="{href(parent)}"{current}><span>{e(label)}</span><small>לכל התחום ←</small></a>'
+            f'<ul>{items}</ul></div></div></div>')
 
 
 def drawer(path):
-    groups = ''.join(group_links(group,path) for group in GROUPS)
-    en = ''.join(f'<li>{link(cat["name"],url)}</li>' for url,cat in CATEGORIES.items() if cat['lang']=='en')
-    return f'''<dialog class="drawer" id="navigation" aria-labelledby="drawer-heading" dir="rtl"><div class="drawer-inner">
-<div class="drawer-top"><p id="drawer-heading">תפריט</p><form method="dialog"><button class="icon-close" type="submit" aria-label="סגירת התפריט"><span aria-hidden="true">×</span></button></form></div>
-<nav aria-label="תפריט ראשי"><div class="drawer-utility">{link('עמוד הבית','/')}{link('בלוג',BLOG)}{link('אודות',ABOUT)}{link('יצירת קשר',CONTACT)}</div>
-{groups}
-</nav>
-<div class="drawer-footer">{contact_link('השארת פרטים','menu','button')}{whatsapp_link('menu','button light','וואטסאפ')}{phone_link('menu','button light',PHONE_LABEL)}</div></div></dialog>'''
+    groups = ''.join(group_links(group, path, i) for i, group in enumerate(GROUPS))
+    utility = ''.join(f'<a href="{href(u)}"' + (' aria-current="page"' if u == path else '') + f'>{e(t)}</a>'
+                      for t, u in [('עמוד הבית', '/'), ('אודות', ABOUT), ('בלוג', BLOG), ('יצירת קשר', CONTACT)])
+    social = ''.join(f'<a href="{href(u)}" aria-label="{n}" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg></a>' for n, u, d in SOCIAL)
+    return (
+        '<dialog class="drawer dw" id="navigation" aria-labelledby="drawer-heading" dir="rtl"><div class="dw-shell">'
+        f'<div class="dw-top"><a class="dw-logo" href="/">{image("/assets/logo.webp", "B.Y Group – עמוד הבית")}</a>'
+        '<p id="drawer-heading" class="dw-title">תפריט</p>'
+        '<form method="dialog"><button class="dw-close" type="submit" aria-label="סגירת התפריט"><span aria-hidden="true"></span></button></form></div>'
+        '<div class="dw-body"><nav class="dw-nav" aria-label="תפריט ראשי"><p class="dw-eyebrow" lang="en" dir="ltr">OUR DEPARTMENTS</p>'
+        f'<div class="dw-groups">{groups}</div></nav>'
+        '<aside class="dw-side"><figure class="dw-visual" aria-hidden="true"><img data-dw-image alt="" decoding="async"></figure>'
+        '<div class="dw-contact"><p class="dw-eyebrow" lang="en" dir="ltr">LET&#39;S TALK</p>'
+        f'<a class="dw-phone mobile-phone" href="tel:{TEL}" data-channel="phone" data-placement="menu"><bdi>{PHONE_LABEL}</bdi></a>'
+        '<p class="dw-address">המגשימים 20, פתח תקווה</p>'
+        f'<div class="dw-actions">{contact_link("השארת פרטים", "menu", "button")}{whatsapp_link("menu", "button light", "וואטסאפ")}</div>'
+        f'<div class="dw-social">{social}</div></div></aside></div>'
+        f'<div class="dw-foot"><nav class="dw-utility" aria-label="ניווט כללי">{utility}</nav><span class="dw-copy" lang="en" dir="ltr">B.Y GROUP · SINCE 1998</span></div>'
+        '</div></dialog>')
+
 
 
 def shell(path,title,desc,body,schema=(),lang='he',seo_title='', index=True, social_image='', preload=''):
@@ -429,15 +448,18 @@ def contact_section():
 def write_home():
     shot=image('/assets/showreel-poster-1280.webp','שואוריל B.Y Group: אירועים, כנסים, ביתנים ותוכן',False,srcset='/assets/showreel-poster-660.webp 660w, /assets/showreel-poster-1280.webp 1280w',sizes='100vw')
     he_projects=sum(1 for p in PROJECT_DATA.values() if p['lang']=='he')
-    stats=[('3','עשורים','של ותק, מאז 1998','count'),('מאות','','פרויקטים לחברות ולארגונים',''),('3','מחלקות','הפקת אירועים, תוכן ותערוכות','count'),('בארץ','ובחו״ל','אירועים, כנסים וביתנים בכל העולם','')]
-    stat_html=''.join(f'<li><strong><span class="stat-num"'+(f' data-count="{a}"' if c else '')+f'>{e(a)}</span>'+(f' <span class="stat-unit">{e(u)}</span>' if u else '')+f'</strong><span class="stat-label">{e(b)}</span></li>' for a,u,b,c in stats)
+    stats=[('EXPERIENCE','29','','שנות ניסיון','מאז 1998, בהפקות לחברות וארגונים','count'),
+           ('PROJECTS','מאות','','פרויקטים','אירועים, כנסים, ביתנים ותוכן',''),
+           ('DEPARTMENTS','3','','מחלקות','הפקת אירועים, תוכן ותערוכות','count'),
+           ('WORLDWIDE','בארץ','ובחו״ל','פריסה','אירועים, כנסים וביתנים בכל העולם','')]
+    stat_html=''.join(f'<li><span class="kpi-en" lang="en" dir="ltr"><b>{i+1:02d}</b>{en}</span><strong class="kpi-num"><span class="stat-num"'+(f' data-count="{a}"' if c else '')+f'>{e(a)}</span>'+(f'<span class="kpi-unit">{e(u)}</span>' if u else '')+f'</strong><span class="kpi-title">{e(t)}</span><span class="kpi-sub">{e(sub)}</span></li>' for i,(en,a,u,t,sub,c) in enumerate(stats))
     hero=f'''<section class="hero" aria-label="B.Y הפקות ותוכן">
 <div class="hero-media"><div class="hero-glow" aria-hidden="true"></div><div class="hero-video" data-video-background="v5xcp3cIclc" aria-hidden="true"></div></div>
 <div class="wrap hero-content"><h1><bdi>B.Y</bdi> הפקות ותוכן</h1><p class="hero-tagline">חברת הפקה שהיא שותפה לדרך</p>
 <p class="hero-intro">{INTRO}</p>
 <div class="actions"><a class="button" href="#contact">דברו איתנו</a>{contact_link('להצעת מחיר','hero','hero-anchor')}</div></div>
 <span class="scroll-cue" aria-hidden="true"></span>
-</section><section class="stats" aria-label="B.Y Group במספרים"><ul class="wrap">{stat_html}</ul></section>'''
+</section><section class="stats kpi" aria-label="B.Y Group במספרים"><ul class="wrap">{stat_html}</ul></section>'''
     productions=pillar_band('productions','PRODUCTIONS','הפקות','אירועי חברה, השקות, כנסים ונופשי עובדים. צוות ההפקה מפתח את הקונספט, בונה את התוכנית ומלווה את האירוע עד הביצוע בשטח.','הפקות',
         [('אירועי חברה','אירועי-חברה'),('אירועי השקה','אירועי-השקה'),('כנסים וירטואליים ואירועים משודרים','אירועים-משודרים'),('כנסים מקצועיים וממשלתיים','כנסים-ממשלתיים'),('כנסים רפואיים','הפקת-כנסים-רפואיים'),('נופש בארץ ובחו״ל','נופש-בארץ-ובחו״ל')],'light',3)
     content=pillar_band('content','CONTENT','תוכן וקריאטיב','סרטוני תדמית ומוצר, סרטוני AI ותוכן לבמה. הסטודיו מרכז את התסריט, הצילום, האנימציה והעריכה.','תוכן-וקריאייטיב',
