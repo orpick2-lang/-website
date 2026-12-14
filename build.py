@@ -220,19 +220,53 @@ def shell(path,title,desc,body,schema=(),lang='he',seo_title='', index=True, soc
 <div class="header-actions">{contact_link('להצעת מחיר','header','button header-lead')}</div></div></header>
 {drawer(path)}
 <main id="main" tabindex="-1">{body}</main>
-<footer class="footer"><div class="wrap">
-<div class="footer-main"><div class="footer-brand"><a class="brand" href="/" aria-label="B.Y Group, עמוד הבית">{image("/assets/logo.webp","B.Y Group")}</a><p>הפקות, תוכן וביתנים.</p><address>המגשימים 20, פתח תקווה<br>ת.ד. 7631, מיקוד 4934829<br><a href="tel:{TEL}" dir="ltr">{PHONE_LABEL}</a></address></div>
-<nav aria-label="שירותים">{link('הפקות',category_path('הפקות'))}{link('תוכן וקריאייטיב',service_path('studio'))}{link('ביתנים ותערוכות',service_path('booths'))}</nav>
-<nav aria-label="אודות וקהילה">{link('אודות',ABOUT)}{link('בלוג',BLOG)}{link('Instagram','https://www.instagram.com/by_group/')}{link('LinkedIn','https://www.linkedin.com/company/byproductions/')}{link('English',BASE+'/en/')}</nav>
-<div class="footer-contact">{contact_link('השאירו פרטים','footer','button')}{whatsapp_link('footer','textlink','וואטסאפ')}{phone_link('footer',label=PHONE_LABEL)}</div></div>
-<div class="footer-legal"><span dir="ltr">B.Y Group © 2026</span><nav aria-label="פרטיות ונגישות">{link('הצהרת נגישות',BASE+'/הצהרת-נגישות/')}{link('מדיניות פרטיות',BASE+'/privacy-policy/')}</nav></div></div></footer>
+{footer_html()}
 {contact_controls()}
 </body></html>''')
+
+FOOTER_COLUMNS = [
+    ('כללי', [('בלוג','/category/בלוג/'),('אודות','/אודות/'),('יצירת קשר','/יצירת-קשר/'),('הפקות וידאו','/הפקות-וידאו/'),('סרטוני אנימציה לעסקים','/סרטוני-אנימציה-לעסקים/'),('הפקת אירועים לחברות הייטק','/הפקת-אירועים-לחברות-הייטק/'),('טיולי תמריץ ואינסנטיב בארץ ובחו״ל','/טיולי-תמריץ-ואינסנטיב-בארץ-ובחול/'),('הצהרת נגישות','/הצהרת-נגישות/'),('תנאי שימוש','/תנאי-שימוש/'),('מדיניות פרטיות','/privacy-policy/'),('דרושים','/jobs/')]),
+    ('ביתנים וחללים מסחריים', [('עיצוב חללים מסחריים, חנויות ופופ-אפים','/project_type/חללים-מסחריים-חנויות-ופופ-אפים/'),('מתקני תצוגה לתערוכות','/project_type/מתקני-תצוגה/'),('עיצוב ביתנים לתערוכות','/project_type/ביתנים-ותערוכות/'),('ביתני לד','/project_type/ביתני-לד/'),('ביתני טראס','/project_type/ביתני-טראס/'),('ביתני לייטבוקס','/project_type/ביתני-לייטבוקס/'),('ביתני בינוי','/project_type/ביתני-בינוי/'),('לוגיסטיקה והפקה טכנית','/project_type/לוגיסטיקה-והפקה-טכנית/')]),
+    ('הפקות', [('אירועי השקה','/project_type/אירועי-השקה/'),('כנסים וירטואליים ואירועים משודרים','/project_type/אירועים-משודרים/'),('הפקת אירועי חברה, אירועים עסקיים','/project_type/אירועי-חברה/'),('כנסים מקצועיים וממשלתיים','/project_type/כנסים-ממשלתיים/'),('הפקת כנסים רפואיים','/project_type/הפקת-כנסים-רפואיים/'),('נופש חברה','/project_type/נופש-בארץ-ובחו״ל/')]),
+    ('תוכן וקריאייטיב', [('הפקות וידאו 3D','/project_type/הפקות-וידאו-3d/'),('מופעים ואירועי קונספט','/project_type/מופעים-ואירועי-קונספט/'),('מיצגי במה ומולטימדיה','/project_type/מיצגי-במה-ומולטימדיה/'),('סרטוני תדמית','/project_type/סרטוני-תדמית-ומוצר/'),('סרטוני מוצר','/project_type/הפקת-סרטוני-מוצר/'),('פרסומות וקליפים','/project_type/פרסומות-וקליפים/'),('תוכן וטכנולוגיה','/project_type/תוכן-וטכנולוגיה/')]),
+]
+SOCIAL = [('Facebook','https://www.facebook.com/B.Y.Group.poduction/','M14 9h3V5h-3c-2.8 0-4 1.7-4 4v2H7v4h3v9h4v-9h3l1-4h-4V9.5c0-.3.2-.5.5-.5z'),
+          ('Instagram','https://www.instagram.com/by_group/','M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 3c-2.4 0-2.7 0-3.7.1C5.3 3.2 3.2 5.3 3.1 8.3 3 9.3 3 9.6 3 12s0 2.7.1 3.7c.1 3 2.2 5.1 5.2 5.2 1 .1 1.3.1 3.7.1s2.7 0 3.7-.1c3-.1 5.1-2.2 5.2-5.2.1-1 .1-1.3.1-3.7s0-2.7-.1-3.7c-.1-3-2.2-5.1-5.2-5.2C14.7 3 14.4 3 12 3z'),
+          ('LinkedIn','https://www.linkedin.com/company/byproductions/','M6.9 8.8H3.6V20h3.3V8.8zM5.3 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.6c0-3-1.6-4.9-4.3-4.9-1.4 0-2.4.8-2.8 1.5V8.8H10V20h3.3v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.3v-6.4z'),
+          ('YouTube','https://www.youtube.com/channel/UChxTBpGmEinNcXTjyPy5NnQ','M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z')]
+
+
+def site_url(path):
+    return path if path in LOCAL else BASE + quote(path, safe='/')
+
+
+def footer_form():
+    action = BASE + '/wp-admin/admin-ajax.php'
+    return f'''<form class="foot-form" method="post" action="{href(action)}" data-live-form data-placement="footer"{' data-preview' if PREVIEW else ''}>
+<input type="hidden" name="action" value="elementor_pro_forms_send_form"><input type="hidden" name="post_id" value="22"><input type="hidden" name="form_id" value="ab7071e"><input type="hidden" name="queried_id" value="22">
+<label class="ff"><input name="form_fields[name]" autocomplete="name" required placeholder=" "><span>שם ושם משפחה</span></label>
+<label class="ff"><input name="form_fields[field_c73883b]" type="tel" inputmode="tel" autocomplete="tel" required placeholder=" "><span>טלפון</span></label>
+<label class="ff wide"><input name="form_fields[email]" type="email" autocomplete="email" required placeholder=" "><span>אימייל</span></label>
+<label class="ff wide"><textarea name="form_fields[message]" rows="3" placeholder=" "></textarea><span>הודעה</span></label>
+<div class="ff-submit wide"><button class="button" type="submit">שליחה <span aria-hidden="true">←</span></button><p role="status" data-form-status></p></div></form>'''
+
+
+def footer_html():
+    cols = ''.join(f'<nav class="foot-col" aria-label="{e(h)}"><h4>{e(h)}</h4><ul>' + ''.join(f'<li><a href="{href(site_url(u))}">{e(t)}</a></li>' for t, u in links) + '</ul></nav>' for h, links in FOOTER_COLUMNS)
+    social = ''.join(f'<a href="{href(u)}" aria-label="{n}" class="soc"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="{d}"/></svg></a>' for n, u, d in SOCIAL)
+    return f'''<footer class="footer" id="contact"><div class="wrap">
+<div class="foot-top"><div class="foot-brand"><a class="brand" href="/" aria-label="B.Y Group, עמוד הבית">{image("/assets/logo.webp","B.Y Group")}</a><p>חברת הפקה שהיא שותפה לדרך</p><div class="foot-social">{social}</div></div>
+<section class="foot-contact" aria-labelledby="foot-contact-t"><h2 id="foot-contact-t">דברו איתנו</h2>{footer_form()}
+<div class="foot-lines"><a href="tel:{TEL}" class="foot-phone" dir="ltr">{PHONE_LABEL}</a><a href="https://waze.com/ul?q=%D7%94%D7%9E%D7%92%D7%A9%D7%99%D7%9E%D7%99%D7%9D%2020%20%D7%A4%D7%AA%D7%97%20%D7%AA%D7%A7%D7%95%D7%95%D7%94" class="foot-addr"><address>המגשימים 20 פתח תקווה, ת.ד. 7631, מיקוד 4934829</address></a>{whatsapp_link('footer','foot-wa','וואטסאפ')}</div></section></div>
+<div class="foot-cols">{cols}</div>
+<div class="footer-legal"><span dir="ltr">B.Y Group © 2026</span><nav aria-label="פרטיות ונגישות">{link('הצהרת נגישות',site_url('/הצהרת-נגישות/'))}{link('תנאי שימוש',site_url('/תנאי-שימוש/'))}{link('מדיניות פרטיות',site_url('/privacy-policy/'))}</nav></div></div></footer>'''
+
 
 def title_section(title,cta='',body=''):
     return f'<div class="sectionhead"><div><h2>{e(title)}</h2>{f"<p>{e(body)}</p>" if body else ""}</div>{cta}</div>'
 
 def close(title='מתכננים פרויקט?',desc='ספרו לנו מה אתם מתכננים, למי, ובאיזה מועד. משם נוכל לגבש יחד את הפורמט.'):
+    return ''
     return f'<section class="closing"><div class="wrap"><div><h2>{e(title)}</h2><p>{e(desc)}</p></div><div class="actions">{contact_link("השאירו פרטים","closing","button")}{whatsapp_link("closing","button light","וואטסאפ")}{phone_link("closing","button light")}</div></div></section>'
 
 def project_tiles(keys):
@@ -377,7 +411,7 @@ def write_home():
     home_faq={'@type':'FAQPage','@id':BASE+'/#faq','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in qa]}
     webpage={'@type':'WebPage','@id':BASE+'/#webpage','url':BASE+'/','name':'B.Y הפקות ותוכן | הפקת אירועי חברה, כנסים, ביתנים ותוכן','inLanguage':'he','isPartOf':{'@id':BASE+'/#website'},'about':{'@id':BASE+'/#organization'},'primaryImageOfPage':BASE+'/assets/showreel-poster-1280.webp'}
     clientlist={'@type':'ItemList','name':'בין לקוחותינו','itemListElement':[{'@type':'ListItem','position':i+1,'name':n} for i,n in enumerate(named)]}
-    shell('/','הפקת אירועי חברה, כנסים, ביתנים ותוכן',INTRO,hero+productions+content+exhibitions+about+clients+reviews+instagram+facts+contact_section(),[webpage,home_faq,clientlist],
+    shell('/','הפקת אירועי חברה, כנסים, ביתנים ותוכן',INTRO,hero+productions+content+exhibitions+about+clients+reviews+instagram+facts,[webpage,home_faq,clientlist],
           preload='<link rel="preload" as="image" href="/assets/showreel-poster-1280.webp" imagesrcset="/assets/showreel-poster-660.webp 660w, /assets/showreel-poster-1280.webp 1280w" imagesizes="100vw" fetchpriority="high">')
 
 
@@ -726,10 +760,10 @@ def write_about_contact():
     milestones=''.join(f'<li><time datetime="{year}">{year}</time><h3>{e(title)}</h3><p>{e(detail)}</p></li>' for year,title,detail in history)
     team = ''.join(f'<li><figure>{image(person["image"],person["name"])}<figcaption><strong>{e(person["name"])}</strong><span>{e(person["role"])}</span></figcaption></figure></li>' for person in SITE_MEDIA["team"])
     press = ''.join(f'<a class="press-card" href="{href(item["url"])}"><span>{e(item["source"])}</span><h3>{e(item["title"])}</h3></a>' for item in SITE_MEDIA['press'])
-    photo=image('/assets/hero-poster-1150.webp','אירוע RISE BEYOND של Lilly בהפקת BY',False,'banner')
-    top=portfolio_header(cr,'נעים להכיר, אנחנו B.Y','חברת הפקות, תוכן וביתנים. מאז 1998 אנחנו מלווים חברות וארגונים, מגיבוש הרעיון ועד לביצוע.',photo,link('הכירו את הצוות','#by-team','button plain'),'about-header')
+    hero_bg='https://www.by-p.com/wp-content/uploads/2024/01/Tomer-Foltyn-2022_11_29-Mobileye-IPO-0825-scaled.jpg'
+    top=f'''<header class="about-hero"><img class="about-hero-bg" src="{href(hero_bg)}" alt="אירוע ההנפקה של Mobileye בהפקת BY" fetchpriority="high" decoding="async"><div class="wrap about-hero-in">{cr}<span class="about-kicker" lang="en" dir="ltr">GET TO KNOW US BETTER</span><h1>נעים להכיר, אנחנו B.Y</h1><p class="deck">חברת הפקות, תוכן וביתנים. מאז 1998 אנחנו מלווים חברות וארגונים, מגיבוש הרעיון ועד לביצוע.</p><div class="actions"><a class="button" href="#by-team">הכירו את הצוות</a><a class="hero-anchor" href="#contact">דברו איתנו</a></div></div></header>'''
     story=section('הסיפור של BY',f'<ol class="milestone-list">{milestones}</ol>')
-    people=section('הצוות שלנו',f'<ul class="team-grid">{team}</ul>',anchor='by-team')
+    people=f'<section class="team-band" id="by-team" aria-labelledby="team-t"><div class="wrap"><p class="team-outline" aria-hidden="true" lang="en" dir="ltr">OUR TEAM</p><h2 id="team-t" class="team-title">הצוות שלנו</h2><ul class="team-grid">{team}</ul></div></section>'
     publications=section('BY בתקשורת',f'<div class="press-grid">{press}</div>')
     page={'@type':'AboutPage','url':canonical(ABOUT),'mainEntity':{'@id':BASE+'/#organization'}}
     shell(ABOUT,'אודות החברה','B.Y Group היא חברת הפקות, תוכן וביתנים שנוסדה ב-1998, עם צוותי קריאייטיב, וידאו והפקה.',top+story+people+publications+close(),[sc,page])

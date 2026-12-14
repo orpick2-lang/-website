@@ -58,9 +58,14 @@ for (const form of document.querySelectorAll('[data-live-form]')) {
     submit.disabled = true;
     status.textContent = 'שולחים את הפרטים…';
     try {
-      const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
-      const result = await response.json();
-      if (!response.ok || !result.success) throw new Error('Form rejected');
+      if (form.hasAttribute('data-preview')) {
+        // Preview host: the form posts to the live B.Y form endpoint; the browser cannot read the reply cross-origin.
+        await fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors' });
+      } else {
+        const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error('Form rejected');
+      }
       status.textContent = 'הפרטים התקבלו. צוות BY יחזור אליכם.';
       form.reset();
       contactEvent('by_lead_submitted', 'form', form.dataset.placement);
