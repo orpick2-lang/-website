@@ -87,6 +87,7 @@ function setupHeroVideo() {
   const parameters = new URLSearchParams({
     autoplay: '1', loop: '1', playlist: videoId, controls: '0',
     playsinline: '1', enablejsapi: '1', rel: '0', mute: '1',
+    modestbranding: '1', iv_load_policy: '3', disablekb: '1', fs: '0', cc_load_policy: '0',
     origin: location.origin
   });
   const frame = document.createElement('iframe');
@@ -105,11 +106,25 @@ function setupHeroVideo() {
           if (!motionPreference.matches) event.target.playVideo();
         },
         onStateChange(event) {
-          if (event.data === YT.PlayerState.PLAYING) background.classList.add('is-playing');
+          // Reveal the film only once YouTube's start-up title and controls have faded,
+          // and hide it again whenever it stops (so no pause/replay UI is ever seen).
+          if (event.data === YT.PlayerState.PLAYING) {
+            clearTimeout(background._reveal);
+            background._reveal = setTimeout(() => background.classList.add('is-playing'), 3200);
+          } else {
+            clearTimeout(background._reveal);
+            background.classList.remove('is-playing');
+            if (event.data === YT.PlayerState.ENDED || event.data === YT.PlayerState.PAUSED) {
+              if (!motionPreference.matches && !document.hidden) event.target.playVideo();
+            }
+          }
         },
         onAutoplayBlocked: usePoster,
         onError: usePoster
       }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !motionPreference.matches) player.playVideo?.();
     });
     motionPreference.addEventListener('change', (event) => {
       if (!event.matches) return;

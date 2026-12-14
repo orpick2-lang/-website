@@ -960,3 +960,59 @@ body { background: var(--base); }
 .about-kicker { text-align: right; }
 .team-outline { letter-spacing: .02em; }
 .about-hero-bg { color: transparent; }
+
+/* ===== Mobile fixes (Dec 2026) ===== */
+.skip:not(:focus) { clip: rect(0 0 0 0); clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+/* WhatsApp: separate round green button */
+.wa-fab { position: fixed; z-index: 6; left: max(22px, env(safe-area-inset-left,0px)); bottom: max(22px, env(safe-area-inset-bottom,0px)); width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; box-shadow: 0 10px 28px -8px #25d36699, 0 2px 6px #0b0c0e2e; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.wa-fab:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 16px 34px -10px #25d366b3, 0 2px 6px #0b0c0e2e; }
+.wa-fab:focus-visible { outline: 3px solid #0b0c0e; outline-offset: 3px; }
+.contact-float { display: none; }
+.copy h2:not(:first-child), .copy > div > h2:not(:first-child) { margin-top: 1.7em; }
+.copy h3:not(:first-child) { margin-top: 1.5em; }
+@media (max-width: 880px) {
+  .stats ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .stats li { padding: 26px 0 26px 0; padding-inline-start: 18px; border-inline-start: 1px solid #ffffff17; }
+  .stats li:nth-child(odd) { border-inline-start: 0; padding-inline-start: 0; }
+  .stats li:nth-child(n+3) { border-top: 1px solid #ffffff17; }
+  .stats li::before { display: none; }
+  .stats strong, .stats li:last-child strong { font-size: clamp(34px,9.5vw,48px); }
+  .stats .stat-label { font-size: .84rem; margin-top: 10px; }
+}
+@media (max-width: 767px) {
+  .contact-float { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.6fr); gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 10px 14px max(10px,env(safe-area-inset-bottom,0px)); background: color-mix(in srgb, var(--base) 94%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+  .contact-float > a { min-height: 48px; border-radius: 999px; font-size: .95rem; font-weight: 500; display: flex; align-items: center; justify-content: center; }
+  .float-phone { background: transparent; border: 1px solid #c9ccd2; color: var(--text); }
+  .float-lead { display: flex; background: var(--black); color: #fff; }
+  .wa-fab { width: 54px; height: 54px; bottom: calc(80px + env(safe-area-inset-bottom,0px)); left: 14px; }
+  .wa-fab svg { width: 28px; height: 28px; }
+  .footer { padding-bottom: calc(96px + env(safe-area-inset-bottom,0px)); }
+  .hero-content { padding-bottom: 44px; }
+  .hero .actions { gap: 16px; }
+  .case-hero .crumb, .about-hero .crumb { font-size: .78rem; margin-bottom: 28px; }
+  .case-hero h1 { font-size: clamp(34px,9.5vw,48px); }
+  .case-hero .actions .button { min-height: 46px; padding-inline: 20px; }
+  .pband { padding-block: 64px; }
+  .pband-head { gap: 18px; margin-bottom: 32px; }
+  .pband h2 { font-size: clamp(42px,12vw,60px); }
+  .sectionhead h2, .home-about h2, .answer h2 { font-size: clamp(32px,9vw,44px); }
+  .foot-contact h2 { font-size: clamp(40px,11vw,56px); }
+  .portfolio-intro { padding: 26px 20px 28px; }
+  .portfolio-intro h1 { font-size: clamp(30px,8.4vw,40px); }
+  .relatedlinks .button { min-height: 40px; }
+  .review-track { grid-auto-columns: 88%; }
+  .rv-summary { gap: 6px 12px; }
+  .team-outline { font-size: clamp(54px,17vw,90px); }
+  .milestone-list time { font-size: 44px; }
+  .faq-item summary { padding: 18px 0; font-size: 1rem; }
+  .page-links { overflow-x: auto; flex-wrap: nowrap; white-space: nowrap; scrollbar-width: none; }
+  .page-links::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 380px) {
+  .stats strong, .stats li:last-child strong { font-size: 30px; }
+  .pc h3, .cols-5 .pc h3 { font-size: 14.5px; }
+}
+/* Showreel: crop YouTube's chrome out of frame and block all interaction */
+.hero-video, .hero-video iframe { pointer-events: none !important; user-select: none; }
+.hero-video iframe { transform: translate(-50%,-50%) scale(1.22); }
+.hero-video { transition: opacity .9s ease; }
