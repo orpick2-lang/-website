@@ -68,6 +68,7 @@ SITE_MEDIA = json.loads(Path('site-media.json').read_text())
 CATEGORY_CONTENT = json.loads(Path('category-content.json').read_text())
 PROJECT_DATA = {entry['path']: entry for entry in json.loads(Path('projects-content.json').read_text())}
 PROJECT_CATEGORIES = {}
+TEAM_PAGES = json.loads(Path('team-pages.json').read_text())
 CRUMBS = json.loads(Path('crumbs.json').read_text()) if Path('crumbs.json').exists() else {}
 ALTERNATES = json.loads(Path('alternates.json').read_text()) if Path('alternates.json').exists() else {}
 for category in CATEGORIES.values():
@@ -75,7 +76,7 @@ for category in CATEGORIES.values():
         PROJECT_CATEGORIES.setdefault(item['path'], []).append(category)
 def service_path(key): return '/project_type/' + SERVICES[key][1] + '/'
 def project_path(key): return '/projects/' + key + '/'
-LOCAL = {'/', BLOG, EN_BLOG, ABOUT, CONTACT, *PROJECT_DATA, *PROJECT_REDIRECTS, *CATEGORIES, *(p['path'] for p in POSTS.values()), *(service_path(k) for k in SERVICES), *(project_path(k) for k in PROJECTS)}
+LOCAL = {'/', BLOG, EN_BLOG, ABOUT, CONTACT, *(ABOUT+t['slug']+'/' for t in TEAM_PAGES), *PROJECT_DATA, *PROJECT_REDIRECTS, *CATEGORIES, *(p['path'] for p in POSTS.values()), *(service_path(k) for k in SERVICES), *(project_path(k) for k in PROJECTS)}
 SITE_ASSET = '/assets/'
 import hashlib
 ASSET_VERSION = hashlib.md5((Path('dist/assets/site.css').read_bytes()+Path('dist/assets/site.js').read_bytes())).hexdigest()[:10]
@@ -202,7 +203,7 @@ def shell(path,title,desc,body,schema=(),lang='he',seo_title='', index=True, soc
         social_image = BASE + quote(social_image, safe='/')
     title=pretty(seo_title) if seo_title else title+' | '+SITE_TITLE
     schema=[x for x in schema if x]
-    pagetypes=('WebPage','AboutPage','CollectionPage','ContactPage')
+    pagetypes=('WebPage','AboutPage','CollectionPage','ContactPage','ProfilePage')
     if not any(x.get('@type') in pagetypes for x in schema):
         schema.append({'@type':'WebPage','@id':canonical(path)+'#webpage','url':canonical(path),'name':title,'description':desc,'inLanguage':lang,'isPartOf':{'@id':BASE+'/#website'},'about':{'@id':BASE+'/#organization'},'primaryImageOfPage':social_image})
     structured={'@context':'https://schema.org','@graph':[ORGANIZATION,{'@type':'WebSite','@id':BASE+'/#website','name':SITE_TITLE,'alternateName':'B.Y הפקות ותוכן','url':BASE+'/','inLanguage':['he','en'],'publisher':{'@id':BASE+'/#organization'}},*schema]}
@@ -861,6 +862,31 @@ def write_blog():
         if p['image']: data['image']=p['image']
         shell(pth,title,pretty(p.get('seo_description') or desc),article+projects+articles+close(),[sc,data],lang=p['lang'],seo_title=p.get('seo_title',''),index=p['lang']=='he',social_image=p.get('image',''))
 
+
+def write_team_pages():
+    for t in TEAM_PAGES:
+        path = ABOUT + t['slug'] + '/'
+        cr, sc = breadcrumbs([('אודות', ABOUT), (t['title'], path)])
+        bio = ''.join(f'<p>{e(x)}</p>' for x in t['bio'])
+        skills = ''.join(f'<li><span class="sk-n">{i+1:02d}</span><span>{e(x)}</span></li>' for i, x in enumerate(t['skills']))
+        press = ''.join(f'<a class="tp-press" href="{href(m["url"])}"><span class="tp-press-img"><img src="{href(m["image"])}" alt="{href(m["alt"])}" loading="lazy" decoding="async"></span><span class="tp-press-src">{e(m["source"])}</span><h3>{e(m["title"])}</h3><span class="tp-press-go" aria-hidden="true">לכתבה ←</span></a>' for m in t['press'])
+        top = (f'<header class="tp-hero"><img class="tp-hero-bg" src="{href(t["hero"])}" alt="" fetchpriority="high" decoding="async"><div class="wrap tp-hero-in">{cr}'
+               f'<div class="tp-hero-grid"><div class="tp-portrait">{image(t["portrait"], t["name"], False) if t["portrait"].startswith("/") else f"""<img src="{href(t['portrait'])}" alt="{href(t['name'])}">"""}</div>'
+               f'<div class="tp-id"><span class="pband-en" lang="en" dir="ltr">B.Y GROUP TEAM</span><h1>{e(t["name"])}</h1><p class="tp-role">{e(t["role"])}</p><p class="tp-lead">{e(t["lead"])}</p>'
+               f'<div class="actions">{contact_link("דברו עם " + t["name"].split()[0], "team_page", "button")}<a class="hero-anchor" href="{ABOUT}#by-team">לכל הצוות</a></div></div></div></div></header>')
+        body = (f'<section class="wrap tp-body"><div class="tp-bio"><h2>על {e(t["name"].split()[0])}</h2>{bio}</div>'
+                f'<aside class="tp-skills"><h2>תחומי מומחיות</h2><ol>{skills}</ol></aside></section>')
+        if press:
+            body += f'<section class="tp-press-band"><div class="wrap"><h2>אזכורים בתקשורת</h2><div class="tp-press-grid">{press}</div></div></section>'
+        person = {'@type': 'Person', '@id': canonical(path) + '#person', 'name': t['name'].replace("'", "׳") if False else t['name'], 'jobTitle': t['role'], 'description': t['lead'],
+                  'image': t['portrait'] if t['portrait'].startswith('http') else BASE + t['portrait'], 'url': canonical(path),
+                  'worksFor': {'@id': BASE + '/#organization'}, 'knowsAbout': t['skills']}
+        if t['press']:
+            person['subjectOf'] = [{'@type': 'NewsArticle', 'headline': m['title'], 'url': m['url'], 'publisher': {'@type': 'Organization', 'name': m['source']}} for m in t['press']]
+        page = {'@type': 'ProfilePage', '@id': canonical(path) + '#webpage', 'url': canonical(path), 'name': t['seo_title'], 'inLanguage': 'he', 'mainEntity': {'@id': canonical(path) + '#person'}, 'isPartOf': {'@id': BASE + '/#website'}}
+        shell(path, t['title'], t['desc'], top + body, [sc, person, page], seo_title=t['seo_title'], social_image=t['hero'])
+
+
 def write_about_contact():
     cr,sc=breadcrumbs([('אודות',ABOUT)])
     history = [
@@ -1030,6 +1056,7 @@ write_projects()
 write_project_redirects()
 write_blog()
 write_about_contact()
+write_team_pages()
 write_taxonomies()
 write_english_blog()
 write_crawl_files()
