@@ -517,7 +517,7 @@ def write_home():
            ('PROJECTS','אלפי','','פרויקטים שהפקנו','אירועים, כנסים, ביתנים ותוכן',''),
            ('DEPARTMENTS','3','','מחלקות','הפקת אירועים, תוכן ותערוכות','count'),
            ('WORLDWIDE','בארץ','ובחו״ל','פריסה','אירועים, כנסים וביתנים בכל העולם','')]
-    stat_html=''.join(f'<li><span class="kpi-en" lang="en" dir="ltr"><b>{i+1:02d}</b>{en}</span><strong class="kpi-num"><span class="stat-num"'+(f' data-count="{a}"' if c else '')+f'>{e(a)}</span>'+(f'<span class="kpi-unit">{e(u)}</span>' if u else '')+f'</strong><span class="kpi-title">{e(t)}</span><span class="kpi-sub">{e(sub)}</span></li>' for i,(en,a,u,t,sub,c) in enumerate(stats))
+    stat_html=''.join(f'<li><span class="kpi-en" lang="en" dir="ltr">{en}</span><strong class="kpi-num"><span class="stat-num"'+(f' data-count="{a}"' if c else '')+f'>{e(a)}</span>'+(f'<span class="kpi-unit">{e(u)}</span>' if u else '')+f'</strong><span class="kpi-title">{e(t)}</span><span class="kpi-sub">{e(sub)}</span></li>' for i,(en,a,u,t,sub,c) in enumerate(stats))
     hero=f'''<section class="hero" aria-label="B.Y הפקות ותוכן">
 <div class="hero-media"><div class="hero-glow" aria-hidden="true"></div><div class="hero-video" data-video-background="v5xcp3cIclc" aria-hidden="true"></div></div>
 <div class="wrap hero-content"><h1><bdi>B.Y</bdi> הפקות ותוכן</h1><p class="hero-tagline">חברת הפקה שהיא שותפה לדרך</p>
@@ -600,6 +600,9 @@ def write_services():
         path=service_path(key)
         parent={'medical':'conferences','video':'studio','ai':'studio','concept':'events'}.get(key)
         rows=[(SERVICES[parent][0],service_path(parent))] if parent else []
+        if not rows:
+            owner=next(((g_label,category_path(g_slug)) for g_label,g_slug,g_children in GROUPS if any(category_path(c)==path for _,c in g_children)),None)
+            if owner: rows=[owner]
         crumb,schema=breadcrumbs([*rows,(label,path)])
         cover=CATEGORY_COVERS.get(path)
         hero=image(cover,title,False,'banner') if cover else image('/assets/'+projects[0]+'.webp',PROJECTS[projects[0]][0],False,'banner')
