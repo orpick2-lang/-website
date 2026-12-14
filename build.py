@@ -71,6 +71,7 @@ CATEGORY_COVERS = {
     '/project_type/כנסים-ממשלתיים/': '/assets/hybrid-conference-production.webp',
     '/project_type/ביתנים-ותערוכות/': '/assets/roche.webp',
     '/project_type/תוכן-וקריאייטיב/': '/assets/showreel-poster-1280.webp',
+    '/project_type/מיתוג-חלל-פנים-חוץ/': '/assets/dyson-flagship-store-launch-big-glilot.webp',
     '/project_type/אירועי-חברה/': 'https://www.by-p.com/wp-content/uploads/2026/01/DC0_8305-scaled.jpg',
 }
 for _path, _cover in CATEGORY_COVERS.items():
@@ -434,7 +435,7 @@ def category_picture(path, fallback=''):
     cat = CATEGORIES.get(path)
     if not cat:
         return fallback
-    return cat['og_image'] or next((p['image'] for p in cat['projects'] if p['image']), '') or fallback
+    return CATEGORY_COVER.get(path) or cat['og_image'] or next((p['image'] for p in cat['projects'] if p['image']), '') or fallback
 
 
 def pillar_band(anchor, english, title, desc, parent, items, tone, cols, feature=False):
