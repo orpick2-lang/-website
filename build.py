@@ -69,6 +69,30 @@ CATEGORY_COVERS = {'/project_type/ביתנים-וחללים-מסחריים/': '/
 for _path, _cover in CATEGORY_COVERS.items():
     if _path in CATEGORIES:
         CATEGORIES[_path]['og_image'] = _cover
+
+
+def _landscape(url):
+    m = re.search(r'-(\d+)x(\d+)\.\w+$', url)
+    return not m or int(m[1]) >= int(m[2])
+
+
+def _allocate_covers():
+    # One distinct cover per category, so tiles and menus never repeat the same photo
+    used, covers = set(), {}
+    order = sorted(CATEGORIES, key=lambda k: (k not in CATEGORY_COVERS, not CATEGORIES[k].get('og_image')))
+    for path in order:
+        cat = CATEGORIES[path]
+        pics = [cat.get('og_image')] if cat.get('og_image') else []
+        projects = [x.get('image') for x in cat.get('projects', []) if x.get('image')]
+        pics += [x for x in projects if _landscape(x)] + [x for x in projects if not _landscape(x)]
+        choice = next((x for x in pics if x not in used), pics[0] if pics else '')
+        if choice:
+            used.add(choice)
+            covers[path] = choice
+    return covers
+
+
+CATEGORY_COVER = _allocate_covers()
 SITE_MEDIA = json.loads(Path('site-media.json').read_text())
 CATEGORY_CONTENT = json.loads(Path('category-content.json').read_text())
 PROJECT_DATA = {entry['path']: entry for entry in json.loads(Path('projects-content.json').read_text())}
@@ -123,8 +147,7 @@ def related_areas(pairs, hebrew=True):
     """Related categories as image tiles: each with the category's own cover image."""
     tiles = []
     for label, address in pairs:
-        cat = CATEGORIES.get(address, {})
-        pic = cat.get('og_image') or next((x['image'] for x in cat.get('projects', []) if x.get('image')), '')
+        pic = CATEGORY_COVER.get(address, '')
         img = f'<img src="{href(pic)}" alt="" loading="lazy" decoding="async">' if pic else ''
         tiles.append(f'<a class="rel-tile{"" if pic else " no-img"}" href="{href(address)}">{img}<span class="rel-copy"><strong>{e(label)}</strong><span class="rel-go">{"לתחום" if hebrew else "Explore"} <span aria-hidden="true">←</span></span></span></a>')
     if not tiles:
@@ -200,8 +223,7 @@ def group_links(group, current_path, index=0):
     pairs = [(caption, category_path(child)) for caption, child in children]
     items = ''.join(f'<li><a href="{href(url)}"' + (' aria-current="page"' if url == current_path else '') + f'>{e(caption)}</a></li>' for caption, url in pairs)
     active = current_path == parent or any(current_path == url for _, url in pairs)
-    cat = CATEGORIES.get(parent, {})
-    pic = cat.get('og_image') or next((x['image'] for x in cat.get('projects', []) if x.get('image')), '')
+    pic = CATEGORY_COVER.get(parent, '')
     sub_id = f'dw-sub-{index}'
     current = ' aria-current="page"' if current_path == parent else ''
     return (f'<div class="dw-group{" is-active" if active else ""}" data-dw-group data-image="{href(pic)}">'
@@ -671,8 +693,7 @@ def subcategory_strip(path):
     cards = []
     for caption, slug in children:
         address = category_path(slug)
-        cat = CATEGORIES.get(address, {})
-        pic = cat.get('og_image') or next((x['image'] for x in cat.get('projects', []) if x.get('image')), '')
+        pic = CATEGORY_COVER.get(address, '')
         img = f'<span class="sc-img"><img src="{href(pic)}" alt="" loading="lazy" decoding="async"></span>' if pic else '<span class="sc-img empty" aria-hidden="true"></span>'
         cards.append(f'<li><a href="{href(address)}">{img}<span class="sc-name">{e(caption)}</span><span class="sc-go" aria-hidden="true">←</span></a></li>')
     return (f'<section class="subcats" aria-labelledby="subcats-t"><div class="wrap"><div class="subcats-head"><span class="pband-en" lang="en" dir="ltr">OUR SERVICES</span>'
@@ -1280,7 +1301,7 @@ def write_taxonomies():
             summary=summary[:180].rsplit(' ',1)[0]+'.'
         elif summary and summary[-1] not in '.!?':
             summary+='.'
-        picture=cat['og_image'] or next((x['image'] for x in items if x['image']),'')
+        picture=CATEGORY_COVER.get(path) or cat['og_image'] or next((x['image'] for x in items if x['image']),'')
         banner=image(picture,label,False,'banner') if picture else ''
         if lang=='he':
             contact=contact_link("לתכנון פרויקט","category","button")+whatsapp_link("category","button light","וואטסאפ")
