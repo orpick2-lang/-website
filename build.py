@@ -603,7 +603,7 @@ def write_services():
         crumb,schema=breadcrumbs([*rows,(label,path)])
         cover=CATEGORY_COVERS.get(path)
         hero=image(cover,title,False,'banner') if cover else image('/assets/'+projects[0]+'.webp',PROJECTS[projects[0]][0],False,'banner')
-        actions=contact_link('לתכנון פרויקט','service','button')+whatsapp_link('service','button light','וואטסאפ')
+        actions=contact_link('לתכנון פרויקט','service','button')
         original,lead,original_body,faq=original_category(path)
         top=portfolio_header(crumb,original.get('title') or title,intro,hero,actions,'service-header',summary_html=lead)
         info=''.join(f'<section class="detail-card"><h3>{e(head)}</h3><p>{e(text)}</p></section>' for head,text in sections)
@@ -1253,7 +1253,7 @@ def write_footer_pages():
         crumb, crumb_schema = breadcrumbs([(page['title'], path)])
         cover = page['cover']
         visual = image(cover, page['title'], False, 'banner')
-        actions = contact_link('לתכנון פרויקט', 'landing', 'button') + whatsapp_link('landing', 'button light', 'וואטסאפ')
+        actions = contact_link('לתכנון פרויקט', 'landing', 'button')
         top = portfolio_header(crumb, page['title'], page['lead'], visual, actions, 'service-header')
         projects = landing_projects_band(page['projects_title'], page['projects'])
         steps = ''
@@ -1443,7 +1443,7 @@ def write_taxonomies():
         picture=CATEGORY_COVER.get(path) or cat['og_image'] or next((x['image'] for x in items if x['image']),'')
         banner=image(picture,label,False,'banner') if picture else ''
         if lang=='he':
-            contact=contact_link("לתכנון פרויקט","category","button")+whatsapp_link("category","button light","וואטסאפ")
+            contact=contact_link("לתכנון פרויקט","category","button")
             guide=f'<h2>מה כדאי להכין לפני שפונים?</h2><p>{e(CATEGORY_GUIDE[slug])}</p>' if slug in CATEGORY_GUIDE else ''
             project_title='פרויקטים שהפקנו'
             related_links = [(category_title(parent),category_path(parent))] if parent!=slug else []
