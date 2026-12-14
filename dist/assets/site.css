@@ -1333,3 +1333,5 @@ html, body, .pband.light, .section, .is-inner main { background-color: var(--bas
   .wa-fab { bottom: calc(84px + env(safe-area-inset-bottom,0px)); }
   .footer { padding-bottom: calc(100px + env(safe-area-inset-bottom,0px)); }
 }
+.g-mark { background: #fff !important; width: 34px; height: 34px; box-shadow: 0 0 0 1px var(--line); font-size: 0; }
+.g-mark svg { display: block; }
