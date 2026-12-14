@@ -157,6 +157,7 @@ def form_html(placement):
 def contact_controls():
     wa_icon = '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.7-5.7C5.1 9.9 10 5.2 16 5.2s10.9 4.7 10.9 10.6S22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>'
     return f'''<a class="wa-fab" href="https://wa.me/972524545414" data-channel="whatsapp" data-placement="floating" aria-label="שליחת הודעת וואטסאפ ל-B.Y Group">{wa_icon}</a>
+<a class="quote-tab" href="{form_link()}" data-lead data-channel="form_open" data-placement="side_tab" aria-haspopup="dialog"><span>להצעת מחיר</span></a>
 <aside class="contact-float" aria-label="אפשרויות יצירת קשר">{phone_link('floating','float-phone','חיוג')}{contact_link('השארת פרטים','floating','button float-lead')}</aside>
 <dialog class="lead-dialog lead2" id="lead-dialog" aria-labelledby="lead-title"><div class="lead2-shell" dir="rtl">
 <aside class="lead2-side"><img src="https://www.by-p.com/wp-content/uploads/2024/01/Tomer-Foltyn-2022_11_29-Mobileye-IPO-0825-scaled.jpg" alt="" loading="lazy" decoding="async"><div class="lead2-side-in"><span class="lead2-logo">{image("/assets/logo.webp","B.Y Group")}</span><p class="lead2-quote">חברת הפקה שהיא שותפה לדרך</p>
@@ -442,13 +443,12 @@ def write_home():
         ('מה מפיק הסטודיו לתוכן ווידאו?', SERVICES['studio'][4]),
         ('אילו כנסים B.Y מפיקה?', SERVICES['conferences'][4]+' '+SERVICES['medical'][4])]
     faq_html=''.join(f'<details class="faq-item"{" open" if i==0 else ""}><summary>{e(q)}</summary><div><p>{e(a)}</p></div></details>' for i,(q,a) in enumerate(qa))
-    facts=f'''<section class="section wrap answer" aria-labelledby="answer-title"><div class="answer-grid"><div><h2 id="answer-title">B.Y בקצרה</h2>
-<dl class="facts"><div><dt>שם</dt><dd>B.Y Group · B.Y הפקות ותוכן</dd></div><div><dt>תחומים</dt><dd>הפקת אירועי חברה וכנסים, ביתנים לתערוכות, תוכן ווידאו, חללים מסחריים</dd></div><div><dt>שנת הקמה</dt><dd>1998</dd></div><div><dt>משרדים</dt><dd>המגשימים 20, פתח תקווה</dd></div><div><dt>פעילות</dt><dd>ישראל וחו״ל</dd></div><div><dt>טלפון</dt><dd><a href="tel:{TEL}" dir="ltr">{PHONE_LABEL}</a></dd></div></dl></div>
+    facts=f'''<section class="section wrap home-faq" aria-labelledby="faq-t"><div class="faq-grid"><div class="faq-head"><span class="pband-en" lang="en" dir="ltr">FAQ</span><h2 id="faq-t">שאלות ותשובות</h2><p>לא מצאתם תשובה? {contact_link('דברו איתנו','home_faq','textlink')}</p></div>
 <div class="faq-list">{faq_html}</div></div></section>'''
     home_faq={'@type':'FAQPage','@id':BASE+'/#faq','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in qa]}
     webpage={'@type':'WebPage','@id':BASE+'/#webpage','url':BASE+'/','name':'B.Y הפקות ותוכן | הפקת אירועי חברה, כנסים, ביתנים ותוכן','inLanguage':'he','isPartOf':{'@id':BASE+'/#website'},'about':{'@id':BASE+'/#organization'},'primaryImageOfPage':BASE+'/assets/showreel-poster-1280.webp'}
     clientlist={'@type':'ItemList','name':'בין לקוחותינו','itemListElement':[{'@type':'ListItem','position':i+1,'name':n} for i,n in enumerate(named)]}
-    shell('/','הפקת אירועי חברה, כנסים, ביתנים ותוכן',INTRO,hero+exhibitions+productions+content+about+clients+instagram+facts+reviews,[webpage,home_faq,clientlist],
+    shell('/','הפקת אירועי חברה, כנסים, ביתנים ותוכן',INTRO,hero+exhibitions+productions+content+about+clients+instagram+reviews+facts,[webpage,home_faq,clientlist],
           preload='<link rel="preload" as="image" href="/assets/showreel-poster-1280.webp" imagesrcset="/assets/showreel-poster-660.webp 660w, /assets/showreel-poster-1280.webp 1280w" imagesizes="100vw" fetchpriority="high">')
 
 

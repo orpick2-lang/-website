@@ -1220,3 +1220,24 @@ html, body, .pband.light, .section, .is-inner main { background-color: var(--bas
 }
 .lead2-alt .chat-mark { display: none; }
 .lead2-side-in { padding-top: clamp(32px,3.4vw,48px); }
+
+/* ===== Homepage FAQ (end of page, before the footer) ===== */
+.home-faq { border-top: 1px solid var(--line); padding-block: clamp(80px,9vw,140px); }
+.faq-grid { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: clamp(32px,6vw,110px); align-items: start; }
+.faq-head { position: sticky; top: calc(var(--header) + 32px); }
+.faq-head h2 { font-size: clamp(40px,5.4vw,84px); font-weight: 200; letter-spacing: -.05em; line-height: 1; }
+.faq-head p { margin-top: 22px; color: var(--muted); font-weight: 300; }
+.home-faq .faq-item summary { padding: 26px 0; font-size: clamp(17px,1.45vw,22px); font-weight: 400; letter-spacing: -.01em; }
+.home-faq .faq-item summary::after { content: ""; width: 34px; height: 34px; flex: none; border-radius: 50%; border: 1px solid var(--line); background: linear-gradient(currentColor,currentColor) center/11px 1px no-repeat, linear-gradient(currentColor,currentColor) center/1px 11px no-repeat; transition: transform .35s var(--ease), background-color .3s; }
+.home-faq .faq-item[open] summary::after { transform: rotate(45deg); background-color: var(--black); color: #fff; border-color: var(--black); }
+.home-faq .faq-item > div { color: var(--muted); font-weight: 300; font-size: 1.04rem; padding-bottom: 28px; }
+@media (max-width: 880px) { .faq-grid { grid-template-columns: 1fr; } .faq-head { position: static; } }
+
+/* ===== Desktop side tab: quote request ===== */
+.quote-tab { display: none; }
+@media (min-width: 768px) {
+  .quote-tab { display: flex; position: fixed; z-index: 6; left: 0; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; text-orientation: mixed; align-items: center; gap: 10px; padding: 22px 12px; background: var(--black); color: #fff; border-radius: 0 14px 14px 0; font: 500 .95rem/1 Heebo, sans-serif; letter-spacing: .04em; box-shadow: 0 18px 40px -16px #0b0c0e8c; transition: padding .3s var(--ease), background .3s; }
+  .quote-tab span { transform: rotate(180deg); }
+  .quote-tab::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #7ee2a8; box-shadow: 0 0 0 4px #7ee2a833; }
+  .quote-tab:hover { padding-inline-start: 18px; background: var(--accent); }
+}
