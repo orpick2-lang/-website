@@ -1,3 +1,4 @@
+const L = (he, en) => (document.documentElement.lang === 'en' ? en : he);
 const menu = document.querySelector('[data-menu]');
 const drawer = document.querySelector('#navigation');
 const lead = document.querySelector('#lead-dialog');
@@ -57,12 +58,12 @@ for (const form of document.querySelectorAll('[data-live-form]')) {
     if (submit.disabled) return;
     if (!form.checkValidity()) { form.reportValidity(); return; }
     submit.disabled = true;
-    status.textContent = 'שולחים את הפרטים…';
+    status.textContent = L('שולחים את הפרטים…', 'Sending…');
     const picked = [...form.querySelectorAll('.chip[aria-pressed="true"]')].map((chip) => chip.dataset.topic);
     const note = form.querySelector('textarea');
     const original = note ? note.value : '';
     const extras = [...form.querySelectorAll('[data-extra]')].filter((f) => f.value.trim()).map((f) => f.dataset.extra + ': ' + f.value.trim());
-    const header = [...(picked.length ? ['נושא: ' + picked.join(', ')] : []), ...extras];
+    const header = [...(picked.length ? [L('נושא: ', 'Topic: ') + picked.join(', ')] : []), ...extras];
     if (header.length && note) note.value = header.join('\n') + (original ? '\n' + original : '');
     try {
       if (form.hasAttribute('data-preview')) {
@@ -73,14 +74,14 @@ for (const form of document.querySelectorAll('[data-live-form]')) {
         const result = await response.json();
         if (!response.ok || !result.success) throw new Error('Form rejected');
       }
-      status.textContent = 'הפרטים התקבלו. צוות BY יחזור אליכם.';
+      status.textContent = L('הפרטים התקבלו. צוות BY יחזור אליכם.', 'Thank you! The B.Y team will be in touch.');
       form.reset();
       for (const chip of form.querySelectorAll('.chip')) chip.setAttribute('aria-pressed', 'false');
       const done = form.parentElement.querySelector('.lead2-done');
       if (done) { form.hidden = true; form.parentElement.querySelectorAll('h2, .lead-subtitle').forEach((n) => { n.hidden = true; }); done.hidden = false; }
       contactEvent('by_lead_submitted', 'form', form.dataset.placement);
     } catch {
-      status.textContent = 'לא ניתן היה לאשר את השליחה. אפשר לנסות שוב או לחייג ל-03-9242682.';
+      status.textContent = L('לא ניתן היה לאשר את השליחה. אפשר לנסות שוב או לחייג ל-03-9242682.', 'We could not confirm your submission. Please try again or call +972-3-9242682.');
       if (note) note.value = original;
     } finally {
       submit.disabled = false;
@@ -411,7 +412,7 @@ if (dwGroups.length) {
 for (const input of document.querySelectorAll('[data-cv]')) {
   input.addEventListener('change', () => {
     const name = input.closest('.cv-drop').querySelector('[data-cv-name]');
-    name.textContent = input.files[0] ? input.files[0].name : 'צירוף קורות חיים';
+    name.textContent = input.files[0] ? input.files[0].name : L('צירוף קורות חיים', 'Attach your CV');
     input.closest('.cv-drop').classList.toggle('has-file', !!input.files[0]);
   });
 }
