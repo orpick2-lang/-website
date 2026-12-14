@@ -2230,3 +2230,29 @@ body.is-home .foot-contact h2 { font-size: clamp(34px,4.4vw,64px); }
 .blog-all { overflow-x: clip; }
 .blog-hero .pband-en, .legal-hero .pband-en, .tp-id .pband-en { display: block; text-align: right; }
 .top.is-hidden { transform: none; }
+
+/* ===== About: story + motto ===== */
+.ab-story { padding-block: clamp(72px,8vw,124px); }
+.ab-story-grid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,.85fr); gap: clamp(40px,7vw,120px); align-items: start; }
+.ab-story-text h2 { font-size: clamp(36px,4.2vw,64px); font-weight: 200; letter-spacing: -.05em; margin: 12px 0 28px; }
+.ab-story-text p { font-size: clamp(17px,1.3vw,20px); line-height: 1.9; font-weight: 300; color: #2a2d33; max-width: 62ch; }
+.ab-story-text p + p { margin-top: 1.1em; }
+.ab-story-text .ab-lead { font-size: clamp(21px,1.8vw,28px); line-height: 1.55; color: var(--text); }
+.ab-story-text a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.ab-timeline { position: sticky; top: calc(var(--header) + 32px); display: grid !important; grid-template-columns: 1fr !important; gap: 0 !important; padding: 0; margin: 0; border-inline-start: 1px solid var(--line); }
+.ab-timeline li { position: relative; border-top: 0 !important; padding: 0 28px 34px !important; }
+.ab-timeline li::before { content: ""; position: absolute; top: 10px; inset-inline-start: -6px; width: 11px; height: 11px; border-radius: 50%; background: var(--base); border: 2px solid var(--accent); }
+.ab-timeline time { display: block; font-size: clamp(34px,3.2vw,48px); font-weight: 100; letter-spacing: -.04em; line-height: 1; color: var(--text); }
+.ab-timeline h3 { margin-top: 8px; font-size: 1.1rem; font-weight: 500; }
+.ab-timeline p { margin-top: 6px; font-size: .92rem; line-height: 1.7; color: #4a4e55; }
+.ab-motto { position: relative; isolation: isolate; overflow: hidden; background: #0b0c0e; color: #fff; padding-block: clamp(80px,9vw,140px); }
+.ab-motto::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 100% at 0% 0%, #1e3a5f8c 0%, transparent 65%); }
+.ab-motto::after { content: "”"; position: absolute; top: -0.12em; inset-inline-end: 4vw; z-index: -1; font: 900 clamp(240px,30vw,460px)/1 Georgia, serif; color: #ffffff0a; }
+.ab-motto .pband-en { color: #ffffff80; display: block; text-align: right; }
+.ab-motto blockquote { margin: 18px 0 0; max-width: 1100px; }
+.ab-motto-big { font-size: clamp(28px,3.4vw,52px); font-weight: 200; letter-spacing: -.035em; line-height: 1.25; color: #fff; }
+.ab-motto blockquote p + p { margin-top: clamp(20px,2.4vw,32px); max-width: 64ch; font-size: clamp(17px,1.3vw,20px); line-height: 1.85; font-weight: 300; color: #ffffffb3; }
+@media (max-width: 900px) { .ab-story-grid { grid-template-columns: 1fr; } .ab-timeline { position: static; } }
+.ab-story-text .pband-en { display: block; text-align: right; }
+.ab-timeline { border-top: 0 !important; }
+.ab-timeline::before, .ab-timeline::after { display: none !important; }
