@@ -2059,3 +2059,9 @@ dialog.drawer.dw[open] { animation: dw-in .55s cubic-bezier(.2,.7,.1,1) both; }
 .cv-drop.has-file { border-style: solid; border-color: var(--accent); }
 .cv-drop.has-file .cv-ic { background: var(--accent); }
 @media (max-width: 640px) { .job-form .lf-grid { grid-template-columns: 1fr; } .job-apply { padding: 18px 16px; } }
+
+/* ===== Homepage H2 scale (-20%) ===== */
+body.is-home .pband-head h2 { font-size: clamp(42px,5.8vw,84px); }
+body.is-home .home-about h2 { font-size: clamp(38px,4.8vw,70px); }
+body.is-home .clients-head h2, body.is-home .section .sectionhead h2, body.is-home .home-faq h2, body.is-home .reviews-head h2, body.is-home section h2#faq-t { font-size: clamp(34px,4.4vw,64px); }
+body.is-home .foot-contact h2 { font-size: clamp(34px,4.4vw,64px); }
