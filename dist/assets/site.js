@@ -119,7 +119,9 @@ function setupHeroVideo() {
           // and hide it again whenever it stops (so no pause/replay UI is ever seen).
           if (event.data === YT.PlayerState.PLAYING) {
             clearTimeout(background._reveal);
-            background._reveal = setTimeout(() => background.classList.add('is-playing'), 2600);
+            // Phones show YouTube's play/pause bar for a few seconds after start; wait it out.
+            const wait = window.matchMedia('(pointer: coarse), (max-width: 900px)').matches ? 5200 : 3000;
+            background._reveal = setTimeout(() => background.classList.add('is-playing'), wait);
           } else {
             clearTimeout(background._reveal);
             background.classList.remove('is-playing');

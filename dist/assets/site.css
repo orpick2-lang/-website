@@ -1335,3 +1335,6 @@ html, body, .pband.light, .section, .is-inner main { background-color: var(--bas
 }
 .g-mark { background: #fff !important; width: 34px; height: 34px; box-shadow: 0 0 0 1px var(--line); font-size: 0; }
 .g-mark svg { display: block; }
+/* Never let a tap reach the YouTube frame (that is what brings its controls back) */
+.hero-media { pointer-events: none; }
+.hero-content, .hero .actions { position: relative; z-index: 2; }
