@@ -74,7 +74,7 @@ CATEGORY_COVERS = {
     '/project_type/הפקות/': '/assets/lilly-rise-beyond-2026.webp',
     '/project_type/כנסים-ממשלתיים/': '/assets/hybrid-conference-production.webp',
     '/project_type/ביתנים-ותערוכות/': '/assets/roche.webp',
-    '/project_type/תוכן-וקריאייטיב/': '/assets/showreel-poster-1280.webp',
+    '/project_type/תוכן-וקריאייטיב/': 'https://www.by-p.com/wp-content/uploads/2025/09/תמונת-רקע-scaled.jpg',
     '/project_type/אירועי-חברה/': 'https://www.by-p.com/wp-content/uploads/2024/05/פוסט-אירוע-מופע-scaled.jpg',
 }
 for _path, _cover in CATEGORY_COVERS.items():
