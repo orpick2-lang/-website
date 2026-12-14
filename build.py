@@ -71,6 +71,7 @@ CATEGORY_COVERS = {
     '/project_type/כנסים-ממשלתיים/': '/assets/hybrid-conference-production.webp',
     '/project_type/ביתנים-ותערוכות/': '/assets/roche.webp',
     '/project_type/תוכן-וקריאייטיב/': '/assets/showreel-poster-1280.webp',
+    '/project_type/אירועי-חברה/': 'https://www.by-p.com/wp-content/uploads/2026/01/DC0_8305-scaled.jpg',
 }
 for _path, _cover in CATEGORY_COVERS.items():
     if _path in CATEGORIES:
@@ -587,7 +588,8 @@ def write_services():
         parent={'medical':'conferences','video':'studio','ai':'studio','concept':'events'}.get(key)
         rows=[(SERVICES[parent][0],service_path(parent))] if parent else []
         crumb,schema=breadcrumbs([*rows,(label,path)])
-        hero=image('/assets/'+projects[0]+'.webp',PROJECTS[projects[0]][0],False,'banner')
+        cover=CATEGORY_COVERS.get(path)
+        hero=image(cover,title,False,'banner') if cover else image('/assets/'+projects[0]+'.webp',PROJECTS[projects[0]][0],False,'banner')
         actions=contact_link('לתכנון פרויקט','service','button')+whatsapp_link('service','button light','וואטסאפ')
         original,lead,original_body,faq=original_category(path)
         top=portfolio_header(crumb,original.get('title') or title,intro,hero,actions,'service-header',summary_html=lead)
@@ -610,7 +612,7 @@ def write_services():
         gallery=category_gallery(path,'פרויקטים שהפקנו',projects)
         body=top+category_navigation(bool(gallery),bool(guides),has_details=bool(c),has_faq=bool(faq))+subcategory_strip(path)+gallery+c+category_faq(faq,path)+related_posts+related_services+close()
         service={'@type':'Service','@id':canonical(path)+'#service','name':title,'serviceType':label,'description':intro,'url':canonical(path),'provider':{'@id':BASE+'/#organization'},'areaServed':ORGANIZATION['areaServed'],'image':BASE+'/assets/'+projects[0]+'.webp'}
-        shell(path,title,desc,body,[schema,service,faq_schema(faq,path)],social_image='/assets/'+projects[0]+'.webp')
+        shell(path,title,desc,body,[schema,service,faq_schema(faq,path)],social_image=cover or '/assets/'+projects[0]+'.webp')
 
 
 def service_story(body, lang='he'):
