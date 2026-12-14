@@ -1,0 +1,955 @@
+{
+  "team": [
+    {
+      "name": "אמיר בלכר",
+      "role": "מנכ\"ל",
+      "src": "https://www.by-p.com/wp-content/uploads/2024/02/אמיר-בלכר.jpg",
+      "image": "/assets/by-team-01.webp"
+    },
+    {
+      "name": "זוהר רבינוביץ'",
+      "role": "סמנכ\"ל תוכן",
+      "src": "https://www.by-p.com/wp-content/uploads/2026/05/זוהר.png",
+      "image": "/assets/by-team-02.webp"
+    },
+    {
+      "name": "עדנה מור יוסף",
+      "role": "מנהלת כספים ורווחה",
+      "src": "https://www.by-p.com/wp-content/uploads/2024/02/עדנה-מור-יוסף.jpg",
+      "image": "/assets/by-team-03.webp"
+    },
+    {
+      "name": "שירלי בראון",
+      "role": "מנהלת הפקה",
+      "src": "https://www.by-p.com/wp-content/uploads/2024/02/שירלי-בראון.jpg",
+      "image": "/assets/by-team-04.webp"
+    },
+    {
+      "name": "גלעד זילברמן",
+      "role": "מנהל מחלקת תערוכות",
+      "src": "https://www.by-p.com/wp-content/uploads/2025/03/Gilad-Zilberman-BY-productions-scaled-e1743336983449.jpg",
+      "image": "/assets/by-team-05.webp"
+    },
+    {
+      "name": "איתן סבג",
+      "role": "מנהל התקשרויות ופיתוח עסקי",
+      "src": "https://www.by-p.com/wp-content/uploads/2026/03/איתן.png",
+      "image": "/assets/by-team-06.webp"
+    },
+    {
+      "name": "אייל זיו",
+      "role": "מפיק ראשי ומנהל תחום תיירות",
+      "src": "https://www.by-p.com/wp-content/uploads/2026/07/EYAL.png",
+      "image": "/assets/by-team-07.webp"
+    },
+    {
+      "name": "אודליה חסן",
+      "role": "מנהלת קריאייטיב",
+      "src": "https://www.by-p.com/wp-content/uploads/2024/02/אודליה-חסן.jpg",
+      "image": "/assets/by-team-08.webp"
+    },
+    {
+      "name": "כפיר גורגה",
+      "role": "ארט דיירקטור ומנהל סטודיו",
+      "src": "https://www.by-p.com/wp-content/uploads/2024/02/כפיר-גורגה.jpg",
+      "image": "/assets/by-team-09.webp"
+    },
+    {
+      "name": "קטי מוסקוביץ",
+      "role": "מעצבת גרפית",
+      "src": "https://www.by-p.com/wp-content/uploads/2026/03/קטי.png",
+      "image": "/assets/by-team-10.webp"
+    },
+    {
+      "name": "מורי חורי",
+      "role": "מפיקה",
+      "src": "https://www.by-p.com/wp-content/uploads/2025/12/MOR-HURI-1.png",
+      "image": "/assets/by-team-11.webp"
+    },
+    {
+      "name": "טלי שמש",
+      "role": "מפיקה",
+      "src": "https://www.by-p.com/wp-content/uploads/2026/03/טלי.png",
+      "image": "/assets/by-team-12.webp"
+    },
+    {
+      "name": "דקלה מידן מגידין",
+      "role": "מפיקה",
+      "src": "https://www.by-p.com/wp-content/uploads/2026/03/דיקסי.png",
+      "image": "/assets/by-team-13.webp"
+    },
+    {
+      "name": "ערן כהן עצמוני",
+      "role": "עורך וידאו",
+      "src": "https://www.by-p.com/wp-content/uploads/2024/02/ערן-כהן-עצמוני.jpg",
+      "image": "/assets/by-team-14.webp"
+    },
+    {
+      "name": "אלין פרידמן",
+      "role": "מנהלת חשבונות",
+      "src": "https://www.by-p.com/wp-content/uploads/2026/03/אלין-1.png",
+      "image": "/assets/by-team-15.webp"
+    },
+    {
+      "name": "דור חתוכה",
+      "role": "מנהל תיק לקוח",
+      "src": "https://www.by-p.com/wp-content/uploads/2024/02/דור-חתוכה.jpg",
+      "image": "/assets/by-team-16.webp"
+    },
+    {
+      "name": "רותם טנגי שלמה",
+      "role": "מפיקה",
+      "src": "https://www.by-p.com/wp-content/uploads/2026/03/רותם.png",
+      "image": "/assets/by-team-17.webp"
+    },
+    {
+      "name": "דרור מנור",
+      "role": "מפיק",
+      "src": "https://www.by-p.com/wp-content/uploads/2026/05/דרור.png",
+      "image": "/assets/by-team-18.webp"
+    },
+    {
+      "name": "ניצן צרפתי",
+      "role": "מנהל תפעול",
+      "src": "https://www.by-p.com/wp-content/uploads/2024/02/ניצן-צרפתי.jpg",
+      "image": "/assets/by-team-19.webp"
+    },
+    {
+      "name": "שמוליק כהן",
+      "role": "תפעול",
+      "src": "https://www.by-p.com/wp-content/uploads/2026/03/פוצי.png",
+      "image": "/assets/by-team-20.webp"
+    },
+    {
+      "name": "איילת לוי",
+      "role": "מנהלת הפקה",
+      "src": "https://www.by-p.com/wp-content/uploads/2024/02/איילת-לוי.jpg",
+      "image": "/assets/by-team-21.webp"
+    },
+    {
+      "name": "סיגל מנשה",
+      "role": "מנהלת הפקה",
+      "src": "https://www.by-p.com/wp-content/uploads/2024/02/סיגל-מנשה.jpg",
+      "image": "/assets/by-team-22.webp"
+    },
+    {
+      "name": "לינוי חמו",
+      "role": "אופרציה והפקה",
+      "src": "https://www.by-p.com/wp-content/uploads/2024/02/לינוי-חמו.jpg",
+      "image": "/assets/by-team-23.webp"
+    },
+    {
+      "name": "יוחאי גלאדור",
+      "role": "מנהל תחום והפקה",
+      "src": "https://www.by-p.com/wp-content/uploads/2024/02/יוחאי-גלאדור.jpg",
+      "image": "/assets/by-team-24.webp"
+    },
+    {
+      "name": "עידית הר נוי",
+      "role": "אופרציה והפקה",
+      "src": "https://www.by-p.com/wp-content/uploads/2026/07/IDIT.png",
+      "image": "/assets/by-team-25.webp"
+    },
+    {
+      "name": "אוסנת בן סימון",
+      "role": "אופרציה והפקה",
+      "src": "https://www.by-p.com/wp-content/uploads/2026/07/OSNAT.png",
+      "image": "/assets/by-team-26.webp"
+    },
+    {
+      "name": "ליאור צבר",
+      "role": "אופרציה והפקה",
+      "src": "https://www.by-p.com/wp-content/uploads/2026/07/LIOR.png",
+      "image": "/assets/by-team-27.webp"
+    }
+  ],
+  "press": [
+    {
+      "title": "זוהר ארגוב שב לבמות באמצעות בינה מלאכותית",
+      "url": "https://www.ynet.co.il/entertainment/article/bym8lf220",
+      "source": "ynet"
+    },
+    {
+      "title": "אלביס קליפ לשנה החדשה מהתוכנית של גיא פינס",
+      "url": "https://www.youtube.com/watch?v=5kH_eWnQdrs&t=22s",
+      "source": "ערב טוב עם גיא פינס"
+    },
+    {
+      "title": "פריסילה פרסלי שיתפה את הסרטון של אלביס שר נעמי שמר",
+      "url": "https://www.mako.co.il/music-news/local/Article-f69b49dda95cb71027.htm",
+      "source": "mako"
+    },
+    {
+      "title": "\"מתארגנים מחדש\": שינויים, מיתוגים, יוזמות ועוד",
+      "url": "https://finance.walla.co.il/item/3418397",
+      "source": "וואלה כסף"
+    },
+    {
+      "title": "תחושת השייכות הארגונית ביום שאחרי הקורונה / זוהר רבינוביץ'",
+      "url": "https://shivuk.me/articles/19650",
+      "source": "מנהלי שיווק מצייצים"
+    },
+    {
+      "title": "תחושת השייכות הארגונית ביום שאחרי הקורונה",
+      "url": "https://www.ice.co.il/career/news/article/818970",
+      "source": "ice"
+    },
+    {
+      "title": "טסלה פותחת \"פופ-אפ\" חדש בראשל\"צ והחברה מהוד השרון שמגיעה לנאסד\"ק",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001401955",
+      "source": "גלובס"
+    },
+    {
+      "title": "הפתרון שמצאה חברת הפקת אירועים וכנסים לימי הקורונה",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001361948",
+      "source": "גלובס"
+    }
+  ],
+  "galleries": {
+    "פופ-אפ-פקטורי-54": [
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2025/09/תמונה-של-WhatsApp‏-2025-09-30-בשעה-10.58.26_21a22a64.jpg",
+        "key": "case-01-1",
+        "image": "/assets/case-01-1.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2025/09/תמונה-של-WhatsApp‏-2025-09-30-בשעה-10.58.26_944071ce.jpg",
+        "key": "case-01-2",
+        "image": "/assets/case-01-2.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2025/09/תמונה-של-WhatsApp‏-2025-09-30-בשעה-10.58.27_0fc237e8.jpg",
+        "key": "case-01-3",
+        "image": "/assets/case-01-3.webp"
+      }
+    ],
+    "lilly-rise-beyond-2026": [
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-542-scaled.jpg",
+        "key": "case-02-1",
+        "image": "/assets/case-02-1.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-563-scaled.jpg",
+        "key": "case-02-2",
+        "image": "/assets/case-02-2.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-565-scaled.jpg",
+        "key": "case-02-3",
+        "image": "/assets/case-02-3.webp"
+      }
+    ],
+    "schneider-electric-exhibition-booth": [
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-12-at-11.42.55-4.jpeg",
+        "key": "case-03-1",
+        "image": "/assets/case-03-1.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-12-at-11.42.55-3.jpeg",
+        "key": "case-03-2",
+        "image": "/assets/case-03-2.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-12-at-11.42.55-2.jpeg",
+        "key": "case-03-3",
+        "image": "/assets/case-03-3.webp"
+      }
+    ],
+    "brand-team-football-video-ai": [],
+    "between-evidence-and-experience-israeli-night-ecco": [
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/03/20260218_180413-scaled.jpg",
+        "key": "case-05-1",
+        "image": "/assets/case-05-1.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/03/20260218_213656-scaled.jpg",
+        "key": "case-05-2",
+        "image": "/assets/case-05-2.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/03/20260218_185602-scaled.jpg",
+        "key": "case-05-3",
+        "image": "/assets/case-05-3.webp"
+      }
+    ],
+    "dyson-flagship-store-launch-big-glilot": [
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/11/114.jpg",
+        "key": "case-06-1",
+        "image": "/assets/case-06-1.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/11/156.jpg",
+        "key": "case-06-2",
+        "image": "/assets/case-06-2.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/11/7.jpg",
+        "key": "case-06-3",
+        "image": "/assets/case-06-3.webp"
+      }
+    ],
+    "meitav-company-retreat-kinneret": [
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/11/IMG_0553-scaled.jpg",
+        "key": "case-07-1",
+        "image": "/assets/case-07-1.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/11/IMG_0565-scaled.jpg",
+        "key": "case-07-2",
+        "image": "/assets/case-07-2.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/11/IMG_0568-scaled.jpg",
+        "key": "case-07-3",
+        "image": "/assets/case-07-3.webp"
+      }
+    ],
+    "afcon-exhibition-booth": [
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-07.18.57-1.jpeg",
+        "key": "case-08-1",
+        "image": "/assets/case-08-1.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-07.18.57-2.jpeg",
+        "key": "case-08-2",
+        "image": "/assets/case-08-2.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-07.18.58-1.jpeg",
+        "key": "case-08-3",
+        "image": "/assets/case-08-3.webp"
+      }
+    ],
+    "roche": [
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/08/20260106_194521-scaled.jpg",
+        "key": "case-09-1",
+        "image": "/assets/case-09-1.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/08/20260106_194548-scaled.jpg",
+        "key": "case-09-2",
+        "image": "/assets/case-09-2.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/08/20260106_194629-scaled.jpg",
+        "key": "case-09-3",
+        "image": "/assets/case-09-3.webp"
+      }
+    ],
+    "ceragon-summer-event-michmoret-beach": [
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/11/Photo16of411-scaled.jpg",
+        "key": "case-10-1",
+        "image": "/assets/case-10-1.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/11/Photo14of411-scaled.jpg",
+        "key": "case-10-2",
+        "image": "/assets/case-10-2.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/11/Photo13of411-scaled.jpg",
+        "key": "case-10-3",
+        "image": "/assets/case-10-3.webp"
+      }
+    ],
+    "bst-new-year-toast-jonah": [
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/11/6_13316-scaled.jpg",
+        "key": "case-11-1",
+        "image": "/assets/case-11-1.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/11/6_13294-scaled.jpg",
+        "key": "case-11-2",
+        "image": "/assets/case-11-2.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/11/6_13279-scaled.jpg",
+        "key": "case-11-3",
+        "image": "/assets/case-11-3.webp"
+      }
+    ],
+    "meet-the-future-cochlear-launch-event": [
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0037.jpg",
+        "key": "case-12-1",
+        "image": "/assets/case-12-1.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0009.jpg",
+        "key": "case-12-2",
+        "image": "/assets/case-12-2.webp"
+      },
+      {
+        "src": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0032.jpg",
+        "key": "case-12-3",
+        "image": "/assets/case-12-3.webp"
+      }
+    ],
+    "log-on-software-dont-blink-brand-video": [],
+    "mounjaro-brand-video-dont-blink": [],
+    "ai-employee-spotlight-videos": []
+  },
+  "project_videos": {
+    "brand-team-football-video-ai": [
+      "https://www.youtube.com/watch?v=7Ub8ArqK3F8"
+    ],
+    "log-on-software-dont-blink-brand-video": [
+      "https://www.youtube.com/watch?v=djXFjVVy64k"
+    ],
+    "mounjaro-brand-video-dont-blink": [
+      "https://www.youtube.com/watch?v=rQu2_92FOyQ"
+    ],
+    "ai-employee-spotlight-videos": [
+      "https://www.youtube.com/watch?v=DHAWkslKfDc"
+    ]
+  },
+  "full_projects": {
+    "פופ-אפ-פקטורי-54": {
+      "images": [
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2025/09/תמונה-של-WhatsApp‏-2025-09-30-בשעה-10.58.26_21a22a64.jpg",
+          "key": "case-01-1",
+          "image": "/assets/case-01-1.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2025/09/תמונה-של-WhatsApp‏-2025-09-30-בשעה-10.58.26_944071ce.jpg",
+          "key": "case-01-2",
+          "image": "/assets/case-01-2.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2025/09/תמונה-של-WhatsApp‏-2025-09-30-בשעה-10.58.27_0fc237e8.jpg",
+          "key": "case-01-3",
+          "image": "/assets/case-01-3.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2025/09/תמונה-של-WhatsApp‏-2025-09-30-בשעה-10.58.27_6c165726.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2025/09/תמונה-של-WhatsApp‏-2025-09-30-בשעה-10.58.27_6c165726.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2025/09/תמונה-של-WhatsApp‏-2025-09-30-בשעה-10.58.27_9a3f76c8.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2025/09/תמונה-של-WhatsApp‏-2025-09-30-בשעה-10.58.27_9a3f76c8.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2025/09/תמונה-של-WhatsApp‏-2025-09-30-בשעה-10.58.27_346bbaff.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2025/09/תמונה-של-WhatsApp‏-2025-09-30-בשעה-10.58.27_346bbaff.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2025/09/תמונה-של-WhatsApp‏-2025-09-30-בשעה-10.58.27_566f9c53.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2025/09/תמונה-של-WhatsApp‏-2025-09-30-בשעה-10.58.27_566f9c53.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2025/09/תמונה-של-WhatsApp‏-2025-09-30-בשעה-10.58.27_1864e2dc.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2025/09/תמונה-של-WhatsApp‏-2025-09-30-בשעה-10.58.27_1864e2dc.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2025/09/תמונה-של-WhatsApp‏-2025-09-30-בשעה-10.58.28_a6dbf54a.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2025/09/תמונה-של-WhatsApp‏-2025-09-30-בשעה-10.58.28_a6dbf54a.jpg"
+        }
+      ],
+      "videos": [],
+      "body": "<div class=\"elementor-element elementor-element-5c1ea43 elementor-widget elementor-widget-theme-post-content\" data-id=\"5c1ea43\" data-element_type=\"widget\" data-widget_type=\"theme-post-content.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<p>פקטורי 54 מחזקים את מותג הבשמים LOEWE<br>\nבנינו עבורם ביתן פופ-אפ במרכז קניון רמת אביב.</p>\n\t\t\t\t</div>\n\t\t\t\t</div>"
+    },
+    "lilly-rise-beyond-2026": {
+      "images": [
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-542-scaled.jpg",
+          "key": "case-02-1",
+          "image": "/assets/case-02-1.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-563-scaled.jpg",
+          "key": "case-02-2",
+          "image": "/assets/case-02-2.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-565-scaled.jpg",
+          "key": "case-02-3",
+          "image": "/assets/case-02-3.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-607-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-607-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-707-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-707-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-3-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-3-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-4-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-4-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-11-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-11-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-13-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-13-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-16-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-16-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-70-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-70-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-86-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/05/shviro-photos-86-scaled.jpg"
+        }
+      ],
+      "videos": [],
+      "body": "<div class=\"elementor-element elementor-element-5c1ea43 elementor-widget elementor-widget-theme-post-content\" data-id=\"5c1ea43\" data-element_type=\"widget\" data-widget_type=\"theme-post-content.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<p data-start=\"0\" data-end=\"137\">אירוע ה-Kickoff השנתי של Lilly נבנה סביב הקונספט RISE BEYOND – יומיים של השראה, חיבור וחשיבה קדימה עבור כלל עובדי החברה, במלון דן קיסריה. האירוע שילב בין תוכן מקצועי, מפגשי חברה וסשנים מחלקתיים, לצד חוויית אירוח מוקפדת ורגעים חגיגיים של הוקרה, ערב גאלה ומופע חי. כל חלק בתוכנית נבנה כדי לחזק את תחושת השייכות, לעודד שיח פתוח ולייצר אנרגיה משותפת לקראת השנה החדשה.</p>\n<p data-start=\"366\" data-end=\"610\">ביום השני המשיך האירוע עם תכנים מעולמות ה-AI והחדשנות, כולל הרצאה וסדנה ייעודית שעסקו בעתיד הטכנולוגי והשפעתו על עולם העבודה. לצד זאת התקיימה פעילות קריאייטיבית שסגרה את האירוע באווירה מעוררת השראה, עם דגש על יצירתיות, חשיבה קדימה ושיתוף פעולה. התוצאה הייתה חוויית Kickoff מדויקת, אלגנטית ומחברת – כזו שהצליחה לתרגם את ערכי Lilly לאירוע חי ומלא משמעות, ולחזק את תחושת האנרגיה, החזון והמחויבות המשותפת של עובדי החברה לקראת השנה החדשה.</p>\n\t\t\t\t</div>\n\t\t\t\t</div>"
+    },
+    "schneider-electric-exhibition-booth": {
+      "images": [
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-12-at-11.42.55-4.jpeg",
+          "key": "case-03-1",
+          "image": "/assets/case-03-1.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-12-at-11.42.55-3.jpeg",
+          "key": "case-03-2",
+          "image": "/assets/case-03-2.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-12-at-11.42.55-2.jpeg",
+          "key": "case-03-3",
+          "image": "/assets/case-03-3.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-12-at-11.42.55-1.jpeg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-12-at-11.42.55-1.jpeg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-12-at-11.42.54.jpeg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-12-at-11.42.54.jpeg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-12-at-11.42.54-3.jpeg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-12-at-11.42.54-3.jpeg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-12-at-11.42.54-2.jpeg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-12-at-11.42.54-2.jpeg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-12-at-11.42.54-1.jpeg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-12-at-11.42.54-1.jpeg"
+        }
+      ],
+      "videos": [],
+      "body": "<div class=\"elementor-element elementor-element-5c1ea43 elementor-widget elementor-widget-theme-post-content\" data-id=\"5c1ea43\" data-element_type=\"widget\" data-widget_type=\"theme-post-content.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<p>עבור Schneider Electric תכננו והפקנו ביתן בהשראת המיתוג הגלובלי החדש של החברה. השפה הגיאומטרית של המותג הפכה לקונספט עיצובי שהוביל את מראה הביתן.</p>\n<p>העבודה כללה יצירת הדמיות, הצגת מוצרים שהושקו לראשונה בתערוכה ופיתוח שולחנות תצוגה ייעודיים (Demo Tables), ששילבו גרפיקה מותאמת ואת המוצרים עצמם. תכנון, עיצוב והפקה מבית B.Y הפקות, שחיברו בין שפת המותג, תצוגת המוצרים וחוויית המבקר.</p>\n\t\t\t\t</div>\n\t\t\t\t</div>"
+    },
+    "brand-team-football-video-ai": {
+      "images": [],
+      "videos": [
+        "https://www.youtube.com/watch?v=7Ub8ArqK3F8"
+      ],
+      "body": "<div class=\"elementor-element elementor-element-5c1ea43 elementor-widget elementor-widget-theme-post-content\" data-id=\"5c1ea43\" data-element_type=\"widget\" data-widget_type=\"theme-post-content.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<p data-start=\"0\" data-end=\"224\">הסרטון הופק על מגרש כדורגל אמיתי והפך את עובדי דניה סיבוס לשחקנים במגרש משותף אחד – משחק של עשייה, שיתוף פעולה והישגיות. כל המשתתפים הולבשו במדים ממותגים וצולמו במהלך משחק חי ודינמי המדגיש אנרגיה קבוצתית ורוח תחרותית חיובית.</p>\n<p data-start=\"226\" data-end=\"497\">הקריינות נכתבה בהשראת שדרני כדורגל, מה שמכניס את הצופה לאווירת משחק אותנטית ומעצים את הדרמה והקצב. במקביל שולבו שוטים משלימים שנוצרו באמצעות AI, אשר מרחיבים את הסצנות הפיזיות לרגעים ויזואליים גדולים מהחיים – מהלכים אפיים, זוויות בלתי אפשריות ורגעי שיא שמעצימים את החוויה.</p>\n<p data-start=\"499\" data-end=\"620\" data-is-last-node=\"\" data-is-only-node=\"\">התוצאה היא סרטון קצבי, סוחף ומעורר השראה, שמחבר בין מציאות לתוכן ויזואלי מתקדם ומספר סיפור של צוות אחד שפועל יחד לניצחון.</p>\n\t\t\t\t</div>\n\t\t\t\t</div>"
+    },
+    "between-evidence-and-experience-israeli-night-ecco": {
+      "images": [
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/20260218_180413-scaled.jpg",
+          "key": "case-05-1",
+          "image": "/assets/case-05-1.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/20260218_213656-scaled.jpg",
+          "key": "case-05-2",
+          "image": "/assets/case-05-2.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/20260218_185602-scaled.jpg",
+          "key": "case-05-3",
+          "image": "/assets/case-05-3.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/20260218_181130-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/03/20260218_181130-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/20260218_181059-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/03/20260218_181059-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/20260218_181028-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/03/20260218_181028-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/20260218_190108-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/03/20260218_190108-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/20260218_181807-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/03/20260218_181807-scaled.jpg"
+        }
+      ],
+      "videos": [
+        "https://www.youtube.com/watch?v=5O6s_5FoLb0"
+      ],
+      "body": "<div class=\"elementor-element elementor-element-5c1ea43 elementor-widget elementor-widget-theme-post-content\" data-id=\"5c1ea43\" data-element_type=\"widget\" data-widget_type=\"theme-post-content.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<p data-start=\"0\" data-end=\"54\">BETWEEN EVIDENCE AND EXPERIENCE | ISRAELI NIGHT @ ECCO. הפקת כנס רפואי יוקרתי עבור חברת AbbVie, שנערך בסטוקהולם, שוודיה, והותאם לקהל של מומחים מובילים בתחום הגסטרואנטרולוגיה. האירוע התקיים במלון מרכזי בעיר וכלל קבלת פנים מוקפדת, ארוחת ערב ברמה גבוהה ופאנל הרצאות מקצועי בהשתתפות בכירי התחום. הקונספט שם דגש על שילוב מדויק בין חוויית אירוח איכותית לבין תוכן מדעי עדכני, ויצר סביבה המעודדת למידה, השראה ושיח מקצועי מעמיק.</p>\n\t\t\t\t</div>\n\t\t\t\t</div>"
+    },
+    "dyson-flagship-store-launch-big-glilot": {
+      "images": [
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/114.jpg",
+          "key": "case-06-1",
+          "image": "/assets/case-06-1.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/156.jpg",
+          "key": "case-06-2",
+          "image": "/assets/case-06-2.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/2.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/2.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/7.jpg",
+          "key": "case-06-3",
+          "image": "/assets/case-06-3.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/8.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/8.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/47.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/47.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/53.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/53.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/DSC_0605-2_compressed-scaled.webp",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/DSC_0605-2_compressed-scaled.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/1-1_compressed.webp",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/1-1_compressed.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/DSC_0561-1_compressed-scaled.webp",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/DSC_0561-1_compressed-scaled.webp"
+        }
+      ],
+      "videos": [
+        "https://www.youtube.com/watch?v=NHEOjL_ZWUc"
+      ],
+      "body": "<div class=\"elementor-element elementor-element-5c1ea43 elementor-widget elementor-widget-theme-post-content\" data-id=\"5c1ea43\" data-element_type=\"widget\" data-widget_type=\"theme-post-content.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<p>שמחנו להפיק את אירוע ההשקה של חנות הדגל של דייסון (Dyson) בביג גלילות.</p>\n<p>עיצוב מוקפד, מיתוג ותוכן חיברו בין הטכנולוגיה של דייסון לחוויית הביקור בחנות. יצרנו אווירה חגיגית ונתנו למוצרים את הבמה, תוך שילוב בין הפקה, עיצוב ותוכן מבית B.Y הפקות.</p>\n\t\t\t\t</div>\n\t\t\t\t</div>"
+    },
+    "meitav-company-retreat-kinneret": {
+      "images": [
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/IMG_0553-scaled.jpg",
+          "key": "case-07-1",
+          "image": "/assets/case-07-1.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/IMG_0565-scaled.jpg",
+          "key": "case-07-2",
+          "image": "/assets/case-07-2.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/IMG_0568-scaled.jpg",
+          "key": "case-07-3",
+          "image": "/assets/case-07-3.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/IMG_0570-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/IMG_0570-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/IMG_0573-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/IMG_0573-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/IMG_0574-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/IMG_0574-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/IMG_0579-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/IMG_0579-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/IMG_0609-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/IMG_0609-scaled.jpg"
+        }
+      ],
+      "videos": [
+        "https://www.youtube.com/watch?v=sgZUjLFVGLo"
+      ],
+      "body": "<div class=\"elementor-element elementor-element-5c1ea43 elementor-widget elementor-widget-theme-post-content\" data-id=\"5c1ea43\" data-element_type=\"widget\" data-widget_type=\"theme-post-content.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<p>שמחנו להפיק את נופש החברה של מיטב תחת המותג FIREFLY, שהתקיים בספטמבר 2026 במלונות נבל דוד וגומא על שפת הכנרת.</p>\n<p>יומיים של מסיבת בריכה, פעילויות גיבוש והופעות של ליאור נרקיס ונטע ברזילי, עם הרבה מוזיקה וזמן משותף מחוץ לשגרה. הפקה מבית B.Y הפקות, שחיברה בין נופש, תוכן ובילוי לחוויה משותפת לעובדי החברה.</p>\n\t\t\t\t</div>\n\t\t\t\t</div>"
+    },
+    "afcon-exhibition-booth": {
+      "images": [
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-07.18.57-1.jpeg",
+          "key": "case-08-1",
+          "image": "/assets/case-08-1.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-07.18.57-2.jpeg",
+          "key": "case-08-2",
+          "image": "/assets/case-08-2.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-07.18.57.jpeg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-07.18.57.jpeg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-07.18.58-1.jpeg",
+          "key": "case-08-3",
+          "image": "/assets/case-08-3.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-07.18.58.jpeg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-07.18.58.jpeg"
+        }
+      ],
+      "videos": [],
+      "body": "<div class=\"elementor-element elementor-element-5c1ea43 elementor-widget elementor-widget-theme-post-content\" data-id=\"5c1ea43\" data-element_type=\"widget\" data-widget_type=\"theme-post-content.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<p>עבור אפקון מקבוצת שלמה פיתחנו קונספט לביתן שהמחיש את היכולת לשלב מגוון רחב של שירותים ופתרונות טכנולוגיים תחת קורת גג אחת.</p>\n<p>במרכז הביתן הוצג מודל תלת ממדי של בניין על גבי מסך LED גלילי, שהמחיש את מכלול היכולות של הקבוצה ואת החיבור ביניהן. התצוגה משכה את תשומת לב המבקרים והעבירה מסר ברור: אפקון כשותפה אסטרטגית ליזמים ולקבלנים, המעניקה מענה כולל לפרויקטים מורכבים משלב התכנון ועד הביצוע. קונספט ותוכן חזותי מבית B.Y הפקות, שחיברו בין הטכנולוגיה למסר של אפקון.</p>\n\t\t\t\t</div>\n\t\t\t\t</div>"
+    },
+    "roche": {
+      "images": [
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/08/20260106_194521-scaled.jpg",
+          "key": "case-09-1",
+          "image": "/assets/case-09-1.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/08/20260106_194548-scaled.jpg",
+          "key": "case-09-2",
+          "image": "/assets/case-09-2.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/08/20260106_194629-scaled.jpg",
+          "key": "case-09-3",
+          "image": "/assets/case-09-3.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/08/20260106_194740-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/08/20260106_194740-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/08/20260106_194831-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/08/20260106_194831-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/08/20260107_105938-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/08/20260107_105938-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/08/20260107_110003-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/08/20260107_110003-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/08/20260107_110011-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/08/20260107_110011-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/08/20260107_110018-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/08/20260107_110018-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/08/20260107_110023-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/08/20260107_110023-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/08/20260107_110037-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/08/20260107_110037-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/08/20260106_194443-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/08/20260106_194443-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/08/20260106_194501-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/08/20260106_194501-scaled.jpg"
+        }
+      ],
+      "videos": []
+    },
+    "ceragon-summer-event-michmoret-beach": {
+      "images": [
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/Photo17of411-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/Photo17of411-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/Photo16of411-scaled.jpg",
+          "key": "case-10-1",
+          "image": "/assets/case-10-1.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/Photo14of411-scaled.jpg",
+          "key": "case-10-2",
+          "image": "/assets/case-10-2.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/Photo13of411-scaled.jpg",
+          "key": "case-10-3",
+          "image": "/assets/case-10-3.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/Photo9of411-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/Photo9of411-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/Photo43of411-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/Photo43of411-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/Photo26of411-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/Photo26of411-scaled.jpg"
+        }
+      ],
+      "videos": [
+        "https://www.youtube.com/watch?v=WZuAy2Y8iZ4"
+      ],
+      "body": "<div class=\"elementor-element elementor-element-5c1ea43 elementor-widget elementor-widget-theme-post-content\" data-id=\"5c1ea43\" data-element_type=\"widget\" data-widget_type=\"theme-post-content.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<p>שמחנו להפיק את אירוע הקיץ של חברת CERAGON בחוף מכמורת, יום גיבוש ששילב פעילות, מנוחה וזמן משותף מול הים.</p>\n<p>שיעורי יוגה, ספורט ימי וסאפ, אמבטיות קרח, עיסויים וצילומים על החוף הצטרפו למוזיקה ולאווירת BEACH CLUB קיצית. בין הפעילויות לרגעי הרוגע, העובדים נהנו מהזדמנות לצאת משגרת העבודה ולהיפגש באווירה חופשית ומשוחררת. הפקה מבית B.Y הפקות, שחיברה בין ים, תוכן וחוויות משותפות.</p>\n\t\t\t\t</div>\n\t\t\t\t</div>"
+    },
+    "bst-new-year-toast-jonah": {
+      "images": [
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/6_13261-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/6_13261-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/6_13316-scaled.jpg",
+          "key": "case-11-1",
+          "image": "/assets/case-11-1.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/6_13294-scaled.jpg",
+          "key": "case-11-2",
+          "image": "/assets/case-11-2.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/6_13279-scaled.jpg",
+          "key": "case-11-3",
+          "image": "/assets/case-11-3.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/6_13277-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/6_13277-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/6_13272-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/6_13272-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/6_13268-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/6_13268-scaled.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/11/6_13263-scaled.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/11/6_13263-scaled.jpg"
+        }
+      ],
+      "videos": [
+        "https://www.youtube.com/watch?v=Qw42xLRy6sg"
+      ],
+      "body": "<div class=\"elementor-element elementor-element-5c1ea43 elementor-widget elementor-widget-theme-post-content\" data-id=\"5c1ea43\" data-element_type=\"widget\" data-widget_type=\"theme-post-content.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<p>שמחנו להפיק את אירוע הרמת הכוסית לשנה החדשה של חברת הנדל\"ן BST, שהתקיים בג'ונה מול הים על רקע השקיעה.</p>\n<p>אווירה אלגנטית, קולינריה משובחת ומופע של אמן החושים ליאור סושרד התחברו לערב חגיגי של הפתעות וזמן משותף. הפקה מבית B.Y הפקות, עם תשומת לב לכל פרט, מהקונספט ועד לחוויה של האורחים.</p>\n\t\t\t\t</div>\n\t\t\t\t</div>"
+    },
+    "meet-the-future-cochlear-launch-event": {
+      "images": [
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0037.jpg",
+          "key": "case-12-1",
+          "image": "/assets/case-12-1.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0009.jpg",
+          "key": "case-12-2",
+          "image": "/assets/case-12-2.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0032.jpg",
+          "key": "case-12-3",
+          "image": "/assets/case-12-3.webp"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0003.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0003.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0328.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0328.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0272.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0272.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0127.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0127.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0098.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0098.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0090.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0090.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0074.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0074.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0064.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0064.jpg"
+        },
+        {
+          "src": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0042.jpg",
+          "image": "https://www.by-p.com/wp-content/uploads/2026/03/ASI0042.jpg"
+        }
+      ],
+      "videos": [
+        "https://www.youtube.com/watch?v=uzmnm4EBI9Q"
+      ],
+      "body": "<div class=\"elementor-element elementor-element-5c1ea43 elementor-widget elementor-widget-theme-post-content\" data-id=\"5c1ea43\" data-element_type=\"widget\" data-widget_type=\"theme-post-content.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<p data-start=\"0\" data-end=\"15\">MEET THE FUTURE. הפקת אירוע השקה חגיגי עבור חברת הביוטכנולוגיה טרדיס גת, לציון השקת מכשיר השמיעה החדש של חברת Cochlear. האירוע התמקד בחיבור המדויק בין טכנולוגיה מתקדמת לבין חוויית משתמש אנושית ומרגשת, והציג חדשנות פורצת דרך בתחום השיקום השמיעתי. באמצעות תוכן מדויק, שפה עיצובית מוקפדת וחוויה כוללת, נבנתה במה שממחישה באופן ברור את ההשפעה של המוצר על איכות החיים – ומחברת בין עולם הרפואה, הטכנולוגיה והאנשים שבקצה.</p>\n\t\t\t\t</div>\n\t\t\t\t</div>"
+    },
+    "log-on-software-dont-blink-brand-video": {
+      "images": [],
+      "videos": [
+        "https://www.youtube.com/watch?v=djXFjVVy64k"
+      ],
+      "body": "<div class=\"elementor-element elementor-element-5c1ea43 elementor-widget elementor-widget-theme-post-content\" data-id=\"5c1ea43\" data-element_type=\"widget\" data-widget_type=\"theme-post-content.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<p data-start=\"0\" data-end=\"140\">בפרויקט זה ליווינו את Log-On Software ביצירת סרט תדמית קצבי ומדויק בסגנון Don’t Blink, שמתרגם גוף פעילות רחב ומורכב לסיפור ויזואלי חד וברור. העבודה החלה בפיצוח המסר והמבנה הקריאייטיבי, המשיכה לכתיבת תסריט מהודק ולבניית שפה ויזואלית, והסתיימה בהפקה ועריכה בקצב גבוה המשלבות טיפוגרפיה, גרפיקה, אנימציה וויז’ואלים ריאליסטיים.</p>\n<p data-start=\"325\" data-end=\"506\">הסרט מציג את העוצמה הטכנולוגית של Log-On לצד האנשים שמאחוריה, ומשלב עולמות של פיתוח תוכנה, מוצרים, AI, גיוס, חוויית מועמד, חוויית לקוח וחוויית עובד – הכל בשפה אחידה, מודרנית ועסקית. זהו סרט שממחיש כיצד תוכן, קריאייטיב והפקה מדויקת מתחברים לכדי כלי מיתוגי חזק שמעביר סיפור, ערכים והשפעה בזמן קצר.</p>\n\t\t\t\t</div>\n\t\t\t\t</div>"
+    },
+    "mounjaro-brand-video-dont-blink": {
+      "images": [],
+      "videos": [
+        "https://www.youtube.com/watch?v=rQu2_92FOyQ"
+      ],
+      "body": "<div class=\"elementor-element elementor-element-5c1ea43 elementor-widget elementor-widget-theme-post-content\" data-id=\"5c1ea43\" data-element_type=\"widget\" data-widget_type=\"theme-post-content.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<p data-start=\"0\" data-end=\"163\">בפרויקט זה ליווינו את Eli Lilly ביצירת סרט תדמית קצבי ומדויק למותג Mounjaro, בסגנון Don’t Blink, שמתרגם עולם רפואי מורכב לסיפור ויזואלי חד, ברור ונגיש. העבודה החלה בפיצוח המסר והמבנה הקריאייטיבי, המשיכה לכתיבת תסריט מהודק ולבניית שפה ויזואלית מובחנת, והסתיימה בהפקה ועריכה בקצב גבוה המשלבות טיפוגרפיה, גרפיקה, אנימציה וויז’ואלים ריאליסטיים.</p>\n<p data-start=\"355\" data-end=\"484\">הסרט משלב בין תוכן מדעי וקליני לבין חוויה אנושית ויומיומית, ומציג את הערך של Mounjaro דרך נקודת מבט עדכנית, אמפתית ומעוררת השראה. התוצאה היא סרט שמזקק מסר מורכב לכדי חוויה ברורה, עוצמתית וזכירה – כזו שמחברת בין ידע, חדשנות והשפעה אמיתית על חיי המטופלים.</p>\n\t\t\t\t</div>\n\t\t\t\t</div>"
+    },
+    "ai-employee-spotlight-videos": {
+      "images": [],
+      "videos": [
+        "https://www.youtube.com/watch?v=DHAWkslKfDc"
+      ],
+      "body": "<div class=\"elementor-element elementor-element-5c1ea43 elementor-widget elementor-widget-theme-post-content\" data-id=\"5c1ea43\" data-element_type=\"widget\" data-widget_type=\"theme-post-content.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<p data-start=\"0\" data-end=\"206\">סרטוני מצטיינים מבוססי AI – חוויית תוכן ארגונית חדשנית. במסגרת פרויקט ייחודי עבור ארגון מוביל פותחה סדרת סרטוני וידאו אישיים למצטייני החברה, תוך שילוב בין קריאייטיב, דאטה פנים-ארגוני וטכנולוגיות AI מתקדמות. המהלך החל בתהליך עומק פנים-ארגוני: נבנה שאלון ייעודי לכלל העובדים, שבאמצעותו כל עובד התבקש לבחור עבור כל מצטיין 2-3 תכונות מרכזיות שמאפיינות אותו. כך נוצר מיפוי אותנטי ומדויק של תפיסת העובדים את המצטיינים – לא דרך הנהלה, אלא דרך הקול האמיתי של הארגון. בהתבסס על הנתונים, פותח לכל מצטיין נרטיב אישי ייחודי – טקסט שנכתב במיוחד עבורו ומשקף את האישיות, הערכים וההשפעה שלו בתוך החברה.</p>\n<p data-start=\"590\" data-end=\"849\">השלב הבא היה נקודת המפגש בין טכנולוגיה לרגש: כל מצטיין שלח מספר תמונות אישיות, ומתוכן נוצר באמצעות כלי AI מתקדמים סרטון דינמי באורך של כדקה, שבו הוא מככב במגוון סצנות – לעיתים מפתיעות, לעיתים מרגשות ולעיתים הומוריסטיות, אך תמיד כאלה שמדגישות את מי שהוא באמת.</p>\n<p data-start=\"851\" data-end=\"1026\"><strong>התוצאה: </strong>סדרת סרטונים אישיים, מרגשים ובלתי נשכחים, שמייצרים חיבור רגשי עמוק בין העובדים לארגון, מחזקים את תחושת ההכרה וההוקרה, ומציגים את המצטיינים בצורה חדשנית שלא נראתה בעבר. הפרויקט מדגים את היכולת לקחת מידע אנושי אותנטי, לעבד אותו קריאייטיבית ולהפוך אותו באמצעות AI לחוויית תוכן עשירה, מפתיעה ומדויקת – כזו שלא רק מספרת סיפור, אלא גורמת לאנשים להרגיש אותו.</p>\n\t\t\t\t</div>\n\t\t\t\t</div>"
+    }
+  }
+}

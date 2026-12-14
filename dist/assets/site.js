@@ -1,0 +1,230 @@
+const menu = document.querySelector('[data-menu]');
+const drawer = document.querySelector('#navigation');
+const lead = document.querySelector('#lead-dialog');
+const contactFrame = lead?.querySelector('[data-contact-frame]');
+
+function contactEvent(name, source, placement) {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: name,
+    contact_channel: source,
+    contact_placement: placement,
+    page_path: location.pathname
+  });
+}
+
+menu?.addEventListener('click', (event) => {
+  if (!drawer?.showModal) return;
+  event.preventDefault();
+  if (!drawer.open) drawer.showModal();
+  menu.setAttribute('aria-expanded', 'true');
+});
+drawer?.addEventListener('close', () => menu.setAttribute('aria-expanded', 'false'));
+
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (
+      event.clientX < rect.left || event.clientX > rect.right
+      || event.clientY < rect.top || event.clientY > rect.bottom
+    ) dialog.close();
+  });
+}
+
+let leadTrigger;
+document.addEventListener('click', (event) => {
+  const action = event.target.closest('a[data-channel]');
+  if (!action) return;
+  contactEvent('by_contact_intent', action.dataset.channel, action.dataset.placement);
+  if (!action.hasAttribute('data-lead') || !lead?.showModal) return;
+  event.preventDefault();
+  leadTrigger = drawer?.contains(action) ? menu : action;
+  if (drawer?.open) drawer.close();
+  if (contactFrame && !contactFrame.hasAttribute('src')) {
+    contactFrame.addEventListener('load', () => contactFrame.parentElement.removeAttribute('data-loading'), { once: true });
+    contactFrame.src = contactFrame.dataset.src;
+  }
+  if (!lead.open) lead.showModal();
+});
+lead?.addEventListener('close', () => leadTrigger?.focus({ preventScroll: true }));
+
+for (const form of document.querySelectorAll('[data-live-form]')) {
+  const submit = form.querySelector('button[type=submit]');
+  const status = form.querySelector('[data-form-status]');
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    submit.disabled = true;
+    status.textContent = 'שולחים את הפרטים…';
+    try {
+      const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error('Form rejected');
+      status.textContent = 'הפרטים התקבלו. צוות BY יחזור אליכם.';
+      form.reset();
+      contactEvent('by_lead_submitted', 'form', form.dataset.placement);
+    } catch {
+      status.textContent = 'לא ניתן היה לאשר את השליחה. אפשר לנסות שוב או לחייג ל-03-9242682.';
+    } finally {
+      submit.disabled = false;
+    }
+  });
+}
+
+const background = document.querySelector('[data-video-background]');
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function setupHeroVideo() {
+  if (!background || background.dataset.requested || motionPreference.matches || navigator.connection?.saveData) return;
+  background.dataset.requested = 'true';
+  const videoId = background.dataset.videoBackground;
+  const parameters = new URLSearchParams({
+    autoplay: '1', loop: '1', playlist: videoId, controls: '0',
+    playsinline: '1', enablejsapi: '1', rel: '0', mute: '1',
+    origin: location.origin
+  });
+  const frame = document.createElement('iframe');
+  frame.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?' + parameters;
+  frame.allow = 'autoplay; encrypted-media';
+  frame.tabIndex = -1;
+  frame.title = 'שואוריל ברקע';
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  background.append(frame);
+  const usePoster = () => background.classList.remove('is-playing');
+  const bindPlayer = () => {
+    const player = new YT.Player(frame, {
+      events: {
+        onReady(event) {
+          event.target.mute();
+          if (!motionPreference.matches) event.target.playVideo();
+        },
+        onStateChange(event) {
+          if (event.data === YT.PlayerState.PLAYING) background.classList.add('is-playing');
+        },
+        onAutoplayBlocked: usePoster,
+        onError: usePoster
+      }
+    });
+    motionPreference.addEventListener('change', (event) => {
+      if (!event.matches) return;
+      player.pauseVideo?.();
+      usePoster();
+    });
+  };
+  if (window.YT?.Player) {
+    bindPlayer();
+  } else {
+    window.onYouTubeIframeAPIReady = bindPlayer;
+    const script = document.createElement('script');
+    script.src = 'https://www.youtube.com/iframe_api';
+    script.async = true;
+    document.head.append(script);
+  }
+}
+
+if (background) {
+  const afterPoster = () => {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(setupHeroVideo, { timeout: 650 });
+    } else {
+      requestAnimationFrame(() => requestAnimationFrame(setupHeroVideo));
+    }
+  };
+  const poster = background.previousElementSibling;
+  if (poster?.tagName === 'IMG' && !poster.complete) {
+    poster.addEventListener('load', afterPoster, { once: true });
+    poster.addEventListener('error', afterPoster, { once: true });
+  } else {
+    afterPoster();
+  }
+}
+
+for (const rail of document.querySelectorAll('[data-rail]')) {
+  const scroller = rail.querySelector('[data-rail-scroll]');
+  const controls = rail.querySelector('[data-rail-controls]');
+  controls.hidden = false;
+  controls.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-scroll]');
+    if (!button) return;
+    const direction = button.dataset.scroll === 'forward' ? -1 : 1;
+    scroller.scrollBy({ left: direction * scroller.clientWidth * .8, behavior: motionPreference.matches ? 'instant' : 'smooth' });
+  });
+}
+
+for (const container of document.querySelectorAll('[data-filter-group]')) {
+  const buttons = [...container.querySelectorAll('[data-filter]')];
+  const records = [...container.querySelectorAll('[data-topic]')];
+  const search = container.querySelector('input[type=search]');
+  const status = container.querySelector('[data-status]');
+  let active = 'all';
+  const update = () => {
+    const phrase = (search?.value || '').trim().toLocaleLowerCase('he');
+    let matches = 0;
+    for (const record of records) {
+      const visible = (active === 'all' || record.dataset.topic === active)
+        && (record.dataset.search || record.textContent).toLocaleLowerCase('he').includes(phrase);
+      record.hidden = !visible;
+      if (visible) matches++;
+    }
+    if (status) status.textContent = matches ? '' : (container.dataset.empty || 'לא נמצאו תוצאות. אפשר לבחור נושא אחר או לשנות את החיפוש.');
+  };
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      active = button.dataset.filter;
+      for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+      update();
+    });
+  }
+  search?.addEventListener('input', update);
+}
+
+for (const gallery of document.querySelectorAll('[data-case-gallery]')) {
+  const photos = [...gallery.querySelectorAll('[data-case-image]')];
+  const dialog = gallery.querySelector('[data-case-dialog]');
+  const viewer = dialog.querySelector('img');
+  const status = dialog.querySelector('[data-case-status]');
+  let active = 0;
+  let origin;
+  const show = (index) => {
+    active = (index + photos.length) % photos.length;
+    viewer.src = photos[active].href;
+    viewer.alt = photos[active].querySelector('img').alt;
+    status.textContent = (active + 1) + ' ' + status.dataset.separator + ' ' + photos.length;
+  };
+  for (const [index, photo] of photos.entries()) {
+    photo.addEventListener('click', (event) => {
+      if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      origin = photo;
+      show(index);
+      dialog.showModal();
+    });
+  }
+  for (const button of dialog.querySelectorAll('[data-case-step]')) {
+    button.addEventListener('click', () => show(active + Number(button.dataset.caseStep)));
+  }
+  if (photos.length === 1) dialog.querySelector('.case-controls').hidden = true;
+  dialog.addEventListener('close', () => origin?.focus({ preventScroll: true }));
+}
+
+// Premium layer: header state over the hero, and gentle reveal on scroll
+const topBar = document.querySelector('[data-top]');
+if (topBar?.classList.contains('over-hero')) {
+  const setTop = () => topBar.classList.toggle('is-scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', setTop, { passive: true });
+  setTop();
+}
+if ('IntersectionObserver' in window && !motionPreference.matches) {
+  const targets = document.querySelectorAll('.sectionhead, .service, .tile, .home-category, .home-about .wrap > *, .answer-grid > *, .stats li, .detail-card, .faq-list');
+  for (const node of targets) node.setAttribute('data-reveal', '');
+  document.documentElement.classList.add('reveal-ready');
+  const seen = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-in');
+      seen.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  for (const node of targets) seen.observe(node);
+}

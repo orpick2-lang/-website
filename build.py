@@ -1,0 +1,835 @@
+import json, os, re
+from html import escape as e, unescape
+from functools import lru_cache
+from PIL import Image
+from pathlib import Path
+from urllib.parse import urlsplit, unquote, quote
+from lxml import html, etree
+from content import SERVICES, PROJECTS, FEATURED, GUIDES
+from navigation import GROUPS, CATEGORY_GUIDE
+
+BASE = 'https://www.by-p.com'
+BLOG = '/category/בלוג/'
+ABOUT = '/אודות/'
+CONTACT = '/יצירת-קשר/'
+DIST = Path(os.environ.get('BY_OUTPUT_DIR', 'dist'))
+PREVIEW = os.environ.get('BY_BUILD_TARGET') != 'production'
+EN_BLOG = '/en/category/blog/'
+PROJECT_INDEX = '/projects/'
+EN_PROJECT_INDEX = '/en/projects/'
+PROJECT_REDIRECTS = {'/projects/חנות-פופאפ-תנאור/': '/project_type/ביתנים-ותערוכות/'}
+LIVE_FORM = BASE + CONTACT + '#form-field-name'
+PHONE_LABEL = '03-9242682'
+TEL = '+97239242682'
+WP_DATA = Path('wordpress-content.json')
+SITE_TITLE = 'B.Y Group'
+INTRO = 'הפקת אירועי חברה וכנסים, עיצוב והקמת ביתנים לתערוכות, תוכן ווידאו ופתרונות לחללים מסחריים.'
+TOPICS = {'events':'אירועי חברה','booths':'ביתנים ותערוכות','conferences':'כנסים','studio':'תוכן ווידאו','retreat':'נופש חברה','spaces':'חללים מסחריים','other':'עוד מהבלוג'}
+PRIMARY = {'events':'events','booths':'booths','conferences':'conferences','studio':'studio','retreat':'retreat','spaces':'spaces','other':'events'}
+TAGS = 'p h1 h2 h3 h4 h5 h6 a ul ol li blockquote strong b em i span div img figure figcaption br hr bdi table thead tbody tr td th caption time code pre dl dt dd'.split()
+
+def pretty(value):
+    return unescape(value).replace('–','-').replace('—','-').replace('\xa0',' ').strip()
+
+def plain(value):
+    try:
+        return ' '.join(pretty(html.fragment_fromstring(value, create_parent='div').text_content()).split())
+    except etree.ParserError:
+        return ''
+
+def wp_path(value):
+    return unquote(urlsplit(value).path)
+
+def wp_image(post):
+    img = post.get('_embedded', {}).get('wp:featuredmedia', [{}])[0]
+    return img.get('media_details', {}).get('sizes', {}).get('large', {}).get('source_url') or img.get('source_url','')
+
+def classify(title, slug):
+    exact = {'smart-led':'booths','interactive-exhibition-solutions':'booths','event-branding':'events','company-event-kinneret':'retreat','offsite':'retreat','רעיונות-למסיבת-פורים-לעובדים':'events','פופ-אפ':'booths','תוכן-לאירועים':'studio','תפקיד-הבמאי-באירוע':'events'}
+    if slug in exact:
+        return exact[slug]
+    tests = [('spaces', 'חלל.ם מסחרי|חנויות|חזותי|פופאפ'), ('booths', 'ביתן|ביתנים|תערוכ|מרכז הירידים'), ('studio', 'וידאו|סרטון|סרטונ|אנימצי|אוואטר|פרסומת|פרסומות|בינה מלאכותית'), ('retreat', 'נופש|ריטריט|אופסייט'), ('conferences', 'כנס|כנסים|יום עיון'),('events','אירוע|עובד|גיבוש|הרמת כוסית|השקה|מצטיינים|kick off')]
+    return next((key for key, pattern in tests if re.search(pattern,title,re.I)), 'other')
+
+if not WP_DATA.exists():
+    raw = json.loads(Path('/tmp/by-posts-all.json').read_text())
+    projects = {item['slug']:wp_image(item) for item in json.loads(Path('/tmp/by-projects.json').read_text()) if item['slug'] in PROJECTS}
+    content = []
+    for item in raw:
+        slug = unquote(item['slug'])
+        title = plain(item['title']['rendered'])
+        content.append({'slug':slug,'path':wp_path(item['link']),'title':title,'date':item['date'],'modified':item['modified'],'image':wp_image(item),'intro':plain(item['excerpt']['rendered']).replace('[…]','').strip(),'body':item['content']['rendered'],'topic':classify(title,slug),'lang':'en' if slug in {'company-event-at-the-beach','employee-experience'} else 'he'})
+    WP_DATA.write_text(json.dumps({'posts':content,'projects':projects},ensure_ascii=False,indent=2))
+
+snapshot = json.loads(WP_DATA.read_text())
+POSTS = {p['slug']: p for p in snapshot['posts']}
+CATEGORIES = {p['path']: p for p in json.loads(Path('categories.json').read_text())}
+SITE_MEDIA = json.loads(Path('site-media.json').read_text())
+CATEGORY_CONTENT = json.loads(Path('category-content.json').read_text())
+PROJECT_DATA = {entry['path']: entry for entry in json.loads(Path('projects-content.json').read_text())}
+PROJECT_CATEGORIES = {}
+for category in CATEGORIES.values():
+    for item in category['projects']:
+        PROJECT_CATEGORIES.setdefault(item['path'], []).append(category)
+def service_path(key): return '/project_type/' + SERVICES[key][1] + '/'
+def project_path(key): return '/projects/' + key + '/'
+LOCAL = {'/', BLOG, EN_BLOG, ABOUT, CONTACT, PROJECT_INDEX, EN_PROJECT_INDEX, *PROJECT_DATA, *PROJECT_REDIRECTS, *CATEGORIES, *(p['path'] for p in POSTS.values()), *(service_path(k) for k in SERVICES), *(project_path(k) for k in PROJECTS)}
+SITE_ASSET = '/assets/'
+ADDRESS = {'@type':'PostalAddress','streetAddress':'המגשימים 20','addressLocality':'פתח תקווה','postalCode':'4934829','postOfficeBoxNumber':'7631','addressCountry':'IL'}
+KNOWS = ['הפקת אירועי חברה','הפקת כנסים מקצועיים וממשלתיים','הפקת כנסים רפואיים','אירועי השקה','נופש חברה בארץ ובחו״ל','עיצוב והקמת ביתנים לתערוכות','ביתני LED','מתקני תצוגה','עיצוב חללים מסחריים ופופ-אפים','הפקת סרטוני תדמית','סרטוני AI לחברות','הפקות וידאו 3D','מיצגי במה ומולטימדיה','Corporate event production','Exhibition booth design','Brand video production']
+ORGANIZATION = {'@type':['Organization','ProfessionalService'],'@id':BASE+'/#organization','name':SITE_TITLE,'alternateName':['B.Y הפקות ותוכן','B.Y Productions','BY הפקות'],'description':'B.Y Group (B.Y הפקות ותוכן) היא חברת הפקות ישראלית שנוסדה ב-1998: הפקת אירועי חברה וכנסים, עיצוב והקמת ביתנים לתערוכות, תוכן ווידאו ופתרונות לחללים מסחריים.','url':BASE+'/','logo':{'@type':'ImageObject','url':BASE+'/wp-content/uploads/2023/11/Logo-BY_new_V23-1.png'},'image':BASE+'/assets/lilly-rise-beyond-2026.webp','telephone':TEL,'address':ADDRESS,'foundingDate':'1998','founder':{'@type':'Person','name':'אמיר בלכר'},'areaServed':[{'@type':'Country','name':'Israel'},{'@type':'Place','name':'Europe'}],'knowsLanguage':['he','en'],'knowsAbout':KNOWS,'contactPoint':{'@type':'ContactPoint','telephone':TEL,'contactType':'sales','areaServed':'IL','availableLanguage':['Hebrew','English']},'sameAs':['https://www.youtube.com/channel/UChxTBpGmEinNcXTjyPy5NnQ','https://www.instagram.com/by_group/','https://www.linkedin.com/company/byproductions/']}
+def faq_schema(faq,path):
+    if not faq: return None
+    return {'@type':'FAQPage','@id':canonical(path)+'#faq','mainEntity':[{'@type':'Question','name':pretty(r['question']),'acceptedAnswer':{'@type':'Answer','text':plain(r['answer'])}} for r in faq]}
+PAGES = set()
+INDEXABLE = set()
+def path_file(path): return DIST / path.strip('/') / 'index.html'
+def href(path): return e(path,quote=True)
+def link(label,url,cls=''): return f'<a href="{href(url)}"'+(f' class="{cls}"' if cls else '')+f'>{e(label)}</a>'
+@lru_cache(maxsize=None)
+def image_dimensions(src):
+    if not src.startswith('/assets/'):
+        return ''
+    path = Path('dist') / src.lstrip('/')
+    if not path.is_file():
+        return ''
+    with Image.open(path) as pic:
+        return f' width="{pic.width}" height="{pic.height}"'
+
+
+def image(src,alt,lazy=True,cls='',srcset='',sizes='100vw'):
+    size = image_dimensions(src)
+    responsive = f' srcset="{href(srcset)}" sizes="{href(sizes)}"' if srcset else ''
+    return f'<img src="{href(src)}" alt="{href(alt)}" decoding="async"{size}{responsive}'+(' loading="lazy"' if lazy else ' fetchpriority="high"')+(f' class="{cls}"' if cls else '')+'>'
+def canonical(path): return BASE+quote(path,safe='/-')
+def breadcrumbs(rows,lang='he'):
+    pairs=[('עמוד הבית' if lang=='he' else 'Home','/'),*rows]
+    nav=f'<nav class="crumb" aria-label="{"מיקום באתר" if lang=="he" else "Breadcrumb"}"><ol>'+''.join(f'<li>{link(label,path) if i<len(pairs)-1 else e(label)}</li>' for i,(label,path) in enumerate(pairs))+'</ol></nav>'
+    schema={'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i+1,'name':label,'item':canonical(path)} for i,(label,path) in enumerate(pairs)]}
+    return nav,schema
+
+def category_path(slug):
+    return slug if slug.startswith('/') else '/project_type/'+slug+'/'
+
+
+def category_title(slug):
+    for label, parent, children in GROUPS:
+        if slug == parent:
+            return label
+        for child_label, child in children:
+            if slug == child:
+                return child_label
+    return CATEGORIES[category_path(slug)]['name']
+
+
+def form_link():
+    return LIVE_FORM if PREVIEW else CONTACT+'#contact-form'
+
+
+def contact_link(label, placement, css=''):
+    return f'<a class="{css}" href="{form_link()}" data-lead data-channel="form_open" data-placement="{placement}" aria-haspopup="dialog">{e(label)}</a>'
+
+
+def phone_link(placement, css='', label='התקשרו אלינו'):
+    return f'<a href="tel:{TEL}" class="mobile-phone {css}" data-channel="phone" data-placement="{placement}"><bdi>{e(label)}</bdi></a>'
+
+
+def whatsapp_link(placement, css='textlink', label='כתבו לנו בוואטסאפ'):
+    return f'<a href="https://wa.me/972524545414" class="whatsapp {css}" data-channel="whatsapp" data-placement="{placement}"><span class="chat-mark" aria-hidden="true"></span>{e(label)}</a>'
+
+
+def form_html(placement):
+    return f'''<form class="lead-form" id="contact-form" method="post" action="/wp-admin/admin-ajax.php" data-live-form data-placement="{placement}">
+<input type="hidden" name="action" value="elementor_pro_forms_send_form">
+<input type="hidden" name="post_id" value="22"><input type="hidden" name="form_id" value="ab7071e"><input type="hidden" name="queried_id" value="22">
+<label>שם מלא <input name="form_fields[name]" autocomplete="name" required></label>
+<label>טלפון <input name="form_fields[field_c73883b]" type="tel" autocomplete="tel" inputmode="tel" required></label>
+<label>אימייל <input name="form_fields[email]" type="email" autocomplete="email" required></label>
+<label>מה אתם מתכננים? <textarea name="form_fields[message]" rows="2"></textarea></label>
+<div class="lead-submit"><button class="button" type="submit">שליחת פרטים</button>{link('מדיניות פרטיות',BASE+'/privacy-policy/','textlink')}</div>
+<p role="status" data-form-status></p></form>'''
+
+
+def contact_controls():
+    form = (f'<div class="contact-frame" data-loading><span class="frame-status" role="status">טוען את הטופס…</span><iframe title="טופס יצירת הקשר של B.Y Group" data-contact-frame data-src="{href(LIVE_FORM)}"></iframe></div>'
+            f'<p class="form-fallback">{link("פתיחת הטופס בחלון מלא",LIVE_FORM,"textlink")}</p>') if PREVIEW else form_html('popup').replace('id="contact-form"', 'id="popup-form"')
+    return f'''<aside class="contact-float" aria-label="אפשרויות יצירת קשר">{phone_link('floating','float-phone','חיוג')}{whatsapp_link('floating','float-wa','וואטסאפ')}{contact_link('השארת פרטים','floating','button float-lead')}</aside>
+<dialog class="lead-dialog" id="lead-dialog" aria-labelledby="lead-title"><div class="lead-panel" dir="rtl">
+<div class="lead-heading"><div><h2 id="lead-title">בואו נדבר על הפרויקט</h2><p class="lead-subtitle">ספרו לנו מה אתם מתכננים ונחזור אליכם.</p></div><form method="dialog"><button class="icon-close" type="submit" aria-label="סגירת חלון הפנייה"><span aria-hidden="true">×</span></button></form></div>
+<div class="lead-content"><div class="lead-main">{form}</div>
+<div class="lead-channels"><p>מעדיפים לשלוח הודעה?</p>{whatsapp_link('popup','button light','להודעה בוואטסאפ')}{phone_link('popup','textlink',PHONE_LABEL)}</div></div>
+</div></dialog>'''
+
+
+def group_links(group, current_path):
+    label, slug, children = group
+    parent = category_path(slug)
+    pairs = [(CATEGORIES[parent]['name'], parent)]
+    pairs += [(caption, category_path(child)) for caption, child in children]
+    link_list = ''.join(f'<li><a href="{href(url)}"'+(' aria-current="page"' if url == current_path else '')+f'>{e(caption)}</a></li>' for caption,url in pairs)
+    active = any(current_path == url for _,url in pairs)
+    return f'<details class="drawer-group"{" open" if active else ""}><summary>{e(label)}<span aria-hidden="true"></span></summary><ul>{link_list}</ul></details>'
+
+
+def drawer(path):
+    groups = ''.join(group_links(group,path) for group in GROUPS)
+    en = ''.join(f'<li>{link(cat["name"],url)}</li>' for url,cat in CATEGORIES.items() if cat['lang']=='en')
+    return f'''<dialog class="drawer" id="navigation" aria-labelledby="drawer-heading" dir="rtl"><div class="drawer-inner">
+<div class="drawer-top"><p id="drawer-heading">תפריט</p><form method="dialog"><button class="icon-close" type="submit" aria-label="סגירת התפריט"><span aria-hidden="true">×</span></button></form></div>
+<nav aria-label="תפריט ראשי"><div class="drawer-utility">{link('עמוד הבית','/')}{link('פרויקטים',PROJECT_INDEX)}{link('בלוג',BLOG)}{link('אודות',ABOUT)}{link('יצירת קשר',CONTACT)}</div>
+{groups}<details class="drawer-group english-group"><summary><span lang="en">English services</span><span aria-hidden="true"></span></summary><ul lang="en" dir="ltr">{en}</ul></details>
+</nav>
+<div class="drawer-footer">{contact_link('השארת פרטים','menu','button')}{whatsapp_link('menu','button light','וואטסאפ')}{phone_link('menu','button light',PHONE_LABEL)}</div></div></dialog>'''
+
+
+def shell(path,title,desc,body,schema=(),lang='he',seo_title='', index=True, social_image='', preload=''):
+    PAGES.add(path)
+    brand = image('/assets/logo.webp','B.Y Group',False)
+    if index:
+        INDEXABLE.add(path)
+    robots = 'index,follow,max-image-preview:large' if index and not PREVIEW else 'noindex,follow'
+    social_image = social_image or '/assets/lilly-rise-beyond-2026.webp'
+    if social_image.startswith('/'):
+        social_image = BASE + quote(social_image, safe='/')
+    title=pretty(seo_title) if seo_title else title+' | '+SITE_TITLE
+    schema=[x for x in schema if x]
+    pagetypes=('WebPage','AboutPage','CollectionPage','ContactPage')
+    if not any(x.get('@type') in pagetypes for x in schema):
+        schema.append({'@type':'WebPage','@id':canonical(path)+'#webpage','url':canonical(path),'name':title,'description':desc,'inLanguage':lang,'isPartOf':{'@id':BASE+'/#website'},'about':{'@id':BASE+'/#organization'},'primaryImageOfPage':social_image})
+    structured={'@context':'https://schema.org','@graph':[ORGANIZATION,{'@type':'WebSite','@id':BASE+'/#website','name':SITE_TITLE,'alternateName':'B.Y הפקות ותוכן','url':BASE+'/','inLanguage':['he','en'],'publisher':{'@id':BASE+'/#organization'}},*schema]}
+    home=path=='/'
+    nav_links=''.join(f'<a href="{href(u)}"'+(' aria-current="page"' if u==path else '')+f'>{e(l)}</a>' for l,u in [('הפקות',category_path('הפקות')),('כנסים',category_path('כנסים-ממשלתיים')),('ביתנים ותערוכות',category_path('ביתנים-ותערוכות')),('תוכן ווידאו',category_path('תוכן-וקריאייטיב')),('פרויקטים',PROJECT_INDEX),('אודות',ABOUT)])
+    destination=path_file(path)
+    destination.parent.mkdir(parents=True,exist_ok=True)
+    destination.write_text(f'''<!doctype html>
+<html lang="{lang}" dir="{'rtl' if lang=='he' else 'ltr'}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="{robots}">
+<link rel="canonical" href="{canonical(path)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical(path)}"><meta property="og:site_name" content="B.Y Group"><meta property="og:image" content="{href(social_image)}">
+<meta property="og:type" content="website"><meta property="og:locale" content="{'he_IL' if lang=='he' else 'en_US'}"><meta property="og:image:alt" content="{e(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c0e">
+<link rel="preload" href="/assets/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>{preload}
+<link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script>
+<script type="application/ld+json">{json.dumps(structured,ensure_ascii=False).replace('<', chr(92)+'u003c')}</script>
+</head><body class="{'is-home' if home else 'is-inner'}">
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top{' over-hero' if home else ''}" data-top><div class="wrap nav" dir="rtl">
+<div class="header-identity"><button type="button" class="menu" data-menu aria-controls="navigation" aria-haspopup="dialog" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span>תפריט</span></button>
+<a class="brand" href="/" aria-label="B.Y Group, עמוד הבית">{brand}</a></div>
+<nav class="desk-nav" aria-label="ניווט מהיר">{nav_links}</nav>
+<div class="header-actions">{contact_link('להצעת מחיר','header','button header-lead')}</div></div></header>
+{drawer(path)}
+<main id="main" tabindex="-1">{body}</main>
+<footer class="footer"><div class="wrap">
+<div class="footer-main"><div class="footer-brand"><a class="brand" href="/" aria-label="B.Y Group, עמוד הבית">{image("/assets/logo.webp","B.Y Group")}</a><p>הפקות, תוכן וביתנים.</p><address>המגשימים 20, פתח תקווה<br>ת.ד. 7631, מיקוד 4934829<br><a href="tel:{TEL}" dir="ltr">{PHONE_LABEL}</a></address></div>
+<nav aria-label="שירותים">{link('הפקות',category_path('הפקות'))}{link('תוכן וקריאייטיב',service_path('studio'))}{link('ביתנים ותערוכות',service_path('booths'))}</nav>
+<nav aria-label="אודות וקהילה">{link('אודות',ABOUT)}{link('בלוג',BLOG)}{link('Instagram','https://www.instagram.com/by_group/')}{link('LinkedIn','https://www.linkedin.com/company/byproductions/')}{link('English',BASE+'/en/')}</nav>
+<div class="footer-contact">{contact_link('השאירו פרטים','footer','button')}{whatsapp_link('footer','textlink','וואטסאפ')}{phone_link('footer',label=PHONE_LABEL)}</div></div>
+<div class="footer-legal"><span dir="ltr">B.Y Group © 2026</span><nav aria-label="פרטיות ונגישות">{link('הצהרת נגישות',BASE+'/הצהרת-נגישות/')}{link('מדיניות פרטיות',BASE+'/privacy-policy/')}</nav></div></div></footer>
+{contact_controls()}
+</body></html>''')
+
+def title_section(title,cta='',body=''):
+    return f'<div class="sectionhead"><div><h2>{e(title)}</h2>{f"<p>{e(body)}</p>" if body else ""}</div>{cta}</div>'
+
+def close(title='מתכננים פרויקט?',desc='ספרו לנו מה אתם מתכננים, למי, ובאיזה מועד. משם נוכל לגבש יחד את הפורמט.'):
+    return f'<section class="closing"><div class="wrap"><div><h2>{e(title)}</h2><p>{e(desc)}</p></div><div class="actions">{contact_link("השאירו פרטים","closing","button")}{whatsapp_link("closing","button light","וואטסאפ")}{phone_link("closing","button light")}</div></div></section>'
+
+def project_tiles(keys):
+    parts=[]
+    for k in keys:
+        name,tag,intro,*_=PROJECTS[k]
+        pic=image('/assets/'+k+'.webp',name+' - '+tag)
+        parts.append(f'<a class="tile" href="{project_path(k)}"><span class="photo">{pic}</span><div class="tile-copy"><span class="tag">{e(tag)}</span><h3><bdi>{e(name)}</bdi></h3></div></a>')
+    return '<div class="cards editorial">'+''.join(parts)+'</div>'
+
+def post_image(post):
+    key=post['slug']
+    return '/assets/'+key+'.webp' if key in GUIDES else post['image']
+
+def guide_tiles(keys):
+    parts=[]
+    for key in keys:
+        post=POSTS.get(key)
+        if not post:
+            continue
+        pic=post_image(post)
+        parts.append(f'<a class="tile" href="{href(post["path"])}">'+(f'<span class="photo">{image(pic,"")}</span>' if pic else '')+f'<div class="tile-copy"><span class="tag">{TOPICS[post["topic"]]}</span><h3>{e(post["title"])}</h3></div></a>')
+    return '<div class="cards bloggrid">'+''.join(parts)+'</div>'
+
+def section(title,inside,cta='',desc='',anchor=''):
+    marker=f' id="{href(anchor)}"' if anchor else ''
+    return f'<section class="section wrap"{marker}>{title_section(title,cta,desc)}{inside}</section>'
+
+def media_rail(title, cards, modifiers, cta='', anchor=''):
+    height_class = e(modifiers)
+    return f'''<section class="section wrap {height_class}" data-rail id="{anchor}" aria-label="{e(title)}">
+{title_section(title,cta)}
+<div data-rail-controls hidden class="rail-controls">
+<button type="button" data-scroll="back" aria-label="הקודם"><span aria-hidden="true">›</span></button>
+<button type="button" data-scroll="forward" aria-label="הבא"><span aria-hidden="true">‹</span></button>
+</div>
+<div class="rail-track" data-rail-scroll tabindex="0" aria-label="{e(title)}">{cards}</div></section>'''
+
+
+def write_home():
+    shot=image('/assets/showreel-poster-1280.webp','שואוריל B.Y Group: אירועים, כנסים, ביתנים ותוכן',False,srcset='/assets/showreel-poster-660.webp 660w, /assets/showreel-poster-1280.webp 1280w',sizes='100vw')
+    he_projects=sum(1 for p in PROJECT_DATA.values() if p['lang']=='he')
+    stats=[('1998','שנת הקמה'),(f'{he_projects}','פרויקטים בתיק העבודות'),('3','מחלקות: הפקה, סטודיו וביתנים'),('בארץ ובחו״ל','אירועים, כנסים ותערוכות')]
+    stat_html=''.join(f'<li><strong><bdi>{e(a)}</bdi></strong><span>{e(b)}</span></li>' for a,b in stats)
+    hero=f'''<section class="hero" aria-label="B.Y הפקות ותוכן">
+<div class="hero-media">{shot}<div class="hero-video" data-video-background="v5xcp3cIclc" aria-hidden="true"></div></div>
+<div class="wrap hero-content"><h1><bdi>B.Y</bdi> הפקות ותוכן</h1><p class="hero-tagline">חברת הפקה שהיא שותפה לדרך</p>
+<p class="hero-intro">{INTRO}</p>
+<div class="actions">{contact_link('דברו איתנו','hero','button')}{link('לכל הפרויקטים',PROJECT_INDEX,'hero-anchor')}</div></div>
+<span class="scroll-cue" aria-hidden="true"></span>
+</section><section class="stats" aria-label="B.Y Group במספרים"><ul class="wrap">{stat_html}</ul></section>'''
+    pillars=[
+        ('הפקות','PRODUCTIONS','הפקות','lilly-rise-beyond-2026','אירועי חברה, השקות, כנסים ונופשי עובדים. צוות ההפקה מפתח את הקונספט, בונה את התוכנית ומלווה את האירוע עד הביצוע בשטח.'),
+        ('תוכן וקריאייטיב','CONTENT','תוכן-וקריאייטיב','brand-team-football-video-ai','סרטוני תדמית ומוצר, סרטוני AI ותוכן לבמה. הסטודיו מרכז את התסריט, הצילום, האנימציה והעריכה.'),
+        ('תערוכות ומרכזי מבקרים','EXHIBITIONS','ביתנים-ותערוכות','schneider-electric-exhibition-booth','עיצוב והקמת ביתנים, מתקני תצוגה וחללי מותג בארץ ובחו״ל. מהבריף וההדמיה ועד להתקנה.'),
+    ]
+    blocks=''.join(f'''<article class="service"><a class="service-art" href="{category_path(k)}">{image("/assets/"+art+".webp",label+" - "+PROJECTS[art][0])}
+<div class="service-title"><span class="pillar-label" lang="en" dir="ltr">{english}</span><h3>{e(label)}</h3><p class="pillar-description">{e(desc)}</p><span class="pillar-more" aria-hidden="true">לעמוד {e(label)} ←</span></div></a></article>''' for label,english,k,art,desc in pillars)
+    services=f'<section class="section wrap pillar-section" aria-labelledby="pillars-title"><div class="sectionhead"><div><h2 id="pillars-title">שלושה תחומים, צוות אחד</h2><p>הפקות, תוכן וקריאייטיב, ותערוכות ומרכזי מבקרים.</p></div></div><div class="services">{blocks}</div></section>'
+    cards=[
+        ('תוכן וטכנולוגיה','תוכן-וטכנולוגיה'),('פרסומות וקליפים','פרסומות-וקליפים'),
+        ('עיצוב חללים מסחריים, חנויות ופופ-אפים','חללים-מסחריים-חנויות-ופופ-אפים'),('עיצוב ביתנים לתערוכות','ביתנים-ותערוכות'),
+        ('סרטונים לאירוע חברה','סרטונים-לאירוע-חברה'),('סרטוני תדמית','סרטוני-תדמית-ומוצר'),('סרטוני AI לחברות','ai-video'),
+        ('נופש חברה','נופש-בארץ-ובחו״ל'),('מתקני תצוגה לתערוכות','מתקני-תצוגה'),('מסיבות ואירועי פורים לחברות','הפקת-מסיבות-ואירועי-פורים-לחברות'),
+        ('מיצגי במה ומולטימדיה','מיצגי-במה-ומולטימדיה'),('מופעים ואירועי קונספט','מופעים-ואירועי-קונספט'),
+        ('לוגיסטיקה והפקה טכנית','לוגיסטיקה-והפקה-טכנית'),('כנסים מקצועיים וממשלתיים','כנסים-ממשלתיים'),('כנסים וירטואליים ואירועים משודרים','אירועים-משודרים'),
+    ]
+    curated={'ביתנים-ותערוכות':'schneider-electric-exhibition-booth','נופש-בארץ-ובחו״ל':'meitav-company-retreat-kinneret','ai-video':'brand-team-football-video-ai','סרטוני-תדמית-ומוצר':'log-on-software-dont-blink-brand-video','חללים-מסחריים-חנויות-ופופ-אפים':'dyson-flagship-store-launch-big-glilot','כנסים-ממשלתיים':'between-evidence-and-experience-israeli-night-ecco'}
+    category_cards=[]
+    for label,slug in cards:
+        path=category_path(slug)
+        cat=CATEGORIES[path]
+        pic='/assets/'+curated[slug]+'.webp' if slug in curated else cat['og_image'] or next((p['image'] for p in cat['projects'] if p['image']), '')
+        count=len(cat['projects'])
+        meta=f'<span class="cat-count">{count} פרויקטים</span>' if count else ''
+        category_cards.append(f'<a class="home-category" href="{path}">{image(pic,label) if pic else ""}<div><h3>{e(label)}</h3>{meta}</div></a>')
+    category_rail=media_rail('מה אפשר להפיק איתנו', ''.join(category_cards), 'category-rail',anchor='services')
+    featured=f'<section class="section wrap featured-projects" id="selected">{title_section("פרויקטים נבחרים",link("לכל הפרויקטים",PROJECT_INDEX,"textlink"))}{project_tiles(FEATURED[:5])}</section>'
+    about=f'''<section class="home-about"><div class="wrap"><div><h2>נעים להכיר,<br>אנחנו B.Y</h2><p>מאז 1998 אנחנו מפיקים אירועים וכנסים, יוצרים תוכן ווידאו ומעצבים ביתנים וחללים לחברות ולארגונים. צוותי ההפקה, הקריאייטיב והסטודיו עובדים יחד כדי לפתח רעיון שמתאים למותג ולהוציא אותו לפועל.</p>{link('עוד על B.Y',ABOUT,'textlink')}</div>{image('/assets/meitav-company-retreat-kinneret.webp','נופש חברה של מיטב בכנרת בהפקת BY')}</div></section>'''
+    media=json.loads(Path('homepage-media.json').read_text())
+    named=[i['alt'] for i in media['logos'] if i['alt']]
+    logos=''.join(f'<div class="client-logo">{image(item["file"] or item["src"],item["alt"] or "לוגו לקוח")}</div>' for item in media['logos'])
+    clients='<div class="clients-band">'+media_rail('בין לקוחותינו',logos,'logo-rail',anchor='clients')+'</div>'
+    # Short answer block: existing facts, phrased for search snippets and AI assistants
+    qa=[('מה B.Y Group עושה?', INTRO+' החברה פועלת מאז 1998 ומשרדיה בפתח תקווה.'),
+        ('מה כוללת הפקת אירוע חברה?', SERVICES['events'][4]),
+        ('איך עובד תכנון ביתן לתערוכה?', SERVICES['booths'][4]),
+        ('מה מפיק הסטודיו לתוכן ווידאו?', SERVICES['studio'][4]),
+        ('אילו כנסים B.Y מפיקה?', SERVICES['conferences'][4]+' '+SERVICES['medical'][4])]
+    faq_html=''.join(f'<details class="faq-item"{" open" if i==0 else ""}><summary>{e(q)}</summary><div><p>{e(a)}</p></div></details>' for i,(q,a) in enumerate(qa))
+    facts=f'''<section class="section wrap answer" aria-labelledby="answer-title"><div class="answer-grid"><div><h2 id="answer-title">B.Y בקצרה</h2>
+<dl class="facts"><div><dt>שם</dt><dd>B.Y Group · B.Y הפקות ותוכן</dd></div><div><dt>תחומים</dt><dd>הפקת אירועי חברה וכנסים, ביתנים לתערוכות, תוכן ווידאו, חללים מסחריים</dd></div><div><dt>שנת הקמה</dt><dd>1998</dd></div><div><dt>משרדים</dt><dd>המגשימים 20, פתח תקווה</dd></div><div><dt>פעילות</dt><dd>ישראל וחו״ל</dd></div><div><dt>טלפון</dt><dd><a href="tel:{TEL}" dir="ltr">{PHONE_LABEL}</a></dd></div></dl></div>
+<div class="faq-list">{faq_html}</div></div></section>'''
+    home_faq={'@type':'FAQPage','@id':BASE+'/#faq','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in qa]}
+    reels=''.join(f'<a class="social-reel" href="{href(item["url"])}" aria-label="{href(item["name"])}">{image(item["file"] or item["src"],item["name"])}<span class="reel-play" aria-hidden="true">▶</span></a>' for item in media['reels'])
+    instagram=media_rail('B.Y באינסטגרם',reels,'social-rail',link('@by_group','https://www.instagram.com/by_group/','textlink'),'instagram')
+    guides=section('מהבלוג',guide_tiles(GUIDES[:3]),link('לכל המאמרים',BLOG,'button plain'),'מדריכים לתכנון אירועים, כנסים, ביתנים ותוכן.')
+    webpage={'@type':'WebPage','@id':BASE+'/#webpage','url':BASE+'/','name':'B.Y הפקות ותוכן | הפקת אירועי חברה, כנסים, ביתנים ותוכן','inLanguage':'he','isPartOf':{'@id':BASE+'/#website'},'about':{'@id':BASE+'/#organization'},'primaryImageOfPage':BASE+'/assets/showreel-poster-1280.webp'}
+    clientlist={'@type':'ItemList','name':'בין לקוחותינו','itemListElement':[{'@type':'ListItem','position':i+1,'name':n} for i,n in enumerate(named)]}
+    shell('/','הפקת אירועי חברה, כנסים, ביתנים ותוכן',INTRO,hero+services+featured+category_rail+about+clients+facts+instagram+guides+close(),[webpage,home_faq,clientlist],
+          preload='<link rel="preload" as="image" href="/assets/showreel-poster-1280.webp" imagesrcset="/assets/showreel-poster-660.webp 660w, /assets/showreel-poster-1280.webp 1280w" imagesizes="100vw" fetchpriority="high">')
+
+
+def portfolio_header(crumb, title, summary, visual='', actions='', kind='', summary_html=''):
+    intro = f'<div class="portfolio-intro"><h1>{e(title)}</h1>'
+    if summary_html:
+        intro += f'<div class="deck category-lead">{summary_html}</div>'
+    elif summary:
+        intro += f'<p class="deck">{e(summary)}</p>'
+    if actions:
+        intro += f'<div class="actions">{actions}</div>'
+    intro += '</div>'
+    return f'<header class="inner wrap portfolio-header {kind}">{crumb}<div class="portfolio-layout">{intro}{visual}</div></header>'
+
+
+
+def write_services():
+    extras={
+        'events':['concept','retreat','conferences'],
+        'conferences':['medical','events'],
+        'studio':['video','ai','concept'],
+        'booths':['spaces'],
+        'medical':['conferences'],
+        'video':['ai','studio'],
+        'ai':['video','studio'],
+        'concept':['events','studio'],
+        'retreat':['events'],
+        'spaces':['booths'],
+    }
+    for key,(label,_,title,desc,intro,sections,projects,guides) in SERVICES.items():
+        path=service_path(key)
+        parent={'medical':'conferences','video':'studio','ai':'studio','concept':'events'}.get(key)
+        rows=[(SERVICES[parent][0],service_path(parent))] if parent else []
+        crumb,schema=breadcrumbs([*rows,(label,path)])
+        hero=image('/assets/'+projects[0]+'.webp',PROJECTS[projects[0]][0],False,'banner')
+        actions=contact_link('לתכנון פרויקט','service','button')+whatsapp_link('service','button light','וואטסאפ')
+        original,lead,original_body,faq=original_category(path)
+        top=portfolio_header(crumb,original.get('title') or title,intro,hero,actions,'service-header',summary_html=lead)
+        info=''.join(f'<section class="detail-card"><h3>{e(head)}</h3><p>{e(text)}</p></section>' for head,text in sections)
+        links = {service_path(k):SERVICES[k][0] for k in extras[key]}
+        for group_label, head, related_categories in GROUPS:
+            family = {category_path(head):group_label} | {category_path(slug):text for text,slug in related_categories}
+            if path in family:
+                for address,label in family.items():
+                    if address != path:
+                        links.setdefault(address,label)
+        related=''.join(link(label,address,'button plain') for address,label in links.items())
+        details=f'<div class="copy taxonomy-copy">{original_body}</div>' if original_body else (f'<div class="detail-grid">{info}</div>' if not original else '')
+        c=section('על השירות',details,anchor='category-details') if details else ''
+        related_services=section('תחומים קשורים',f'<div class="relatedlinks">{related}</div>') if related else ''
+        related_posts=section('מדריכים לתכנון',guide_tiles(guides),link('לבלוג',BLOG,'textlink'),anchor='category-guides')
+        gallery=category_gallery(path,'פרויקטים בתחום',projects)
+        body=top+category_navigation(bool(gallery),bool(guides),has_details=bool(c),has_faq=bool(faq))+gallery+c+category_faq(faq,path)+related_posts+related_services+close()
+        service={'@type':'Service','@id':canonical(path)+'#service','name':title,'serviceType':label,'description':intro,'url':canonical(path),'provider':{'@id':BASE+'/#organization'},'areaServed':ORGANIZATION['areaServed'],'image':BASE+'/assets/'+projects[0]+'.webp'}
+        shell(path,title,desc,body,[schema,service,faq_schema(faq,path)],social_image='/assets/'+projects[0]+'.webp')
+
+def original_category(path):
+    item=CATEGORY_CONTENT.get(path,{})
+    lead=sanitize(item['intro'],path) if item.get('intro') else ''
+    body=''.join(sanitize(x,path) for x in item.get('blocks',[]))
+    faq=item.get('faq',[])
+    return item,lead,body,faq
+
+
+def category_faq(faq,path,lang='he'):
+    if not faq:
+        return ''
+    questions=''.join(f'<details class="faq-item"><summary>{e(pretty(record["question"]))}</summary><div>{sanitize(record["answer"],path)}</div></details>' for record in faq)
+    return section('שאלות ותשובות' if lang=='he' else 'Questions and answers',f'<div class="faq-list">{questions}</div>',anchor='category-faq')
+
+
+def category_gallery(path,title,curated=(),lang='he'):
+    current=CATEGORY_CONTENT.get(path,{}).get('gallery',[])
+    source=CATEGORIES[path]['projects']
+    complete={card['path']:card for card in source}
+    displayed=[]
+    used=set()
+    for card in [*current,*source]:
+        p=card['path']
+        if p in used:
+            continue
+        used.add(p)
+        image_url=card.get('image') or complete.get(p,{}).get('image','')
+        displayed.append({**card,'image':image_url})
+    if not displayed and curated:
+        return section(title,project_tiles(curated),anchor='category-projects')
+    if not displayed:
+        return ''
+    first=len(current) or 8
+    first=min(first,len(displayed))
+    more=''
+    if first<len(displayed):
+        label='פרויקטים נוספים' if lang=='he' else 'More projects'
+        more=f'<details class="category-more"><summary class="button plain">{label}</summary>{taxonomy_tiles(displayed[first:], title)}</details>'
+    return section(title,taxonomy_tiles(displayed[:first],title)+more,anchor='category-projects')
+
+def category_navigation(has_projects, has_guides=False, lang='he', has_details=True, has_faq=False):
+    if lang=='he':
+        items=[('פרויקטים','#category-projects',has_projects),('על השירות','#category-details',has_details),('שאלות ותשובות','#category-faq',has_faq),('מדריכים','#category-guides',has_guides)]
+        label='ניווט בעמוד הקטגוריה'
+    else:
+        items=[('Projects','#category-projects',has_projects),('About the service','#category-details',has_details),('Questions and answers','#category-faq',has_faq)]
+        label='On this page'
+    selected=[(name,anchor) for name,anchor,show in items if show]
+    return f'<nav class="wrap page-links" aria-label="{label}">'+''.join(link(*item) for item in selected)+'</nav>' if len(selected)>1 else ''
+
+
+def project_gallery(name,photos,hebrew=True):
+    if not photos:
+        return ''
+    title='תמונות מהפרויקט' if hebrew else 'Project gallery'
+    open_photo='פתיחת תמונה' if hebrew else 'Open image'
+    close_photo='סגירת התמונה' if hebrew else 'Close image'
+    previous='הקודמת' if hebrew else 'Previous'
+    next_photo='הבאה' if hebrew else 'Next'
+    separator='מתוך' if hebrew else 'of'
+    images=''.join(f'<a href="{href(item["src"])}" data-case-image aria-label="{open_photo} {i+1} {separator} {len(photos)}">{image(item["image"],name)}</a>' for i,item in enumerate(photos))
+    dialog=f'''<dialog class="case-dialog" aria-label="{title}" data-case-dialog><div>
+    <form method="dialog"><button class="icon-close" type="submit" aria-label="{close_photo}">×</button></form>
+    <img alt=""><div class="case-controls"><button type="button" data-case-step="-1">{previous}</button><p aria-live="polite" data-case-status data-separator="{separator}"></p><button type="button" data-case-step="1">{next_photo}</button></div>
+    </div></dialog>'''
+    return section(title,f'<div class="case-gallery" data-case-gallery>{images}{dialog}</div>')
+
+
+def video_embed(url):
+    parts=urlsplit(url)
+    host=(parts.hostname or '').removeprefix('www.')
+    if host in {'youtube.com','youtube-nocookie.com','youtu.be','m.youtube.com'}:
+        match=re.search(r'(?:v=|youtu\.be/|/embed/|/shorts/)([\w-]{11})',url)
+        if match:
+            return 'https://www.youtube-nocookie.com/embed/'+match[1]
+    if host in {'vimeo.com','player.vimeo.com'}:
+        match=re.search(r'/(\d+)(?:$|[/?])',parts.path)
+        if match:
+            return 'https://player.vimeo.com/video/'+match[1]+('?' + parts.query if parts.query else '')
+    return ''
+
+
+def project_video_section(videos,hebrew=True):
+    if not videos:
+        return ''
+    players=[]
+    title='וידאו מהפרויקט' if hebrew else 'Project films'
+    open_label='פתיחת הסרטון' if hebrew else 'Open video'
+    for number,url in enumerate(videos,1):
+        embed=video_embed(url)
+        if embed:
+            player=f'<iframe class="case-video" src="{href(embed)}" title="{title} {number}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+        elif urlsplit(url).path.lower().endswith(('.mp4','.webm')):
+            player=f'<video class="case-video" src="{href(url)}" controls playsinline preload="none"></video>'
+        else:
+            player=''
+        players.append(f'<div>{player}{link(open_label,url,"textlink")}</div>')
+    return section(title,f'<div class="case-videos">{"".join(players)}</div>',anchor='case-video')
+
+
+def directory_project(project):
+    return {
+        'path': project['path'],
+        'title': project['title'],
+        'image': project.get('thumb') or project.get('image',''),
+    }
+
+
+def related_projects(project, category):
+    candidates=[PROJECT_DATA[path] for path in project['related'] if path in PROJECT_DATA and path!=project['path']]
+    if category:
+        candidates += [PROJECT_DATA[item['path']] for item in category['projects'] if item['path'] in PROJECT_DATA and item['path']!=project['path']]
+    related = {item['path']:item for item in candidates if item['lang']==project['lang']}
+    return [directory_project(p) for p in list(related.values())[:6]]
+
+
+def project_category(project):
+    path=project['path']
+    if not path.startswith('/en/') and (key:=path.removeprefix('/projects/').strip('/')) in PROJECTS:
+        category=service_path(PROJECTS[key][-1])
+        return CATEGORIES.get(category)
+    categories=PROJECT_CATEGORIES.get(path, [])
+    return next((x for x in categories if x['lang']==project['lang']), None)
+
+
+def write_projects():
+    for path,project in PROJECT_DATA.items():
+        title=pretty(project['title'])
+        language=project['lang']
+        hebrew=language!='en'
+        archive=PROJECT_INDEX if hebrew else EN_PROJECT_INDEX
+        category=project_category(project)
+        cr,sc=breadcrumbs([('פרויקטים' if hebrew else 'Projects',archive),(title,path)],lang=language)
+        key=path.removeprefix('/projects/').strip('/')
+        cover='/assets/'+key+'.webp' if key in PROJECTS and image_dimensions('/assets/'+key+'.webp') else project['image']
+        if not cover and project['images']:
+            cover=project['images'][0]['image']
+        big=image(cover,title,False,'banner') if cover else ''
+        has_content=bool(plain(project['body']))
+        excerpt=pretty(project['description'])
+        if not excerpt and has_content:
+            text=plain(project['body'])
+            if len(text)>160:
+                text=text[:157].rsplit(' ',1)[0].rstrip('.,:;"')+'…'
+            excerpt=text
+        action=contact_link('לתכנון פרויקט דומה' if hebrew else 'Discuss a project','project','button')
+        if project['videos']:
+            action+=link('לסרטוני הפרויקט' if hebrew else 'Project films','#case-video','button plain')
+        top=portfolio_header(cr,title,'',big,action,'project-header')
+        badge=link(category['name'],category['path'],'textlink') if category else ''
+        media_body=sanitize(project['body'],path)
+        if not has_content and not media_body.strip().replace('<div>','').replace('</div>','').strip():
+            media_body=''
+        label=f'<div class="case-service">{badge}</div>' if badge else ''
+        story=f'<section class="wrap project-story"><div class="copy project-copy"><h2>{"על הפרויקט" if hebrew else "About the project"}</h2>{media_body}</div>{label}</section>' if media_body else ''
+        related=related_projects(project,category)
+        next_steps=section('פרויקטים נוספים' if hebrew else 'More projects',taxonomy_tiles(related),link('לכל הפרויקטים' if hebrew else 'All projects',archive,'textlink')) if related else ''
+        metadata={'@type':'CreativeWork','name':title,'url':canonical(path),'creator':{'@id':BASE+'/#organization'}}
+        if excerpt: metadata['description']=excerpt
+        if cover: metadata['image']=BASE+quote(cover,safe='/%') if cover.startswith('/') else cover
+        if category: metadata['genre']=category['name']
+        shell(path,title,excerpt,top+story+project_gallery(title,project['images'],hebrew)+project_video_section(project['videos'],hebrew)+next_steps+close(),[sc,metadata],lang=language,seo_title=project['seo_title'],index=project['original_index'],social_image=cover or '')
+
+
+def write_project_indexes():
+    for language,route,label,description in (
+        ('he',PROJECT_INDEX,'פרויקטים','אירועי חברה, ביתנים, כנסים, נופשים והפקות תוכן של B.Y Group.'),
+        ('en',EN_PROJECT_INDEX,'Projects','Corporate events, exhibitions, conferences and creative productions by B.Y Group.')
+    ):
+        projects=[directory_project(project) for project in PROJECT_DATA.values() if project['lang']==language]
+        cr,sc=breadcrumbs([(label,route)],lang=language)
+        search_label='חיפוש פרויקט' if language=='he' else 'Find a project'
+        empty='לא נמצאו פרויקטים שמתאימים לחיפוש.' if language=='he' else 'No projects match your search.'
+        tip='שם הפרויקט או הלקוח' if language=='he' else 'Project or client name'
+        content=f'<div class="inner wrap archive-header">{cr}<h1>{e(label)}</h1><p class="deck">{e(description)}</p></div>'
+        content+=f'<section class="wrap section project-index" data-filter-group data-empty="{e(empty)}"><div class="search"><label for="project-search">{e(search_label)}</label><input type="search" id="project-search" placeholder="{e(tip)}"></div><p role="status" data-status></p>{taxonomy_tiles(projects,searchable=True)}</section>'
+        shell(route,label,description,content+close(),[sc],lang=language)
+
+
+def sanitize(raw, path):
+    try:
+        tree=html.fragment_fromstring(raw,create_parent='div')
+    except etree.ParserError:
+        return '<p>'+e(plain(raw))+'</p>'
+    seen_ids = {"main", "navigation", "drawer-heading", "lead-dialog", "lead-title", "showreel", "selected", "contact-form", "popup-form"}
+    for node in list(tree.iterdescendants()):
+        if not isinstance(node.tag,str):
+            if node.getparent() is not None:
+                node.getparent().remove(node)
+            continue
+        if node.tag in {'script','style','noscript','form','button','input'}:
+            node.drop_tree()
+            continue
+        if node.tag == 'iframe':
+            src=node.get('src','')
+            if urlsplit(src).hostname in {'www.youtube.com','www.youtube-nocookie.com','player.vimeo.com'}:
+                replacement=html.Element('a',href=src)
+                replacement.text='לצפייה בסרטון'
+                node.addnext(replacement)
+            node.drop_tree()
+            continue
+        if node.tag not in TAGS:
+            node.drop_tag()
+            continue
+        attr=dict(node.attrib)
+        node.attrib.clear()
+        if node.tag=='img':
+            src=attr.get('src','')
+            if not src or urlsplit(src).scheme not in ('http','https',''):
+                node.drop_tree()
+                continue
+            if src.startswith('/'):
+                src=BASE+src
+            node.set('src',src)
+            node.set('alt',pretty(attr.get('alt','')))
+            for size in ('width','height'):
+                if attr.get(size,'').isdigit(): node.set(size,attr[size])
+            node.set('loading','lazy')
+            node.set('decoding','async')
+        if node.tag=='a':
+            destination=attr.get('href','').strip()
+            parsed=urlsplit(destination)
+            if not destination or parsed.scheme not in ('','http','https','mailto','tel'):
+                node.drop_tag()
+                continue
+            if (parsed.hostname in {'by-p.com','www.by-p.com'} or destination.startswith('/')) and not destination.startswith('//'):
+                local=unquote(parsed.path or '/')
+                local_candidate=local if local.endswith('/') else local+'/'
+                if local_candidate in LOCAL:
+                    suffix=(f'?{parsed.query}' if parsed.query else '')+(f'#{parsed.fragment}' if parsed.fragment else '')
+                    destination=local_candidate+suffix
+                elif destination.startswith('/'):
+                    destination=BASE+destination
+            node.set('href',destination)
+            if parsed.scheme=='tel':
+                node.set('class','mobile-phone')
+                node.set('data-channel','phone')
+                node.set('data-placement','content')
+        anchor = attr.get('id','')
+        if anchor not in seen_ids and re.fullmatch(r'[\w-]+',anchor):
+            node.set('id',anchor)
+            seen_ids.add(anchor)
+        if node.tag=='h1': node.tag='h2'
+    result=html.tostring(tree,encoding='unicode',method='html')
+    return pretty(re.sub(r'(?m)^ +\t[\t ]*(?=<)', '', result))
+
+def write_blog():
+    tabs='<div class="filters" aria-label="סינון לפי נושא"><button type="button" data-filter="all" aria-pressed="true">כל הנושאים</button>'+''.join(f'<button type="button" data-filter="{k}" aria-pressed="false">{v}</button>' for k,v in TOPICS.items())+'</div>'
+    cr,sc=breadcrumbs([('בלוג',BLOG)])
+    titles=''.join(f'<a class="articlelink" data-topic="{p["topic"]}" href="{href(p["path"])}">{e(p["title"])}</a>' for p in POSTS.values())
+    blog=f'<div class="inner wrap archive-header">{cr}<h1>הבלוג של BY</h1><p class="deck">מדריכים, רעיונות ותכנון מעשי לאירועי חברה, לכנסים, לתערוכות ולהפקות וידאו.</p></div>'
+    listing=f'<section class="listing wrap" data-filter-group>{title_section("כל המאמרים")}<div class="search"><label for="blog-search">חיפוש בבלוג</label><input id="blog-search" type="search" placeholder="למשל תקציב, תערוכה או סרטון"></div>{tabs}<p role="status" data-status></p><div class="articles">{titles}</div></section>'
+    shell(BLOG,'בלוג ומדריכי הפקה','מדריכים מקצועיים על אירועי חברה, כנסים, ביתנים, נופשי חברה וסרטוני תדמית מבית B.Y Group.',blog+section('מדריכים נבחרים',guide_tiles(GUIDES))+listing+close(),[sc])
+    for p in POSTS.values():
+        key,pth,title,topic=p['slug'],p['path'],p['title'],p['topic']
+        service=next((v for v in SERVICES if key in SERVICES[v][-1]),PRIMARY[topic])
+        if key=='ai-video-production-for-organizations': service='ai'
+        if key=='promotional-video-production': service='video'
+        if key=='הפקת-כנסים-רפואיים': service='medical'
+        pic=post_image(p)
+        cr,sc=breadcrumbs([('בלוג',BLOG),(title,pth)])
+        t=p['date'][:10]
+        published='.'.join(reversed(t.split('-')))
+        head=f'<header class="inner wrap article-header">{cr}<h1>{e(title)}</h1><p class="byline">מערכת B.Y Group · <time datetime="{t}" dir="ltr">{published}</time></p>'+(image(pic,'',False,'banner') if pic else '')+'</header>'
+        article=f'<article>{head}<div class="wrap"><div class="copy">{sanitize(p["body"],pth)}<p class="spaced">{link(SERVICES[service][2],service_path(service))}</p></div></div></article>'
+        adjacent=[x for x in SERVICES[service][-1] if x!=key and x in POSTS]
+        if len(adjacent)<2:
+            adjacent+= [x for x,p2 in POSTS.items() if p2['topic']==topic and x not in [key,*adjacent]][:2-len(adjacent)]
+        articles=section('אולי יעניין אתכם גם',guide_tiles(adjacent),link('לכל המאמרים',BLOG,'textlink')) if adjacent else ''
+        projects=section('דוגמה מפרויקטים שלנו',project_tiles(SERVICES[service][-2][:2]))
+        desc=p['intro'].rstrip(' .-')[:170].rsplit(' ',1)[0] if len(p['intro'])>170 else p['intro'].strip()
+        data={'@type':'BlogPosting','headline':title,'datePublished':t,'dateModified':p['modified'][:10],'mainEntityOfPage':canonical(pth),'inLanguage':p['lang'],'author':{'@id':BASE+'/#organization'},'publisher':{'@id':BASE+'/#organization'},'articleSection':TOPICS[topic]}
+        if p['image']: data['image']=p['image']
+        shell(pth,title,pretty(p.get('seo_description') or desc),article+projects+articles+close(),[sc,data],lang=p['lang'],seo_title=p.get('seo_title',''),index=p['lang']=='he',social_image=p.get('image',''))
+
+def write_about_contact():
+    cr,sc=breadcrumbs([('אודות',ABOUT)])
+    history = [
+        ('1998','ההתחלה','אמיר בלכר הקים את B.Y Group כחברת הפקות אירועים.'),
+        ('2004','קריאייטיב ווידאו','זוהר רבינוביץ׳ הצטרף לחברה. הסטודיו שהוקם פיתח תוכן לאירועים והתרחב לסרטי תדמית, סרטוני מוצר ופרסומות.'),
+        ('2015','ביתנים ותערוכות','מחלקת הביתנים החלה לתכנן ולהקים ביתנים קונספטואליים בארץ ובחו״ל, בין השאר לחברות פארמה והייטק.'),
+    ]
+    milestones=''.join(f'<li><time datetime="{year}">{year}</time><h3>{e(title)}</h3><p>{e(detail)}</p></li>' for year,title,detail in history)
+    team = ''.join(f'<li><figure>{image(person["image"],person["name"])}<figcaption><strong>{e(person["name"])}</strong><span>{e(person["role"])}</span></figcaption></figure></li>' for person in SITE_MEDIA["team"])
+    press = ''.join(f'<a class="press-card" href="{href(item["url"])}"><span>{e(item["source"])}</span><h3>{e(item["title"])}</h3></a>' for item in SITE_MEDIA['press'])
+    photo=image('/assets/hero-poster-1150.webp','אירוע RISE BEYOND של Lilly בהפקת BY',False,'banner')
+    top=portfolio_header(cr,'נעים להכיר, אנחנו B.Y','חברת הפקות, תוכן וביתנים. מאז 1998 אנחנו מלווים חברות וארגונים, מגיבוש הרעיון ועד לביצוע.',photo,link('הכירו את הצוות','#by-team','button plain'),'about-header')
+    story=section('הסיפור של BY',f'<ol class="milestone-list">{milestones}</ol>')
+    people=section('הצוות שלנו',f'<ul class="team-grid">{team}</ul>',anchor='by-team')
+    publications=section('BY בתקשורת',f'<div class="press-grid">{press}</div>')
+    page={'@type':'AboutPage','url':canonical(ABOUT),'mainEntity':{'@id':BASE+'/#organization'}}
+    shell(ABOUT,'אודות החברה','B.Y Group היא חברת הפקות, תוכן וביתנים שנוסדה ב-1998, עם צוותי קריאייטיב, וידאו והפקה.',top+story+people+publications+close(),[sc,page])
+    cr,sc=breadcrumbs([('יצירת קשר',CONTACT)])
+    body=f"""<div class="inner wrap"><div class="contact-intro">{cr}<h1>דברו איתנו</h1><p class="deck">ספרו לנו על האירוע, הכנס, הביתן או הסרטון שאתם מתכננים.</p><div class="actions">
+    {contact_link('השאירו פרטים','contact_page','button') if PREVIEW else ''}{phone_link('contact_page','button plain',PHONE_LABEL)}</div>
+    <p class="spaced">{whatsapp_link('contact_page')}</p>{'' if PREVIEW else form_html('contact_page')}</div></div>"""
+    shell(CONTACT,'יצירת קשר','לקבלת הצעת מחיר להפקת אירוע, כנס, ביתן או סרטון, פנו לצוות B.Y Group.',body,[sc])
+
+
+def taxonomy_tiles(projects, tag=None, searchable=False):
+    parts=[]
+    for project in projects:
+        path = project['path']
+        url = path if path in LOCAL else BASE+quote(path,safe='/')
+        pic = project.get('image','') or PROJECT_DATA.get(path,{}).get('thumb','')
+        pick = path.removeprefix('/projects/').strip('/')
+        if pick in PROJECTS:
+            pic = '/assets/'+pick+'.webp'
+        picture = f'<span class="photo">{image(pic,"")}</span>' if pic else ''
+        searchable_attr=' data-topic="project"' if searchable else ''
+        parts.append(f'<a class="tile" href="{href(url)}"{searchable_attr}>{picture}<div class="tile-copy"><h3><bdi>{e(pretty(project["title"]))}</bdi></h3></div></a>')
+    return '<div class="cards bloggrid taxonomy-cards">'+''.join(parts)+'</div>'
+
+
+def write_taxonomies():
+    service_urls = {service_path(k) for k in SERVICES}
+    positions = {}
+    for name,parent,children in GROUPS:
+        positions[parent] = (parent,children)
+        for _,slug in children:
+            positions[slug] = (parent,children)
+
+    for path, cat in CATEGORIES.items():
+        if path in service_urls:
+            continue
+        slug, name, lang = cat['slug'], pretty(cat['name']),cat['lang']
+        label = category_title(slug) if lang == 'he' else name
+        original = cat['description']
+        desc = pretty(cat['seo_description'] or plain(original)[:155].rsplit(' ',1)[0] or f'פרויקטים של B.Y Group בתחום {label}.')
+        if original:
+            intro = sanitize(original,path)
+        else:
+            intro = '<p>דוגמאות לביתן המבוסס על מערכת מודולרית, שאפשר להתאים לשטח, למיתוג ולצרכי התצוגה בכל תערוכה.</p>'
+        parent, relatives=positions.get(slug,(slug,[]))
+        rows=[(category_title(parent),category_path(parent))] if slug in positions and parent!=slug else []
+        crumb, schema = breadcrumbs([*rows,(label,path)])
+        items=cat['projects']
+        summary=plain(original).split('. ')[0].strip() if original else ''
+        if len(summary)>180:
+            summary=summary[:180].rsplit(' ',1)[0]+'.'
+        elif summary and summary[-1] not in '.!?':
+            summary+='.'
+        picture=cat['og_image'] or next((x['image'] for x in items if x['image']),'')
+        banner=image(picture,label,False,'banner') if picture else ''
+        if lang=='he':
+            contact=contact_link("לתכנון פרויקט","category","button")+whatsapp_link("category","button light","וואטסאפ")
+            guide=f'<h2>מה כדאי להכין לפני שפונים?</h2><p>{e(CATEGORY_GUIDE[slug])}</p>' if slug in CATEGORY_GUIDE else ''
+            project_title='פרויקטים בתחום'
+            related_links = [(category_title(parent),category_path(parent))] if parent!=slug else []
+            related_links += [(related,category_path(key)) for related,key in relatives if key!=slug]
+            related = section('תחומים קשורים','<div class="relatedlinks">'+''.join(link(a,b,'button plain') for a,b in related_links)+'</div>') if related_links else ''
+            end=close()
+        else:
+            contact=link('Contact B.Y Group', BASE+'/en/','button')
+            guide, related, end = '', '', ''
+            project_title='Selected projects'
+        if lang=='he':
+            crumb, schema = breadcrumbs([*rows,(label,path)])
+        else:
+            crumb = f'<nav class="crumb" aria-label="Breadcrumb">{link("English",BASE+"/en/")}<span aria-hidden="true">/</span>{e(label)}</nav>'
+            schema = {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'English','item':BASE+'/en/'},{'@type':'ListItem','position':2,'name':label,'item':canonical(path)}]}
+        data,lead,original_body,faq=original_category(path)
+        top=portfolio_header(crumb,data.get('title') or label,summary,banner,contact,"service-header",summary_html=lead)
+        projects=category_gallery(path,project_title,lang=lang)
+        detail_text=original_body if data else intro+guide
+        details=section('על השירות' if lang=='he' else 'About the service',f'<div class="copy taxonomy-copy">{detail_text}</div>',anchor='category-details') if detail_text else ''
+        body=top+category_navigation(bool(projects),lang=lang,has_details=bool(details),has_faq=bool(faq))+projects+details+category_faq(faq,path,lang)
+        service={'@type':'Service','@id':canonical(path)+'#service','name':name,'serviceType':label,'description':desc,'url':canonical(path),'provider':{'@id':BASE+'/#organization'},'areaServed':ORGANIZATION['areaServed']}
+        shell(path,label,desc,body+related+end,[schema,service,faq_schema(faq,path)],lang=lang,seo_title=cat['seo_title'],index=cat['live_index'],social_image=picture)
+
+
+def write_english_blog():
+    english = ''.join(f'<a class="articlelink" href="{href(p["path"])}">{e(p["title"])}</a>' for p in POSTS.values() if p['lang']=='en')
+    shell(EN_BLOG,'Blog','Articles by B.Y Group about corporate events and employee experience.',f'<header class="inner wrap"><h1>B.Y Group blog</h1></header><div class="section wrap articles">{english}</div>',lang='en',index=False)
+
+
+def write_project_redirects():
+    for old,target in PROJECT_REDIRECTS.items():
+        f=path_file(old)
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(f'''<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0; url={href(target)}"><link rel="canonical" href="{canonical(target)}">
+<title>ביתנים ותערוכות | B.Y Group</title></head><body><h1>ביתנים ותערוכות</h1>{link('מעבר לעמוד הקטגוריה',target)}</body></html>''')
+
+
+def write_llms():
+    """llms.txt: a plain map of the site for AI assistants and answer engines."""
+    rows=['# B.Y Group (B.Y הפקות ותוכן)','',
+          '> '+ORGANIZATION['description'],'',
+          f'- Website: {BASE}/','- Phone: '+PHONE_LABEL+' ('+TEL+')','- Address: המגשימים 20, פתח תקווה, ישראל (ת.ד. 7631, 4934829)',
+          '- Founded: 1998','- Areas served: Israel and abroad','- Languages: Hebrew, English','',
+          '## Services']
+    for key,(label,_,title,desc,intro,*rest) in SERVICES.items():
+        rows.append(f'- [{title}]({canonical(service_path(key))}): {intro}')
+    rows+=['','## Service categories']
+    for label,slug,children in GROUPS:
+        rows.append(f'- [{label}]({canonical(category_path(slug))})')
+        rows+= [f'  - [{c}]({canonical(category_path(k))})' for c,k in children]
+    rows+=['','## Selected projects']
+    for k in FEATURED:
+        name,tag,intro,*_=PROJECTS[k]
+        rows.append(f'- [{name}]({canonical(project_path(k))}): {tag}. {intro}')
+    rows+=['','## Guides']
+    for k in GUIDES:
+        if k in POSTS:
+            post=POSTS[k]; rows.append(f'- [{post["title"]}]({canonical(post["path"])})')
+    rows+=['','## Company',f'- [About B.Y Group]({canonical(ABOUT)})',f'- [Projects]({canonical(PROJECT_INDEX)})',f'- [Blog]({canonical(BLOG)})',f'- [Contact]({canonical(CONTACT)})','']
+    (DIST/'llms.txt').write_text('\n'.join(rows))
+
+
+def write_crawl_files():
+    bots=['OAI-SearchBot','ChatGPT-User','GPTBot','ClaudeBot','Claude-SearchBot','Claude-User','PerplexityBot','Perplexity-User','Google-Extended','Applebot-Extended','Bingbot','CCBot']
+    robots = 'User-agent: *\nAllow: /\n\n' + ''.join(f'User-agent: {b}\nAllow: /\n\n' for b in bots)
+    write_llms()
+    sitemap = DIST/'sitemap.xml'
+    if not PREVIEW:
+        robots += '\nSitemap: '+BASE+'/sitemap.xml\n'
+        xml = etree.Element('urlset',nsmap={None:'http://www.sitemaps.org/schemas/sitemap/0.9'})
+        for path in sorted(INDEXABLE):
+            item = etree.SubElement(xml,'url')
+            etree.SubElement(item,'loc').text = canonical(path)
+            article = next((p for p in POSTS.values() if p['path']==path),None)
+            if article:
+                etree.SubElement(item,'lastmod').text = article['modified'][:10]
+            elif path in PROJECT_DATA and PROJECT_DATA[path]['updated']:
+                etree.SubElement(item,'lastmod').text = PROJECT_DATA[path]['updated']
+        sitemap.write_bytes(etree.tostring(xml,encoding='UTF-8',xml_declaration=True,pretty_print=True))
+    elif sitemap.exists():
+        sitemap.unlink()
+    (DIST/'robots.txt').write_text(robots)
+
+
+write_home()
+write_services()
+write_projects()
+write_project_indexes()
+write_project_redirects()
+write_blog()
+write_about_contact()
+write_taxonomies()
+write_english_blog()
+write_crawl_files()
+(DIST/'404.html').write_text('<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>העמוד לא נמצא | B.Y Group</title><link rel="stylesheet" href="/assets/site.css"><main class="wrap inner"><h1>העמוד לא נמצא</h1><p class="deck">אפשר להמשיך לעמוד הבית או לעיין בבלוג.</p><a href="/" class="button">לעמוד הבית</a> <a href="/category/בלוג/" class="button plain">לבלוג</a></main></html>')
+print(f'{len(PAGES)} pages, including {len(POSTS)} posts.')
