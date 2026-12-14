@@ -519,6 +519,9 @@ def original_category(path):
     lead=sanitize(item['intro'],path) if item.get('intro') else ''
     body=''.join(sanitize(x,path) for x in item.get('blocks',[]))
     faq=item.get('faq',[])
+    if faq:
+        # the FAQ section below carries its own heading; drop the copy from the page body
+        body=re.sub(r'<h[1-6][^>]*>\s*(?:<[^>]+>\s*)*(?:שאלות ותשובות|שאלות נפוצות)[^<]{0,40}(?:</[^>]+>\s*)*</h[1-6]>','',body)
     return item,lead,body,faq
 
 
