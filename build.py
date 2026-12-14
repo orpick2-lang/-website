@@ -603,7 +603,8 @@ def write_services():
         if not rows:
             owner=next(((g_label,category_path(g_slug)) for g_label,g_slug,g_children in GROUPS if any(category_path(c)==path for _,c in g_children)),None)
             if owner: rows=[owner]
-        crumb,schema=breadcrumbs([*rows,(label,path)])
+        menu_label=next((c_label for _,_,g_children in GROUPS for c_label,c in g_children if category_path(c)==path),label)
+        crumb,schema=breadcrumbs([*rows,(menu_label,path)])
         cover=CATEGORY_COVERS.get(path)
         hero=image(cover,title,False,'banner') if cover else image('/assets/'+projects[0]+'.webp',PROJECTS[projects[0]][0],False,'banner')
         actions=contact_link('לתכנון פרויקט','service','button')
