@@ -1297,11 +1297,25 @@ def write_footer_pages():
     cards = []
     for i, job in enumerate(jobs['positions']):
         about = ''.join(f'<p>{e(x)}</p>' for x in job['about'])
-        duties = (f'<h4>תיאור התפקיד</h4><ul>' + ''.join(f'<li>{e(x)}</li>' for x in job['duties']) + '</ul>') if job['duties'] else ''
-        reqs = (f'<h4>דרישות התפקיד</h4><ul>' + ''.join(f'<li>{e(x)}</li>' for x in job['reqs']) + '</ul>') if job['reqs'] else ''
+        duties = (f'<div><h4>תיאור התפקיד</h4><ul>' + ''.join(f'<li>{e(x)}</li>' for x in job['duties']) + '</ul></div>') if job['duties'] else ''
+        reqs = (f'<div><h4>דרישות התפקיד</h4><ul>' + ''.join(f'<li>{e(x)}</li>' for x in job['reqs']) + '</ul></div>') if job['reqs'] else ''
         subject = quote('מועמדות למשרה: ' + job['title'])
-        apply = (f'<div class="job-apply"><p>להגשת מועמדות: {e(job["apply"])} ל-<a href="mailto:{job["email"]}?subject={subject}" dir="ltr">{e(job["email"])}</a></p>'
-                 f'<a class="button" href="mailto:{job["email"]}?subject={subject}">שליחת קורות חיים <span aria-hidden="true">←</span></a></div>')
+        action = BASE + '/wp-admin/admin-ajax.php'
+        uid = job['id']
+        apply = (f'<div class="job-apply"><div class="job-apply-head"><h4>הגשת מועמדות</h4><p>אפשר גם לשלוח {e(job["apply"])} ל-<a href="mailto:{job["email"]}?subject={subject}" dir="ltr">{e(job["email"])}</a></p></div>'
+                 f'<form class="lead-form2 job-form" method="post" enctype="multipart/form-data" action="{href(action)}" data-live-form data-placement="jobs"{" data-preview" if PREVIEW else ""}>'
+                 '<input type="hidden" name="action" value="elementor_pro_forms_send_form"><input type="hidden" name="post_id" value="2239"><input type="hidden" name="form_id" value="55a472d">'
+                 f'<input type="hidden" name="queried_id" value="{job["queried_id"]}"><input type="hidden" name="referer_title" value="{href(job["referer"] + " | B.Y Group הפקות")}">'
+                 '<div class="lf-grid">'
+                 f'<label class="lf"><input name="form_fields[name]" autocomplete="name" required placeholder=" "><span>שם ושם משפחה *</span></label>'
+                 f'<label class="lf"><input name="form_fields[field_9fac52e]" type="tel" inputmode="tel" autocomplete="tel" required placeholder=" "><span>טלפון *</span></label>'
+                 f'<label class="lf wide"><input name="form_fields[email]" type="email" autocomplete="email" required placeholder=" "><span>אימייל *</span></label>'
+                 f'<label class="lf wide"><textarea name="form_fields[message]" rows="3" placeholder=" "></textarea><span>ספרו לנו קצת על עצמכם</span></label>'
+                 f'<label class="cv-drop wide" for="cv-{uid}"><input id="cv-{uid}" name="form_fields[field_1603db5]" type="file" accept=".pdf,.doc,.docx" data-cv>'
+                 '<span class="cv-ic" aria-hidden="true">↑</span><span class="cv-txt"><strong data-cv-name>צירוף קורות חיים</strong><small>PDF או Word</small></span></label></div>'
+                 '<div class="lf-submit"><button class="button" type="submit">שליחת מועמדות <span aria-hidden="true">←</span></button>'
+                 f'<p class="lf-note">הפרטים נשמרים בהתאם ל{link("מדיניות הפרטיות", site_url("/privacy-policy/"), "textlink")}.</p></div>'
+                 '<p role="status" class="lf-status" data-form-status></p></form></div>')
         cards.append(f'<details class="job" id="{job["id"]}"{" open" if i == 0 else ""}><summary><span class="job-n">{i + 1:02d}</span><span class="job-t"><strong>{e(job["title"])}</strong><small>{e(job["team"])}</small></span><span class="job-x" aria-hidden="true"></span></summary>'
                      f'<div class="job-body"><h3>{e(job["headline"])}</h3>{about}<div class="job-cols">{duties}{reqs}</div>{apply}</div></details>')
     top = (f'<header class="legal-hero jobs-hero"><div class="wrap">{crumb}<span class="pband-en" lang="en" dir="ltr">CAREERS</span>'

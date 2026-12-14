@@ -406,3 +406,12 @@ if (dwGroups.length) {
   menu?.addEventListener('click', () => { ensureDesktop(); const active = dwGroups.find((g) => g.classList.contains('is-active')); if (active && wideMenu.matches) show(active); });
   wideMenu.addEventListener?.('change', ensureDesktop);
 }
+
+// Jobs: show the chosen CV file name
+for (const input of document.querySelectorAll('[data-cv]')) {
+  input.addEventListener('change', () => {
+    const name = input.closest('.cv-drop').querySelector('[data-cv-name]');
+    name.textContent = input.files[0] ? input.files[0].name : 'צירוף קורות חיים';
+    input.closest('.cv-drop').classList.toggle('has-file', !!input.files[0]);
+  });
+}
