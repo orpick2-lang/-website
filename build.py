@@ -322,9 +322,9 @@ def category_picture(path, fallback=''):
     return cat['og_image'] or next((p['image'] for p in cat['projects'] if p['image']), '') or fallback
 
 
-def pillar_band(anchor, english, title, desc, parent, items, tone, cols):
+def pillar_band(anchor, english, title, desc, parent, items, tone, cols, feature=False):
     cards = []
-    for label, slug in items:
+    for index, (label, slug) in enumerate(items):
         path = category_path(slug)
         if slug == '/smart-led/':
             pic = POSTS['smart-led']['image'] if 'smart-led' in POSTS else ''
@@ -333,8 +333,10 @@ def pillar_band(anchor, english, title, desc, parent, items, tone, cols):
             pic = category_picture(path, category_picture(category_path(parent)))
             n = len(CATEGORIES.get(path, {}).get('projects', []))
             count = f'<span class="pc-count">{n} פרויקטים</span>' if n else ''
-        cards.append(f'<a class="pc" href="{href(path)}"><span class="pc-media">{image(pic, label) if pic else ""}</span>'
-                     f'<span class="pc-body"><h3>{e(label)}</h3>{count}<span class="pc-arrow" aria-hidden="true">←</span></span></a>')
+        lead = feature and index == 0
+        extra = f'<span class="pc-cta">לכל הביתנים לתערוכות</span>' if lead else ''
+        cards.append(f'<a class="pc{" pc-feature" if lead else ""}" href="{href(path)}"><span class="pc-media">{image(pic, label, not lead) if pic else ""}</span>'
+                     f'<span class="pc-body"><h3>{e(label)}</h3>{count}{extra}<span class="pc-arrow" aria-hidden="true">←</span></span></a>')
     return (f'<section class="pband {tone}" id="{anchor}" aria-labelledby="{anchor}-t"><div class="wrap">'
             f'<header class="pband-head"><div><span class="pband-en" lang="en" dir="ltr">{english}</span>'
             f'<h2 id="{anchor}-t">{e(title)}</h2></div><div class="pband-side"><p>{e(desc)}</p>{link("לכל תחום " + title, category_path(parent), "textlink")}</div></header>'
@@ -397,9 +399,9 @@ def write_home():
     productions=pillar_band('productions','PRODUCTIONS','הפקות','אירועי חברה, השקות, כנסים ונופשי עובדים. צוות ההפקה מפתח את הקונספט, בונה את התוכנית ומלווה את האירוע עד הביצוע בשטח.','הפקות',
         [('אירועי חברה','אירועי-חברה'),('אירועי השקה','אירועי-השקה'),('כנסים וירטואליים ואירועים משודרים','אירועים-משודרים'),('כנסים מקצועיים וממשלתיים','כנסים-ממשלתיים'),('כנסים רפואיים','הפקת-כנסים-רפואיים'),('נופש בארץ ובחו״ל','נופש-בארץ-ובחו״ל')],'light',3)
     content=pillar_band('content','CONTENT','תוכן וקריאטיב','סרטוני תדמית ומוצר, סרטוני AI ותוכן לבמה. הסטודיו מרכז את התסריט, הצילום, האנימציה והעריכה.','תוכן-וקריאייטיב',
-        [('הפקות וידאו 3D','הפקות-וידאו-3d'),('מופעים ואירועי קונספט','מופעים-ואירועי-קונספט'),('מיצגי במה ומולטימדיה','מיצגי-במה-ומולטימדיה'),('סרטוני תדמית','סרטוני-תדמית-ומוצר'),('סרטוני מוצר','הפקת-סרטוני-מוצר'),('סרטוני Ai לחברות','ai-video'),('סרטונים לאירוע חברה','סרטונים-לאירוע-חברה'),('פרסומות וקליפים','פרסומות-וקליפים'),('תוכן וטכנולוגיה','תוכן-וטכנולוגיה')],'dark',3)
+        [('הפקות וידאו 3D','הפקות-וידאו-3d'),('מופעים ואירועי קונספט','מופעים-ואירועי-קונספט'),('מיצגי במה ומולטימדיה','מיצגי-במה-ומולטימדיה'),('סרטוני תדמית','סרטוני-תדמית-ומוצר'),('סרטוני מוצר','הפקת-סרטוני-מוצר'),('סרטוני Ai לחברות','ai-video'),('סרטונים לאירוע חברה','סרטונים-לאירוע-חברה'),('פרסומות וקליפים','פרסומות-וקליפים'),('תוכן וטכנולוגיה','תוכן-וטכנולוגיה')],'light',3)
     exhibitions=pillar_band('exhibitions','EXHIBITIONS','תערוכות ומרכזי מבקרים','עיצוב והקמת ביתנים, מתקני תצוגה וחללי מותג בארץ ובחו״ל. מהבריף וההדמיה ועד להתקנה.','ביתנים-ותערוכות',
-        [('ביתנים לתערוכות','ביתנים-ותערוכות'),('ביתני לד','ביתני-לד'),('ביתני לייטבוקס','ביתני-לייטבוקס'),('ביתני בינוי','ביתני-בינוי'),('ביתני טראס','ביתני-טראס'),('חדש! Smart LED','/smart-led/'),('עיצוב חללים מסחריים, חנויות ופופ-אפים','חללים-מסחריים-חנויות-ופופ-אפים'),('מיתוג חלל פנים/חוץ','מיתוג-חלל-פנים-חוץ'),('מתקני תצוגה','מתקני-תצוגה'),('לוגיסטיקה והפקה טכנית','לוגיסטיקה-והפקה-טכנית')],'light',5)
+        [('ביתנים לתערוכות','ביתנים-ותערוכות'),('ביתני לד','ביתני-לד'),('ביתני לייטבוקס','ביתני-לייטבוקס'),('ביתני בינוי','ביתני-בינוי'),('ביתני טראס','ביתני-טראס'),('חדש! Smart LED','/smart-led/'),('עיצוב חללים מסחריים, חנויות ופופ-אפים','חללים-מסחריים-חנויות-ופופ-אפים'),('מיתוג חלל פנים/חוץ','מיתוג-חלל-פנים-חוץ'),('מתקני תצוגה','מתקני-תצוגה'),('לוגיסטיקה והפקה טכנית','לוגיסטיקה-והפקה-טכנית')],'dark feature',5,feature=True)
     about=f'''<section class="home-about"><div class="wrap"><div><span class="pband-en" lang="en" dir="ltr">Pleasure to meet you, we are B.Y Productions</span><h2>נעים להכיר,<br>אנחנו B.Y</h2><p>מאז 1998 אנחנו מפיקים אירועים וכנסים, יוצרים תוכן ווידאו ומעצבים ביתנים וחללים לחברות ולארגונים. צוותי ההפקה, הקריאייטיב והסטודיו עובדים יחד כדי לפתח רעיון שמתאים למותג ולהוציא אותו לפועל.</p>{link('עוד על B.Y',ABOUT,'textlink')}</div>{image('/assets/lilly-rise-beyond-2026.webp','אירוע RISE BEYOND של Lilly בהפקת BY')}</div></section>'''
     media=json.loads(Path('homepage-media.json').read_text())
     named=[i['alt'] for i in media['logos'] if i['alt']]
@@ -424,7 +426,7 @@ def write_home():
     home_faq={'@type':'FAQPage','@id':BASE+'/#faq','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in qa]}
     webpage={'@type':'WebPage','@id':BASE+'/#webpage','url':BASE+'/','name':'B.Y הפקות ותוכן | הפקת אירועי חברה, כנסים, ביתנים ותוכן','inLanguage':'he','isPartOf':{'@id':BASE+'/#website'},'about':{'@id':BASE+'/#organization'},'primaryImageOfPage':BASE+'/assets/showreel-poster-1280.webp'}
     clientlist={'@type':'ItemList','name':'בין לקוחותינו','itemListElement':[{'@type':'ListItem','position':i+1,'name':n} for i,n in enumerate(named)]}
-    shell('/','הפקת אירועי חברה, כנסים, ביתנים ותוכן',INTRO,hero+productions+content+exhibitions+about+clients+instagram+facts+reviews,[webpage,home_faq,clientlist],
+    shell('/','הפקת אירועי חברה, כנסים, ביתנים ותוכן',INTRO,hero+exhibitions+productions+content+about+clients+instagram+facts+reviews,[webpage,home_faq,clientlist],
           preload='<link rel="preload" as="image" href="/assets/showreel-poster-1280.webp" imagesrcset="/assets/showreel-poster-660.webp 660w, /assets/showreel-poster-1280.webp 1280w" imagesizes="100vw" fetchpriority="high">')
 
 

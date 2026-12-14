@@ -1110,3 +1110,25 @@ html, body, .pband.light, .section, .is-inner main { background-color: var(--bas
 .review-track { scroll-padding-inline: 0; }
 .stars { color: #e7a83a; }
 .stars .off { color: #cfc9bf; }
+
+/* ===== Exhibition booths = the lead category ===== */
+.pband.feature { padding-top: clamp(150px,14vw,210px); }
+.pband.feature h2 { font-size: clamp(54px,8vw,128px); }
+.pgrid.cols-5 .pc-feature { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; min-height: 100%; }
+.pc-feature::after { background: linear-gradient(0deg,#0b0c0ef5 0%,#0b0c0e8c 40%,#0b0c0e1a 75%); }
+.pc-feature .pc-body { padding: clamp(24px,2.8vw,44px); }
+.pc-feature h3, .cols-5 .pc-feature h3 { font-size: clamp(30px,3.2vw,52px); font-weight: 300; letter-spacing: -.035em; line-height: 1.02; }
+.pc-feature .pc-count { font-size: .95rem; margin-top: 8px; color: #ffffffbf; }
+.pc-cta { grid-column: 1; justify-self: start; margin-top: 22px; padding: 12px 22px; border-radius: 999px; background: #fff; color: var(--black); font-size: .95rem; font-weight: 500; transition: background .3s; }
+.pc-feature:hover .pc-cta { background: var(--pink-light); }
+.pc-feature .pc-arrow { display: none; }
+.pc-feature { box-shadow: 0 0 0 1px #ffffff26, 0 40px 80px -40px #000 !important; }
+@media (max-width: 1080px) { .pgrid.cols-5 .pc-feature { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16/10; } }
+@media (max-width: 560px) { .pgrid.cols-5 .pc-feature { aspect-ratio: 4/5; } .pc-feature h3, .cols-5 .pc-feature h3 { font-size: 30px; } .pc-feature .pc-body { grid-template-columns: 1fr; } }
+/* stats card now overlaps a dark band: keep it crisp */
+.pband.feature { margin-top: 0; }
+.pgrid.cols-5 { grid-auto-flow: dense; }
+.pgrid.cols-5 .pc-feature { grid-column: span 3; grid-row: span 2; }
+.stats { background: linear-gradient(180deg, transparent 50%, var(--black) 50%) !important; }
+.pband.feature { padding-top: clamp(96px,10vw,150px); }
+@media (max-width: 1080px) { .pgrid.cols-5 .pc-feature { grid-column: 1 / -1; grid-row: auto; } }
