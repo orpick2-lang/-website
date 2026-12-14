@@ -313,3 +313,60 @@ if (tocBody && 'IntersectionObserver' in window) {
   }, { rootMargin: '-20% 0px -70% 0px' });
   for (const h of heads) tocWatch.observe(h);
 }
+
+// ---------- Blog articles ----------
+// Video players load YouTube only when the reader presses play
+for (const button of document.querySelectorAll('.yt-lite[data-yt]')) {
+  button.addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube-nocookie.com/embed/${button.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+    frame.title = button.getAttribute('aria-label') || 'Video';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    button.replaceWith(frame);
+    frame.focus();
+  }, { once: true });
+}
+// Table of contents: open on desktop, collapse on small screens and after choosing a section there
+const postToc = document.querySelector('[data-post-toc]');
+if (postToc) {
+  const wide = window.matchMedia('(min-width: 1101px)');
+  const sync = () => { postToc.open = wide.matches; };
+  sync();
+  wide.addEventListener?.('change', sync);
+  postToc.addEventListener('click', (event) => {
+    if (event.target.closest('a') && !wide.matches) postToc.open = false;
+  });
+  postToc.querySelector('summary').addEventListener('click', (event) => { if (wide.matches) event.preventDefault(); });
+  const tocLinks = new Map([...postToc.querySelectorAll('a')].map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+  const body = document.querySelector('.post-body');
+  const progress = document.querySelector('[data-read-progress]');
+  const bar = document.createElement('div');
+  bar.className = 'read-bar'; bar.innerHTML = '<span></span>';
+  document.body.append(bar);
+  const heads = [...body.querySelectorAll('h2[id], h3[id], summary[id]')].filter((h) => tocLinks.has(h.id));
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const rect = body.getBoundingClientRect();
+    const done = Math.min(1, Math.max(0, (window.innerHeight * .35 - rect.top) / rect.height));
+    progress && (progress.style.width = `${done * 100}%`);
+    bar.firstChild.style.width = `${done * 100}%`;
+    let current = null;
+    for (const h of heads) { if (h.getBoundingClientRect().top < window.innerHeight * .3) current = h; else break; }
+    for (const a of tocLinks.values()) a.removeAttribute('aria-current');
+    if (current) tocLinks.get(current.id)?.setAttribute('aria-current', 'true');
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+}
+// Share: copy link
+for (const button of document.querySelectorAll('[data-copy-link]')) {
+  button.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(button.dataset.copyLink); const label = button.textContent; button.textContent = document.documentElement.lang === 'he' ? 'הקישור הועתק ✓' : 'Copied ✓'; setTimeout(() => { button.textContent = label; }, 2000); } catch (error) { /* clipboard not available */ }
+  });
+}
+// FAQ question linked from the table of contents opens its answer
+window.addEventListener('hashchange', () => { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t?.tagName === 'SUMMARY') t.parentElement.open = true; });
+document.querySelectorAll('.post-toc a').forEach((a) => a.addEventListener('click', () => { const t = document.getElementById(decodeURIComponent(a.hash.slice(1))); if (t?.tagName === 'SUMMARY') t.parentElement.open = true; }));

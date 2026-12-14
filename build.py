@@ -113,6 +113,24 @@ def breadcrumbs(rows,lang='he'):
     schema={'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i+1,'name':label,'item':canonical(path)} for i,(label,path) in enumerate(pairs)]}
     return nav,schema
 
+
+def related_areas(pairs, hebrew=True):
+    """Related categories as image tiles: each with the category's own cover image."""
+    tiles = []
+    for label, address in pairs:
+        cat = CATEGORIES.get(address, {})
+        pic = cat.get('og_image') or next((x['image'] for x in cat.get('projects', []) if x.get('image')), '')
+        img = f'<img src="{href(pic)}" alt="" loading="lazy" decoding="async">' if pic else ''
+        tiles.append(f'<a class="rel-tile{"" if pic else " no-img"}" href="{href(address)}">{img}<span class="rel-copy"><strong>{e(label)}</strong><span class="rel-go">{"לתחום" if hebrew else "Explore"} <span aria-hidden="true">←</span></span></span></a>')
+    if not tiles:
+        return ''
+    title = 'תחומים קשורים' if hebrew else 'Related areas'
+    rail = len(tiles) > 4
+    controls = ('<div data-rail-controls hidden class="rel-controls"><button type="button" data-scroll="back" aria-label="הקודם"><span aria-hidden="true">→</span></button>'
+                '<button type="button" data-scroll="forward" aria-label="הבא"><span aria-hidden="true">←</span></button></div>') if rail else ''
+    return (f'<section class="rel-band"{" data-rail" if rail else ""} aria-label="{title}"><div class="wrap"><div class="rel-head"><div><span class="pband-en" lang="en" dir="ltr">EXPLORE MORE</span><h2>{title}</h2></div>{controls}</div>'
+            f'<div class="rel-tiles{" is-rail" if rail else f" count-{len(tiles)}"}"{" data-rail-scroll tabindex=\"0\"" if rail else ""}>{"".join(tiles)}</div></div></section>')
+
 def category_path(slug):
     return slug if slug.startswith('/') else '/project_type/'+slug+'/'
 
@@ -505,11 +523,11 @@ def write_services():
                 for address,label in family.items():
                     if address != path:
                         links.setdefault(address,label)
-        related=''.join(link(label,address,'button plain') for address,label in links.items())
+        related=related_areas([(label,address) for address,label in links.items()])
         details=f'<div class="copy taxonomy-copy">{original_body}</div>' if original_body else (f'<div class="detail-grid">{info}</div>' if not original else '')
         details=service_story(original_body) if original_body else details
         c=section('על השירות',details,anchor='category-details') if details else ''
-        related_services=section('תחומים קשורים',f'<div class="relatedlinks">{related}</div>') if related else ''
+        related_services=related
         related_posts=section('מדריכים לתכנון',guide_tiles(guides),link('לבלוג',BLOG,'textlink'),anchor='category-guides')
         gallery=category_gallery(path,'פרויקטים בתחום',projects)
         body=top+category_navigation(bool(gallery),bool(guides),has_details=bool(c),has_faq=bool(faq))+gallery+c+category_faq(faq,path)+related_posts+related_services+close()
@@ -833,6 +851,163 @@ def sanitize(raw, path):
     result=html.tostring(tree,encoding='unicode',method='html')
     return pretty(re.sub(r'(?m)^ +\t[\t ]*(?=<)', '', result))
 
+
+# ---------- Blog article layout ----------
+YT_ID = re.compile(r'(?:youtube(?:-nocookie)?\.com/(?:embed/|watch\?v=|shorts/)|youtu\.be/)([\w-]{11})')
+PROJECT_BY_TITLE = {}
+for _entry in PROJECT_DATA.values():
+    PROJECT_BY_TITLE.setdefault(re.sub(r'\W+', '', _entry['title']).lower(), _entry)
+
+
+def heading_id(text, used):
+    base = re.sub(r'[^\w]+', '-', text).strip('-')[:60] or 'part'
+    anchor, n = base, 2
+    while anchor in used:
+        anchor, n = f'{base}-{n}', n + 1
+    used.add(anchor)
+    return anchor
+
+
+def project_card(entry, hebrew=True, inline=True):
+    pic = entry.get('thumb') or entry.get('image', '')
+    label = 'מהפרויקטים שלנו' if hebrew else 'From our work'
+    go = 'לצפייה בפרויקט' if hebrew else 'View project'
+    img = f'<span class="pc-img"><img src="{href(pic)}" alt="{href(entry["title"])}" loading="lazy" decoding="async"></span>' if pic else ''
+    return (f'<a class="post-project{" inline" if inline else ""}" href="{href(entry["path"])}">{img}'
+            f'<span class="pc-copy"><span class="pc-label">{label}</span><strong>{e(entry["title"])}</strong><span class="pc-go">{go} <span aria-hidden="true">←</span></span></span></a>')
+
+
+def video_facade(vid, title, hebrew=True):
+    clean = re.sub(r'^\s*B\.Y Creative\s*&(amp;)?\s*Productions\s*', '', title or '').strip(' -|') or ('סרטון' if hebrew else 'Video')
+    play = 'הפעלת הסרטון' if hebrew else 'Play video'
+    return (f'<figure class="post-video"><button type="button" class="yt-lite" data-yt="{vid}" aria-label="{play}: {href(clean)}">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" decoding="async">'
+            f'<span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>'
+            f'<figcaption><span class="yt-badge">VIDEO</span>{e(clean)}</figcaption></figure>'), clean
+
+
+def article_layout(post, service_key):
+    """Clean the WordPress body and build an editorial reading layout with TOC, videos, project cards and FAQ."""
+    hebrew = post['lang'] == 'he'
+    raw = post['body']
+    try:
+        tree = html.fragment_fromstring(raw, create_parent='div')
+    except etree.ParserError:
+        return {'html': sanitize(raw, post['path']), 'heads': [], 'videos': [], 'faq': [], 'words': len(plain(raw).split())}
+    tokens = {}
+    def token(markup):
+        key = f'@@TOKEN{len(tokens)}@@'
+        tokens[key] = markup
+        el = html.Element('p'); el.text = key
+        return el
+    for box in tree.xpath('//*[@id="ez-toc-container"] | //*[contains(@class,"ez-toc-v2_0")]'):
+        if box.getparent() is not None:
+            box.drop_tree()
+    for grid in tree.xpath('//*[contains(@data-widget_type,"post_grid")]'):
+        cards = []
+        for item in grid.find_class('ue_post_grid_item'):
+            name = ' '.join(''.join(x.text_content() for x in item.find_class('uc_post_title')).split())
+            entry = PROJECT_BY_TITLE.get(re.sub(r'\W+', '', name).lower())
+            pic = (item.xpath('.//img/@src') or [''])[0]
+            if entry:
+                cards.append(project_card({**entry, 'thumb': entry.get('thumb') or pic}, hebrew, False))
+            elif name and pic:
+                cards.append(f'<div class="post-project"><span class="pc-img"><img src="{href(pic)}" alt="{href(name)}" loading="lazy" decoding="async"></span><span class="pc-copy"><span class="pc-label">{"מהפרויקטים שלנו" if hebrew else "From our work"}</span><strong>{e(name)}</strong></span></div>')
+        if cards:
+            grid.addprevious(token(f'<div class="post-projects">{"".join(cards)}</div>'))
+        grid.drop_tree()
+    videos = []
+    for frame in list(tree.iter('iframe')):
+        m = YT_ID.search(frame.get('src', ''))
+        if not m:
+            continue
+        markup, clean = video_facade(m[1], frame.get('title', ''), hebrew)
+        videos.append({'id': m[1], 'name': clean})
+        holder = frame.getparent()
+        if holder is not None and holder.tag == 'p' and not (holder.text or '').strip() and len(holder) == 1:
+            holder.addprevious(token(markup)); holder.drop_tree()
+        else:
+            frame.addprevious(token(markup)); frame.drop_tree()
+    body = sanitize(html.tostring(tree, encoding='unicode', method='html'), post['path'])
+    tree = html.fragment_fromstring(body, create_parent='div')
+    for div in list(tree.iter('div')):
+        if div is not tree:
+            div.drop_tag()
+    for span in list(tree.iter('span')):
+        if not span.text_content().strip():
+            span.drop_tree()
+    used, heads = set(), []
+    for h in list(tree.iter('h2', 'h3')):
+        text = ' '.join(h.text_content().split())
+        if not text:
+            h.drop_tree(); continue
+        for sp in h.iter('span'):
+            sp.attrib.pop('id', None)
+        anchor = heading_id(text, used)
+        h.set('id', anchor)
+        heads.append((h.tag, text, anchor))
+    for table in list(tree.iter('table')):
+        wrap = html.Element('div', {'class': 'table-wrap'})
+        table.addprevious(wrap); wrap.append(table)
+    for para in tree.iter('p'):
+        links = para.findall('.//a')
+        text = para.text_content().strip()
+        if len(links) == 1 and text.endswith('>>>') and links[0].text_content().strip().rstrip('>').strip():
+            a = links[0]
+            label = a.text_content().strip().rstrip('>').strip()
+            for child in list(a): a.remove(child)
+            a.text = label
+            para.set('class', 'post-cta-line')
+    shown = set()
+    for para in list(tree.iter('p', 'li')):
+        if len(shown) >= 4:
+            break
+        for a in para.findall('.//a'):
+            target = unquote(urlsplit(a.get('href', '')).path)
+            entry = PROJECT_DATA.get(target)
+            if entry and target not in shown and entry.get('lang', 'he') == post['lang']:
+                shown.add(target)
+                anchor_el = para if para.tag == 'p' else para.getparent()
+                anchor_el.addnext(token(project_card(entry, hebrew)))
+                break
+    if not shown and hebrew and 'post-projects' not in str(tokens.values()):
+        keys = [k for k in SERVICES[service_key][-2] if k in PROJECTS]
+        h2s = list(tree.iter('h2'))
+        if keys and len(h2s) >= 3:
+            entry = PROJECT_DATA.get(project_path(keys[0])) or {'path': project_path(keys[0]), 'title': PROJECTS[keys[0]][0], 'thumb': '/assets/' + keys[0] + '.webp'}
+            h2s[len(h2s) // 2].addprevious(token(project_card(entry, hebrew)))
+    faq = []
+    for h in list(tree.iter('h2')):
+        if not re.search(r'שאלות נפוצות|שאלות ותשובות|FAQ', h.text_content(), re.I):
+            continue
+        box = html.Element('div', {'class': 'post-faq'})
+        node = h.getnext()
+        items = []
+        while node is not None and node.tag != 'h2':
+            nxt = node.getnext()
+            if node.tag == 'h3':
+                det = html.Element('details'); summ = html.Element('summary')
+                summ.text = ' '.join(node.text_content().split()); summ.set('id', node.get('id', ''))
+                det.append(summ); answer = html.Element('div', {'class': 'faq-a'}); det.append(answer)
+                items.append((summ.text, answer)); box.append(det); node.getparent().remove(node)
+            elif items:
+                node.getparent().remove(node); answer = items[-1][1]; answer.append(node)
+            node = nxt
+        if items:
+            h.addnext(box)
+            for q, answer in items:
+                text = ' '.join(answer.text_content().split())
+                if text: faq.append((q, text))
+    first = next((x for x in tree.iter('p') if x.text_content().strip() and '@@TOKEN' not in x.text_content()), None)
+    if first is not None:
+        first.set('class', (first.get('class', '') + ' post-lead').strip())
+    words = len(tree.text_content().split())
+    out = (tree.text or '') + ''.join(html.tostring(n, encoding='unicode', method='html') for n in tree)
+    for key, markup in tokens.items():
+        out = re.sub(rf'<p>\s*{re.escape(key)}\s*</p>', lambda _m, mk=markup: mk, out)
+    return {'html': pretty(out), 'heads': heads, 'videos': videos, 'faq': faq, 'words': words}
+
+
 def write_blog():
     tabs='<div class="filters" aria-label="סינון לפי נושא"><button type="button" data-filter="all" aria-pressed="true">כל הנושאים</button>'+''.join(f'<button type="button" data-filter="{k}" aria-pressed="false">{v}</button>' for k,v in TOPICS.items())+'</div>'
     cr,sc=breadcrumbs([('בלוג',BLOG)])
@@ -850,17 +1025,59 @@ def write_blog():
         cr,sc=breadcrumbs([('בלוג',BLOG),(title,pth)])
         t=p['date'][:10]
         published='.'.join(reversed(t.split('-')))
-        head=f'<header class="inner wrap article-header">{cr}<h1>{e(title)}</h1><p class="byline">מערכת B.Y Group · <time datetime="{t}" dir="ltr">{published}</time></p>'+(image(pic,'',False,'banner') if pic else '')+'</header>'
-        article=f'<article>{head}<div class="wrap"><div class="copy">{sanitize(p["body"],pth)}<p class="spaced">{link(SERVICES[service][2],service_path(service))}</p></div></div></article>'
+        he = p['lang'] == 'he'
+        art = article_layout(p, service)
+        minutes = max(2, round(art['words'] / 200))
+        mod = p['modified'][:10]
+        updated = '.'.join(reversed(mod.split('-')))
+        topic_label = TOPICS[topic] if he else 'Blog'
+        meta = [f'<span class="pm-by">{"מערכת B.Y Group" if he else "B.Y Group editorial"}</span>',
+                f'<span>{"פורסם" if he else "Published"} <time datetime="{t}" dir="ltr">{published}</time></span>']
+        if mod > t:
+            meta.append(f'<span>{"עודכן" if he else "Updated"} <time datetime="{mod}" dir="ltr">{updated}</time></span>')
+        meta.append(f'<span>{minutes} {"דקות קריאה" if he else "min read"}</span>')
+        if art['videos']:
+            n = len(art['videos'])
+            meta.append(f'<span class="pm-vid">{("סרטון אחד" if n == 1 else f"{n} סרטונים") if he else str(n) + " video" + ("s" if n > 1 else "")}</span>')
+        intro = ' '.join(p['intro'].split())
+        deck = f'<p class="post-deck">{e(intro)}</p>' if intro and intro[:40] not in plain(art['html'])[:800] else ''
+        head = (f'<header class="post-hero"><div class="wrap post-hero-in">{cr}<a class="post-topic" href="{BLOG if he else EN_BLOG}">{e(topic_label)}</a>'
+                f'<h1>{e(title)}</h1>{deck}<p class="post-meta">{"".join(meta)}</p></div>'
+                + (f'<div class="wrap post-cover">{image(pic, title, False)}</div>' if pic else '') + '</header>')
+        toc_label = 'תוכן עניינים' if he else 'Contents'
+        toc_items = ''.join(f'<li class="lvl-{tag}"><a href="#{href(a)}">{e(tx)}</a></li>' for tag, tx, a in art['heads'])
+        toc = (f'<aside class="post-toc" aria-label="{toc_label}"><details data-post-toc><summary>{toc_label}<span class="toc-count">{len([h for h in art["heads"] if h[0]=="h2"])}</span></summary>'
+               f'<ol>{toc_items}</ol></details><div class="toc-progress" aria-hidden="true"><span data-read-progress></span></div></aside>') if len(art['heads']) >= 3 else ''
+        share_url = canonical(pth)
+        q = quote(share_url, safe='')
+        share = (f'<div class="post-share"><span>{"שתפו את המאמר" if he else "Share"}</span>'
+                 f'<a href="https://wa.me/?text={quote(title + " " + share_url, safe="")}" rel="noopener" target="_blank">WhatsApp</a>'
+                 f'<a href="https://www.linkedin.com/sharing/share-offsite/?url={q}" rel="noopener" target="_blank">LinkedIn</a>'
+                 f'<a href="https://www.facebook.com/sharer/sharer.php?u={q}" rel="noopener" target="_blank">Facebook</a>'
+                 f'<button type="button" data-copy-link="{href(share_url)}">{"העתקת קישור" if he else "Copy link"}</button></div>')
+        service_box = (f'<aside class="post-service"><span class="pband-en" lang="en" dir="ltr">B.Y GROUP</span><h2>{e(SERVICES[service][2])}</h2>'
+                       f'<p>{e(SERVICES[service][3])}</p><div class="actions">{contact_link("לתיאום שיחת ייעוץ", "post_service", "button")}'
+                       f'{link("לעמוד השירות", service_path(service), "hero-anchor")}</div></aside>') if he else ''
+        author = (f'<div class="post-author"><span class="pa-mark" aria-hidden="true">BY</span><div><strong>{"צוות התוכן של B.Y Group" if he else "The B.Y Group team"}</strong>'
+                  f'<p>{"מפיקים אירועי חברה, כנסים, ביתנים ותוכן מאז 1998. המדריכים נכתבים מתוך העבודה בשטח." if he else "Producing corporate events, conferences, exhibition booths and content since 1998."}</p>'
+                  + (link('להכיר את הצוות', ABOUT, 'textlink') if he else '') + '</div></div>')
+        reading = f'<div class="wrap post-layout{" no-toc" if not toc else ""}">{toc}<div class="post-body" data-toc-body>{art["html"]}{share}{author}{service_box}</div></div>'
+        article = f'<article class="post">{head}{reading}</article>'
         adjacent=[x for x in SERVICES[service][-1] if x!=key and x in POSTS]
         if len(adjacent)<2:
             adjacent+= [x for x,p2 in POSTS.items() if p2['topic']==topic and x not in [key,*adjacent]][:2-len(adjacent)]
         articles=section('אולי יעניין אתכם גם',guide_tiles(adjacent),link('לכל המאמרים',BLOG,'textlink')) if adjacent else ''
         projects=section('דוגמה מפרויקטים שלנו',project_tiles(SERVICES[service][-2][:2]))
         desc=p['intro'].rstrip(' .-')[:170].rsplit(' ',1)[0] if len(p['intro'])>170 else p['intro'].strip()
-        data={'@type':'BlogPosting','headline':title,'datePublished':t,'dateModified':p['modified'][:10],'mainEntityOfPage':canonical(pth),'inLanguage':p['lang'],'author':{'@id':BASE+'/#organization'},'publisher':{'@id':BASE+'/#organization'},'articleSection':TOPICS[topic]}
-        if p['image']: data['image']=p['image']
-        shell(pth,title,pretty(p.get('seo_description') or desc),article+projects+articles+close(),[sc,data],lang=p['lang'],seo_title=p.get('seo_title',''),index=p['lang']=='he',social_image=p.get('image',''))
+        data={'@type':'BlogPosting','@id':canonical(pth)+'#article','headline':title,'description':pretty(p.get('seo_description') or desc),'datePublished':t,'dateModified':p['modified'][:10],'mainEntityOfPage':canonical(pth),'inLanguage':p['lang'],'author':{'@id':BASE+'/#organization'},'publisher':{'@id':BASE+'/#organization'},'articleSection':TOPICS[topic],'wordCount':art['words'],'timeRequired':f'PT{minutes}M','about':{'@type':'Service','name':SERVICES[service][2],'url':canonical(service_path(service))}}
+        if art['heads']: data['hasPart']=[{'@type':'WebPageElement','name':tx,'url':canonical(pth)+'#'+a} for tag,tx,a in art['heads'] if tag=='h2']
+        if pic: data['image']=pic if pic.startswith('http') else BASE+pic
+        extra=[]
+        if art['videos']:
+            data['video']=[{'@type':'VideoObject','name':v['name'],'description':f"{v['name']} – {title}",'thumbnailUrl':[f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg"],'uploadDate':t,'embedUrl':f"https://www.youtube-nocookie.com/embed/{v['id']}",'contentUrl':f"https://www.youtube.com/watch?v={v['id']}"} for v in art['videos']]
+        if art['faq']:
+            extra.append({'@type':'FAQPage','@id':canonical(pth)+'#faq','inLanguage':p['lang'],'mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in art['faq']]})
+        shell(pth,title,pretty(p.get('seo_description') or desc),article+projects+articles+close(),[sc,data,*extra],lang=p['lang'],seo_title=p.get('seo_title',''),index=p['lang']=='he',social_image=p.get('image',''))
 
 
 def write_team_pages():
@@ -967,7 +1184,7 @@ def write_taxonomies():
             project_title='פרויקטים בתחום'
             related_links = [(category_title(parent),category_path(parent))] if parent!=slug else []
             related_links += [(related,category_path(key)) for related,key in relatives if key!=slug]
-            related = section('תחומים קשורים','<div class="relatedlinks">'+''.join(link(a,b,'button plain') for a,b in related_links)+'</div>') if related_links else ''
+            related = related_areas(related_links)
             end=close()
         else:
             contact=link('Contact B.Y Group', BASE+'/en/','button')
