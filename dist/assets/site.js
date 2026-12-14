@@ -61,7 +61,9 @@ for (const form of document.querySelectorAll('[data-live-form]')) {
     const picked = [...form.querySelectorAll('.chip[aria-pressed="true"]')].map((chip) => chip.dataset.topic);
     const note = form.querySelector('textarea');
     const original = note ? note.value : '';
-    if (picked.length && note) note.value = 'נושא: ' + picked.join(', ') + (original ? '\n' + original : '');
+    const extras = [...form.querySelectorAll('[data-extra]')].filter((f) => f.value.trim()).map((f) => f.dataset.extra + ': ' + f.value.trim());
+    const header = [...(picked.length ? ['נושא: ' + picked.join(', ')] : []), ...extras];
+    if (header.length && note) note.value = header.join('\n') + (original ? '\n' + original : '');
     try {
       if (form.hasAttribute('data-preview')) {
         // Preview host: the form posts to the live B.Y form endpoint; the browser cannot read the reply cross-origin.

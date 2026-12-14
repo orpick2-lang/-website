@@ -272,7 +272,7 @@ def shell(path,title,desc,body,schema=(),lang='he',seo_title='', index=True, soc
 <div class="header-actions">{switch}{contact_link('להצעת מחיר','header','button header-lead')}</div></div></header>
 {drawer(path)}
 <main id="main" tabindex="-1">{body}</main>
-{footer_html()}
+{footer_html(path!=CONTACT)}
 {contact_controls()}
 </body></html>''')
 
@@ -310,6 +310,24 @@ def popup_form():
 <p role="status" class="lf-status" data-form-status></p></form>'''
 
 
+def contact_page_form():
+    action = BASE + '/wp-admin/admin-ajax.php'
+    chips = ''.join(f'<button type="button" class="chip" data-topic="{e(t)}" aria-pressed="false">{e(t)}</button>' for t in TOPICS_LEAD)
+    return f'''<form class="lead-form2 ct-form" method="post" action="{href(action)}" data-live-form data-placement="contact_page"{' data-preview' if PREVIEW else ''}>
+<input type="hidden" name="action" value="elementor_pro_forms_send_form"><input type="hidden" name="post_id" value="22"><input type="hidden" name="form_id" value="ab7071e"><input type="hidden" name="queried_id" value="22">
+<fieldset class="chips"><legend>מה אתם מתכננים?</legend><div class="chip-row" data-topics>{chips}</div></fieldset>
+<div class="lf-grid">
+<label class="lf"><input name="form_fields[name]" autocomplete="name" required placeholder=" "><span>שם ושם משפחה *</span></label>
+<label class="lf"><input name="form_fields[field_c73883b]" type="tel" inputmode="tel" autocomplete="tel" required placeholder=" "><span>טלפון *</span></label>
+<label class="lf"><input name="form_fields[email]" type="email" autocomplete="email" required placeholder=" "><span>אימייל *</span></label>
+<label class="lf"><input data-extra="חברה" autocomplete="organization" placeholder=" "><span>חברה / ארגון</span></label>
+<label class="lf"><input data-extra="מועד משוער" placeholder=" "><span>מועד משוער</span></label>
+<label class="lf"><input data-extra="מספר משתתפים" inputmode="numeric" placeholder=" "><span>מספר משתתפים</span></label>
+<label class="lf wide"><textarea name="form_fields[message]" rows="4" placeholder=" "></textarea><span>ספרו לנו על הפרויקט</span></label></div>
+<div class="lf-submit"><button class="button" type="submit">שליחת פרטים <span aria-hidden="true">←</span></button><p class="lf-note">נחזור אליכם בהקדם. הפרטים נשמרים בהתאם ל{link('מדיניות הפרטיות',site_url('/privacy-policy/'),'textlink')}.</p></div>
+<p role="status" class="lf-status" data-form-status></p></form>'''
+
+
 def footer_form():
     action = BASE + '/wp-admin/admin-ajax.php'
     return f'''<form class="foot-form" method="post" action="{href(action)}" data-live-form data-placement="footer"{' data-preview' if PREVIEW else ''}>
@@ -321,12 +339,12 @@ def footer_form():
 <div class="ff-submit wide"><button class="button" type="submit">שליחה <span aria-hidden="true">←</span></button><p role="status" data-form-status></p></div></form>'''
 
 
-def footer_html():
+def footer_html(with_form=True):
     cols = ''.join(f'<nav class="foot-col" aria-label="{e(h)}"><h4>{e(h)}</h4><ul>' + ''.join(f'<li><a href="{href(site_url(u))}">{e(t)}</a></li>' for t, u in links) + '</ul></nav>' for h, links in FOOTER_COLUMNS)
     social = ''.join(f'<a href="{href(u)}" aria-label="{n}" class="soc"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="{d}"/></svg></a>' for n, u, d in SOCIAL)
     return f'''<footer class="footer" id="contact"><div class="wrap">
 <div class="foot-top"><div class="foot-brand"><a class="brand" href="/" aria-label="B.Y Group, עמוד הבית">{image("/assets/logo.webp","B.Y Group")}</a><p>חברת הפקה שהיא שותפה לדרך</p><div class="foot-social">{social}</div></div>
-<section class="foot-contact" aria-labelledby="foot-contact-t"><h2 id="foot-contact-t">דברו איתנו</h2>{footer_form()}
+<section class="foot-contact{"" if with_form else " no-form"}" aria-labelledby="foot-contact-t"><h2 id="foot-contact-t">דברו איתנו</h2>{footer_form() if with_form else ""}
 <div class="foot-lines"><a href="tel:{TEL}" class="foot-phone" dir="ltr">{PHONE_LABEL}</a><a href="https://waze.com/ul?q=%D7%94%D7%9E%D7%92%D7%A9%D7%99%D7%9E%D7%99%D7%9D%2020%20%D7%A4%D7%AA%D7%97%20%D7%AA%D7%A7%D7%95%D7%95%D7%94" class="foot-addr"><address>המגשימים 20 פתח תקווה, ת.ד. 7631, מיקוד 4934829</address></a>{whatsapp_link('footer','foot-wa','וואטסאפ')}</div></section></div>
 <div class="foot-cols">{cols}</div>
 <div class="footer-legal"><span dir="ltr">B.Y Group © 2026</span><nav aria-label="פרטיות ונגישות">{link('הצהרת נגישות',site_url('/הצהרת-נגישות/'))}{link('תנאי שימוש',site_url('/תנאי-שימוש/'))}{link('מדיניות פרטיות',site_url('/privacy-policy/'))}</nav></div></div></footer>'''
@@ -1149,10 +1167,29 @@ def write_about_contact():
     page={'@type':'AboutPage','url':canonical(ABOUT),'mainEntity':{'@id':BASE+'/#organization'}}
     shell(ABOUT,'אודות החברה','B.Y Group היא חברת הפקות, תוכן וביתנים שנוסדה ב-1998, עם צוותי קריאייטיב, וידאו והפקה.',top+story+people+publications+close(),[sc,page])
     cr,sc=breadcrumbs([('יצירת קשר',CONTACT)])
-    body=f"""<div class="inner wrap"><div class="contact-intro">{cr}<h1>דברו איתנו</h1><p class="deck">ספרו לנו על האירוע, הכנס, הביתן או הסרטון שאתם מתכננים.</p><div class="actions">
-    {contact_link('השאירו פרטים','contact_page','button') if PREVIEW else ''}{phone_link('contact_page','button plain',PHONE_LABEL)}</div>
-    <p class="spaced">{whatsapp_link('contact_page')}</p>{'' if PREVIEW else form_html('contact_page')}</div></div>"""
-    shell(CONTACT,'יצירת קשר','לקבלת הצעת מחיר להפקת אירוע, כנס, ביתן או סרטון, פנו לצוות B.Y Group.',body,[sc])
+    rv=json.loads(Path('reviews.json').read_text())
+    gmark='''<svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>'''
+    maps_q=quote('המגשימים 20, פתח תקווה')
+    body=(f'<section class="ct-hero"><img class="ct-bg" src="https://www.by-p.com/wp-content/uploads/2024/01/Tomer-Foltyn-2022_11_29-Mobileye-IPO-0825-scaled.jpg" alt="" fetchpriority="high" decoding="async">'
+          f'<div class="wrap ct-grid"><div class="ct-info">{cr}<span class="pband-en" lang="en" dir="ltr">CONTACT US</span><h1>דברו איתנו</h1>'
+          f'<p class="ct-deck">ספרו לנו על האירוע, הכנס, הביתן או הסרטון שאתם מתכננים.</p>'
+          f'<ul class="ct-ways">'
+          f'<li><a href="tel:{TEL}" class="mobile-phone" data-channel="phone" data-placement="contact_page"><span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span><small>חייגו אלינו</small><strong dir="ltr">{PHONE_LABEL}</strong></span></a></li>'
+          f'<li><a href="https://wa.me/972524545414" class="whatsapp" data-channel="whatsapp" data-placement="contact_page"><span class="ct-ic wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.4 11.4 0 0 1-4.4-3.9c-.3-.4-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg></span><span><small>כתבו לנו</small><strong>וואטסאפ</strong></span></a></li>'
+          f'<li><a href="https://www.google.com/maps/search/?api=1&amp;query={maps_q}" rel="noopener" target="_blank"><span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span><small>בקרו אותנו</small><strong>המגשימים 20, פתח תקווה</strong></span></a></li></ul>'
+          f'<a class="ct-rating" href="{href(rv["url"])}" rel="noopener" target="_blank">{gmark}<span><strong>{rv["rating"]}</strong><span class="ct-stars" aria-hidden="true">★★★★★</span></span><small>{rv["count"]} ביקורות בגוגל</small></a></div>'
+          f'<div class="ct-card" id="contact-form"><span class="pband-en" lang="en" dir="ltr">START A PROJECT</span><h2>בואו נדבר על הפרויקט</h2><p class="lead-subtitle">ממלאים כמה פרטים, ואנחנו חוזרים אליכם עם הצעה לפורמט, לוחות זמנים ולצוות.</p>'
+          f'{contact_page_form()}'
+          f'<div class="lead2-done" hidden><span class="lead2-check" aria-hidden="true">✓</span><h3>הפרטים התקבלו</h3><p>תודה! צוות B.Y יחזור אליכם בהקדם.</p></div></div></div></section>'
+          f'<section class="ct-steps"><div class="wrap"><span class="pband-en" lang="en" dir="ltr">WHAT HAPPENS NEXT</span><h2>מה קורה אחרי שפונים</h2><ol>'
+          f'<li><span>01</span><h3>שיחת היכרות</h3><p>מבינים את המטרה, הקהל, המועד והתקציב, ומה כבר סגור.</p></li>'
+          f'<li><span>02</span><h3>קונספט והצעה</h3><p>מציגים כיוון קריאייטיבי, פורמט והצעת מחיר מפורטת.</p></li>'
+          f'<li><span>03</span><h3>הפקה מלאה</h3><p>מנהל פרויקט מלווה אתכם מהתכנון ועד הרגע האחרון בשטח.</p></li></ol></div></section>'
+          f'<section class="ct-map" aria-label="מפת הגעה"><iframe title="מפה: B.Y Group, המגשימים 20 פתח תקווה" src="https://www.google.com/maps?q={maps_q}&amp;output=embed&amp;hl=he" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'
+          f'<div class="wrap ct-map-in"><div class="ct-map-card"><h2>המשרדים שלנו</h2><address>המגשימים 20, פתח תקווה<br>ת.ד. 7631, מיקוד 4934829</address>'
+          f'<div class="actions"><a class="button" href="https://waze.com/ul?q={maps_q}&amp;navigate=yes" rel="noopener" target="_blank">ניווט ב-Waze</a><a class="hero-anchor" href="https://www.google.com/maps/search/?api=1&amp;query={maps_q}" rel="noopener" target="_blank">Google Maps</a></div></div></div></section>')
+    page={'@type':'ContactPage','url':canonical(CONTACT),'name':'יצירת קשר | B.Y Group','mainEntity':{'@id':BASE+'/#organization'},'about':{'@id':BASE+'/#organization'}}
+    shell(CONTACT,'יצירת קשר','לקבלת הצעת מחיר להפקת אירוע, כנס, ביתן או סרטון, פנו לצוות B.Y Group.',body,[sc,page])
 
 
 def taxonomy_tiles(projects, tag=None, searchable=False):
