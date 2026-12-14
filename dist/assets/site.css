@@ -1241,3 +1241,8 @@ html, body, .pband.light, .section, .is-inner main { background-color: var(--bas
   .quote-tab::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #7ee2a8; box-shadow: 0 0 0 4px #7ee2a833; }
   .quote-tab:hover { padding-inline-start: 18px; background: var(--accent); }
 }
+/* Productions leads again: the counter card sits over a light band */
+.stats { background: linear-gradient(180deg, transparent 50%, var(--base) 50%) !important; }
+.pband.light:first-of-type { padding-top: clamp(96px,10vw,150px); }
+#productions { padding-top: clamp(96px,10vw,150px); }
+.pband.light .pc-feature { box-shadow: 0 40px 80px -40px #0b0c0e8c !important; }
