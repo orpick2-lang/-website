@@ -2229,3 +2229,4 @@ body.is-home .foot-contact h2 { font-size: clamp(34px,4.4vw,64px); }
 }
 .blog-all { overflow-x: clip; }
 .blog-hero .pband-en, .legal-hero .pband-en, .tp-id .pband-en { display: block; text-align: right; }
+.top.is-hidden { transform: none; }

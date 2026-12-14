@@ -426,7 +426,7 @@ for (const input of document.querySelectorAll('[data-cv]')) {
     requestAnimationFrame(() => {
       const y = window.scrollY;
       const open = document.querySelector('dialog[open]');
-      if (!open) top.classList.toggle('is-hidden', y > last && y > 240);
+      // header stays visible in both directions
       last = y; ticking = false;
     });
   }, { passive: true });
