@@ -1064,3 +1064,9 @@ html, body, .pband.light, .section, .is-inner main { background-color: var(--bas
   .project-story.has-film { grid-template-columns: 1fr; row-gap: 32px; }
   .story-film { position: static; order: -1; }
 }
+
+/* Language switch in the header */
+.header-actions { gap: clamp(14px,1.6vw,22px); }
+.lang-switch { display: inline-grid; place-items: center; min-width: 44px; height: 44px; padding: 0 6px; font: 500 .86rem/1 Heebo, sans-serif; letter-spacing: .12em; color: #ffffffcc; border-radius: 999px; transition: color .25s, background .25s; }
+.lang-switch:hover { color: #fff; background: #ffffff14; }
+@media (max-width: 767px) { .lang-switch { min-width: 40px; height: 40px; } }

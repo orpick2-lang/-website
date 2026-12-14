@@ -69,6 +69,7 @@ CATEGORY_CONTENT = json.loads(Path('category-content.json').read_text())
 PROJECT_DATA = {entry['path']: entry for entry in json.loads(Path('projects-content.json').read_text())}
 PROJECT_CATEGORIES = {}
 CRUMBS = json.loads(Path('crumbs.json').read_text()) if Path('crumbs.json').exists() else {}
+ALTERNATES = json.loads(Path('alternates.json').read_text()) if Path('alternates.json').exists() else {}
 for category in CATEGORIES.values():
     for item in category['projects']:
         PROJECT_CATEGORIES.setdefault(item['path'], []).append(category)
@@ -180,7 +181,7 @@ def drawer(path):
     return f'''<dialog class="drawer" id="navigation" aria-labelledby="drawer-heading" dir="rtl"><div class="drawer-inner">
 <div class="drawer-top"><p id="drawer-heading">תפריט</p><form method="dialog"><button class="icon-close" type="submit" aria-label="סגירת התפריט"><span aria-hidden="true">×</span></button></form></div>
 <nav aria-label="תפריט ראשי"><div class="drawer-utility">{link('עמוד הבית','/')}{link('בלוג',BLOG)}{link('אודות',ABOUT)}{link('יצירת קשר',CONTACT)}</div>
-{groups}<details class="drawer-group english-group"><summary><span lang="en">English services</span><span aria-hidden="true"></span></summary><ul lang="en" dir="ltr">{en}</ul></details>
+{groups}
 </nav>
 <div class="drawer-footer">{contact_link('השארת פרטים','menu','button')}{whatsapp_link('menu','button light','וואטסאפ')}{phone_link('menu','button light',PHONE_LABEL)}</div></div></dialog>'''
 
@@ -201,6 +202,13 @@ def shell(path,title,desc,body,schema=(),lang='he',seo_title='', index=True, soc
         schema.append({'@type':'WebPage','@id':canonical(path)+'#webpage','url':canonical(path),'name':title,'description':desc,'inLanguage':lang,'isPartOf':{'@id':BASE+'/#website'},'about':{'@id':BASE+'/#organization'},'primaryImageOfPage':social_image})
     structured={'@context':'https://schema.org','@graph':[ORGANIZATION,{'@type':'WebSite','@id':BASE+'/#website','name':SITE_TITLE,'alternateName':'B.Y הפקות ותוכן','url':BASE+'/','inLanguage':['he','en'],'publisher':{'@id':BASE+'/#organization'}},*schema]}
     home=path=='/'
+    pair=ALTERNATES.get(path)
+    other_lang='he' if lang=='en' else 'en'
+    target=(pair or {}).get(other_lang) or ('/' if lang=='en' else '/en/')
+    target_url=target if target in LOCAL else BASE+quote(target,safe='/')
+    switch=(f'<a class="lang-switch" href="{href(target_url)}" hreflang="{other_lang}" lang="{other_lang}" '
+            + ('aria-label="English version of this page">EN</a>' if other_lang=='en' else 'aria-label="הגרסה העברית של העמוד">עב</a>'))
+    hreflang=(f'<link rel="alternate" hreflang="he" href="{canonical(pair["he"])}"><link rel="alternate" hreflang="en" href="{canonical(pair["en"])}"><link rel="alternate" hreflang="x-default" href="{canonical(pair["he"])}">') if pair else ''
     nav_links=''.join(f'<a href="{href(u)}"'+(' aria-current="page"' if u==path else '')+f'>{e(l)}</a>' for l,u in [('הפקות',category_path('הפקות')),('כנסים',category_path('כנסים-ממשלתיים')),('ביתנים ותערוכות',category_path('ביתנים-ותערוכות')),('תוכן ווידאו',category_path('תוכן-וקריאייטיב')),('אודות',ABOUT),('יצירת קשר',CONTACT)])
     destination=path_file(path)
     destination.parent.mkdir(parents=True,exist_ok=True)
@@ -208,7 +216,7 @@ def shell(path,title,desc,body,schema=(),lang='he',seo_title='', index=True, soc
 <html lang="{lang}" dir="{'rtl' if lang=='he' else 'ltr'}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="{robots}">
-<link rel="canonical" href="{canonical(path)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical(path)}"><meta property="og:site_name" content="B.Y Group"><meta property="og:image" content="{href(social_image)}">
+<link rel="canonical" href="{canonical(path)}">{hreflang}<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical(path)}"><meta property="og:site_name" content="B.Y Group"><meta property="og:image" content="{href(social_image)}">
 <meta property="og:type" content="website"><meta property="og:locale" content="{'he_IL' if lang=='he' else 'en_US'}"><meta property="og:image:alt" content="{e(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c0e">
 <link rel="preload" href="/assets/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>{preload}
 <link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script>
@@ -219,7 +227,7 @@ def shell(path,title,desc,body,schema=(),lang='he',seo_title='', index=True, soc
 <div class="header-identity"><button type="button" class="menu" data-menu aria-controls="navigation" aria-haspopup="dialog" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span>תפריט</span></button>
 <a class="brand" href="/" aria-label="B.Y Group, עמוד הבית">{brand}</a></div>
 <nav class="desk-nav" aria-label="ניווט מהיר">{nav_links}</nav>
-<div class="header-actions">{contact_link('להצעת מחיר','header','button header-lead')}</div></div></header>
+<div class="header-actions">{switch}{contact_link('להצעת מחיר','header','button header-lead')}</div></div></header>
 {drawer(path)}
 <main id="main" tabindex="-1">{body}</main>
 {footer_html()}

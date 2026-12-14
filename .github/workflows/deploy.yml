@@ -32,6 +32,8 @@ jobs:
           GOOGLE_PLACE_ID: ${{ vars.GOOGLE_PLACE_ID }}
       - name: Copy live breadcrumbs
         run: python tools/fetch_crumbs.py
+      - name: Copy live language pairs
+        run: python tools/fetch_alternates.py
       - run: python build.py
       - run: python tools/relativize.py dist _site
       - uses: actions/upload-pages-artifact@v3
