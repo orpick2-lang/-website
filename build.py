@@ -65,6 +65,8 @@ snapshot = json.loads(WP_DATA.read_text())
 POSTS = {p['slug']: p for p in snapshot['posts']}
 CATEGORIES = {p['path']: p for p in json.loads(Path('categories.json').read_text())}
 # Category cover images chosen by the client (used for the hero, the menu, social sharing and related tiles)
+# Images shown only in the menu
+MENU_COVERS = {'/project_type/תוכן-וקריאייטיב/': '/assets/menu-content-creative.webp'}
 CATEGORY_COVERS = {
     '/project_type/ביתנים-וחללים-מסחריים/': '/assets/פופ-אפ-פקטורי-54.webp',
     '/project_type/הפקות/': '/assets/lilly-rise-beyond-2026.webp',
@@ -233,7 +235,7 @@ def group_links(group, current_path, index=0):
     pairs = [(caption, category_path(child)) for caption, child in children]
     items = ''.join(f'<li><a href="{href(url)}"' + (' aria-current="page"' if url == current_path else '') + f'>{e(caption)}</a></li>' for caption, url in pairs)
     active = current_path == parent or any(current_path == url for _, url in pairs)
-    pic = CATEGORY_COVER.get(parent, '')
+    pic = MENU_COVERS.get(parent) or CATEGORY_COVER.get(parent, '')
     sub_id = f'dw-sub-{index}'
     current = ' aria-current="page"' if current_path == parent else ''
     return (f'<div class="dw-group{" is-active" if active else ""}" data-dw-group data-image="{href(pic)}">'
@@ -504,7 +506,7 @@ def write_home():
     shot=image('/assets/showreel-poster-1280.webp','שואוריל B.Y Group: אירועים, כנסים, ביתנים ותוכן',False,srcset='/assets/showreel-poster-660.webp 660w, /assets/showreel-poster-1280.webp 1280w',sizes='100vw')
     he_projects=sum(1 for p in PROJECT_DATA.values() if p['lang']=='he')
     stats=[('EXPERIENCE','29','','שנות ניסיון','מאז 1998, בהפקות לחברות וארגונים','count'),
-           ('PROJECTS','מאות','','פרויקטים','אירועים, כנסים, ביתנים ותוכן',''),
+           ('PROJECTS','אלפי','','פרויקטים שהפקנו','אירועים, כנסים, ביתנים ותוכן',''),
            ('DEPARTMENTS','3','','מחלקות','הפקת אירועים, תוכן ותערוכות','count'),
            ('WORLDWIDE','בארץ','ובחו״ל','פריסה','אירועים, כנסים וביתנים בכל העולם','')]
     stat_html=''.join(f'<li><span class="kpi-en" lang="en" dir="ltr"><b>{i+1:02d}</b>{en}</span><strong class="kpi-num"><span class="stat-num"'+(f' data-count="{a}"' if c else '')+f'>{e(a)}</span>'+(f'<span class="kpi-unit">{e(u)}</span>' if u else '')+f'</strong><span class="kpi-title">{e(t)}</span><span class="kpi-sub">{e(sub)}</span></li>' for i,(en,a,u,t,sub,c) in enumerate(stats))
