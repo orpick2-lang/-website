@@ -366,7 +366,7 @@ def reviews_section():
 <div class="sectionhead"><div><h2 id="reviews-t">מה הלקוחות אומרים</h2></div>{summary}</div>
 <div data-rail-controls hidden class="rail-controls"><button type="button" data-scroll="back" aria-label="הקודם"><span aria-hidden="true">›</span></button><button type="button" data-scroll="forward" aria-label="הבא"><span aria-hidden="true">‹</span></button></div>
 <div class="rail-track review-track" data-rail-scroll tabindex="0" aria-label="ביקורות מ-Google">{cards}</div>
-<p class="rv-source">הביקורות מוצגות מתוך פרופיל B.Y ב-Google Business ומתעדכנות אוטומטית.</p></section>'''
+<p class="rv-source">ביקורות אמיתיות מתוך פרופיל B.Y ב-Google Business.</p></section>'''
     return html_out, None
 
 
