@@ -23,11 +23,32 @@ def get(url):
         return response.read().decode('utf-8', 'replace')
 
 
+def visible_trail(page):
+    """The breadcrumb as shown on the page (Yoast markup), which is what visitors see."""
+    from lxml import html as lxml_html
+    tree = lxml_html.fromstring(page)
+    last = tree.xpath('//*[contains(concat(" ", normalize-space(@class), " "), " breadcrumb_last ")]')
+    if not last:
+        return None
+    box = last[0].xpath('ancestor::*[.//a[normalize-space()="עמוד הבית"]][1]')
+    if not box:
+        return None
+    links = [a for a in box[0].iter('a') if a.get('href')]
+    middle = [[' '.join(a.text_content().split()), unquote(urlsplit(a.get('href')).path)] for a in links[1:]]
+    return {'trail': middle, 'label': ' '.join(last[0].text_content().split())}
+
+
 def crumb(url):
     try:
         page = get(url)
     except Exception:
         return None
+    try:
+        shown = visible_trail(page)
+    except Exception:
+        shown = None
+    if shown:
+        return unquote(urlsplit(url).path), shown
     for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page, re.S):
         try:
             data = json.loads(block)
@@ -50,6 +71,8 @@ def main():
     if found:
         OUT.write_text(json.dumps(found, ensure_ascii=False, indent=1))
     print(f'{len(found)} of {len(urls)} project breadcrumbs copied')
+    sample = found.get('/projects/schneider-electric-exhibition-booth/')
+    print('sample:', json.dumps(sample, ensure_ascii=False))
 
 
 try:
