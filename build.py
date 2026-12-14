@@ -506,6 +506,7 @@ def write_services():
                         links.setdefault(address,label)
         related=''.join(link(label,address,'button plain') for address,label in links.items())
         details=f'<div class="copy taxonomy-copy">{original_body}</div>' if original_body else (f'<div class="detail-grid">{info}</div>' if not original else '')
+        details=service_story(original_body) if original_body else details
         c=section('על השירות',details,anchor='category-details') if details else ''
         related_services=section('תחומים קשורים',f'<div class="relatedlinks">{related}</div>') if related else ''
         related_posts=section('מדריכים לתכנון',guide_tiles(guides),link('לבלוג',BLOG,'textlink'),anchor='category-guides')
@@ -513,6 +514,53 @@ def write_services():
         body=top+category_navigation(bool(gallery),bool(guides),has_details=bool(c),has_faq=bool(faq))+gallery+c+category_faq(faq,path)+related_posts+related_services+close()
         service={'@type':'Service','@id':canonical(path)+'#service','name':title,'serviceType':label,'description':intro,'url':canonical(path),'provider':{'@id':BASE+'/#organization'},'areaServed':ORGANIZATION['areaServed'],'image':BASE+'/assets/'+projects[0]+'.webp'}
         shell(path,title,desc,body,[schema,service,faq_schema(faq,path)],social_image='/assets/'+projects[0]+'.webp')
+
+
+def service_story(body, lang='he'):
+    """'About the service': a reading layout with a sticky table of contents built from the text's own headings."""
+    try:
+        tree = html.fragment_fromstring(body, create_parent='div')
+    except etree.ParserError:
+        return f'<div class="copy svc-copy">{body}</div>'
+    # Normalise page-builder markup: text blocks split by <br><br> become real paragraphs
+    blocks = {'div', 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'table', 'figure', 'blockquote'}
+    for div in list(tree.iter('div')):
+        if div is tree or any(isinstance(c.tag, str) and c.tag in blocks for c in div):
+            continue
+        inner = (div.text or '') + ''.join(html.tostring(c, encoding='unicode', method='html') for c in div)
+        parts = [x.strip() for x in re.split(r'(?:<br\s*/?>\s*){2,}', inner) if x.strip()]
+        new = [html.fragment_fromstring(f'<p>{x}</p>') for x in parts]
+        parent = div.getparent()
+        if parent is None or not new:
+            continue
+        idx = parent.index(div)
+        tail = div.tail
+        parent.remove(div)
+        for k, el in enumerate(new):
+            parent.insert(idx + k, el)
+        if tail:
+            new[-1].tail = (new[-1].tail or '') + tail
+    for div in list(tree.iter('div')):
+        if div is not tree:
+            div.drop_tag()
+    heads = []
+    for i, h in enumerate(tree.iter('h2', 'h3')):
+        text = ' '.join(h.text_content().split())
+        if not text:
+            continue
+        anchor = h.get('id') or f'part-{i+1}'
+        h.set('id', anchor)
+        heads.append((h.tag, text, anchor))
+    first = next(tree.iter('p'), None)
+    if first is not None:
+        first.set('class', (first.get('class', '') + ' svc-lead').strip())
+    inner = ''.join(html.tostring(n, encoding='unicode', method='html') for n in tree)
+    inner = (tree.text or '') + inner
+    if len([h for h in heads if h[0] == 'h2']) < 2 and len(heads) < 3:
+        return f'<div class="svc-layout solo"><div class="copy svc-copy">{inner}</div></div>'
+    label = 'בעמוד זה' if lang == 'he' else 'On this page'
+    toc = ''.join(f'<li class="lvl-{tag}"><a href="#{href(a)}">{e(t)}</a></li>' for tag, t, a in heads)
+    return f'<div class="svc-layout"><aside class="svc-toc" aria-label="{label}"><p>{label}</p><ol>{toc}</ol></aside><div class="copy svc-copy" data-toc-body>{inner}</div></div>'
 
 def original_category(path):
     item=CATEGORY_CONTENT.get(path,{})
@@ -908,7 +956,7 @@ def write_taxonomies():
         top=portfolio_header(crumb,data.get('title') or label,summary,banner,contact,"service-header",summary_html=lead)
         projects=category_gallery(path,project_title,lang=lang)
         detail_text=original_body if data else intro+guide
-        details=section('על השירות' if lang=='he' else 'About the service',f'<div class="copy taxonomy-copy">{detail_text}</div>',anchor='category-details') if detail_text else ''
+        details=section('על השירות' if lang=='he' else 'About the service',service_story(detail_text,lang),anchor='category-details') if detail_text else ''
         body=top+category_navigation(bool(projects),lang=lang,has_details=bool(details),has_faq=bool(faq))+projects+details+category_faq(faq,path,lang)
         service={'@type':'Service','@id':canonical(path)+'#service','name':name,'serviceType':label,'description':desc,'url':canonical(path),'provider':{'@id':BASE+'/#organization'},'areaServed':ORGANIZATION['areaServed']}
         shell(path,label,desc,body+related+end,[schema,service,faq_schema(faq,path)],lang=lang,seo_title=cat['seo_title'],index=cat['live_index'],social_image=picture)

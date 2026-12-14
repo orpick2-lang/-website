@@ -298,3 +298,18 @@ lead?.addEventListener('close', () => {
     form.querySelector('[data-form-status]').textContent = '';
   }
 });
+
+// 'About the service': highlight the section being read in the table of contents
+const tocBody = document.querySelector('[data-toc-body]');
+if (tocBody && 'IntersectionObserver' in window) {
+  const links = new Map([...document.querySelectorAll('.svc-toc a')].map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+  const heads = [...tocBody.querySelectorAll('h2[id], h3[id]')];
+  const tocWatch = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      for (const a of links.values()) a.removeAttribute('aria-current');
+      links.get(entry.target.id)?.setAttribute('aria-current', 'true');
+    }
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  for (const h of heads) tocWatch.observe(h);
+}
