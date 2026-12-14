@@ -436,7 +436,10 @@ def write_home():
     clients=f'''<section class="clients-band" id="clients" aria-labelledby="clients-t"><div class="wrap clients-head"><span class="pband-en" lang="en" dir="ltr">OUR CLIENTS</span><h2 id="clients-t">בין לקוחותינו</h2><p>חברות, מותגים וארגונים שבחרו ב-B.Y להפקות, לתוכן ולתערוכות.</p></div><div class="mq-wrap">{marquee}</div></section>'''
     reviews,_=reviews_section()
     reels=''.join(f'<a class="social-reel" href="{href(item["url"])}" aria-label="{href(item["name"])}">{image(item["file"] or item["src"],item["name"])}<span class="reel-play" aria-hidden="true">▶</span></a>' for item in media['reels'])
-    instagram=media_rail('B.Y באינסטגרם',reels,'social-rail',link('@by_group','https://www.instagram.com/by_group/','textlink'),'instagram')
+    instagram=f'''<section class="ig-band" id="instagram" aria-labelledby="ig-t" data-rail><div class="wrap">
+<a class="ig-head" href="https://www.instagram.com/by_group/" id="ig-t" lang="en" dir="ltr"><span class="ig-outline">FOLLOW US ON</span> <span class="ig-solid">INSTAGRAM</span></a>
+<div class="ig-meta"><a class="ig-handle" href="https://www.instagram.com/by_group/" lang="en" dir="ltr">@by_group</a><div data-rail-controls hidden class="rail-controls"><button type="button" data-scroll="back" aria-label="הקודם"><span aria-hidden="true">›</span></button><button type="button" data-scroll="forward" aria-label="הבא"><span aria-hidden="true">‹</span></button></div></div>
+<div class="rail-track ig-track" data-rail-scroll tabindex="0" aria-label="סרטונים מעמוד האינסטגרם של B.Y">{reels}</div></div></section>'''
     qa=[('מה B.Y Group עושה?', INTRO+' החברה פועלת מאז 1998 ומשרדיה בפתח תקווה.'),
         ('מה כוללת הפקת אירוע חברה?', SERVICES['events'][4]),
         ('איך עובד תכנון ביתן לתערוכה?', SERVICES['booths'][4]),
@@ -811,13 +814,18 @@ def write_about_contact():
         ('2015','ביתנים ותערוכות','מחלקת הביתנים החלה לתכנן ולהקים ביתנים קונספטואליים בארץ ובחו״ל, בין השאר לחברות פארמה והייטק.'),
     ]
     milestones=''.join(f'<li><time datetime="{year}">{year}</time><h3>{e(title)}</h3><p>{e(detail)}</p></li>' for year,title,detail in history)
-    team = ''.join(f'<li><figure>{image(person["image"],person["name"])}<figcaption><strong>{e(person["name"])}</strong><span>{e(person["role"])}</span></figcaption></figure></li>' for person in SITE_MEDIA["team"])
-    press = ''.join(f'<a class="press-card" href="{href(item["url"])}"><span>{e(item["source"])}</span><h3>{e(item["title"])}</h3></a>' for item in SITE_MEDIA['press'])
+    team_pages = {'זוהר רבינוביץ\'': '/אודות/zohar-rabinovich/', 'גלעד זילברמן': '/אודות/gilad-zilberman/'}
+    def member(person):
+        fig = f'<figure>{image(person["image"],person["name"])}<figcaption><strong>{e(person["name"])}</strong><span>{e(person["role"])}</span>' + ('<em class="team-more">לעמוד האישי ←</em>' if person['name'] in team_pages else '') + '</figcaption></figure>'
+        page = team_pages.get(person['name'])
+        return f'<li><a class="team-link" href="{href(site_url(page))}">{fig}</a></li>' if page else f'<li>{fig}</li>'
+    team = ''.join(member(person) for person in SITE_MEDIA["team"])
+    press = ''.join(f'<li><a class="press-row" href="{href(item["url"])}"><span class="press-num" aria-hidden="true">{i+1:02d}</span><span class="press-src">{e(item["source"])}</span><h3>{e(item["title"])}</h3><span class="press-go" aria-hidden="true">←</span></a></li>' for i,item in enumerate(SITE_MEDIA['press']))
     hero_bg='https://www.by-p.com/wp-content/uploads/2024/01/Tomer-Foltyn-2022_11_29-Mobileye-IPO-0825-scaled.jpg'
     top=f'''<header class="about-hero"><img class="about-hero-bg" src="{href(hero_bg)}" alt="אירוע ההנפקה של Mobileye בהפקת BY" fetchpriority="high" decoding="async"><div class="wrap about-hero-in">{cr}<span class="about-kicker" lang="en" dir="ltr">GET TO KNOW US BETTER</span><h1>נעים להכיר, אנחנו B.Y</h1><p class="deck">חברת הפקות, תוכן וביתנים. מאז 1998 אנחנו מלווים חברות וארגונים, מגיבוש הרעיון ועד לביצוע.</p><div class="actions"><a class="button" href="#by-team">הכירו את הצוות</a><a class="hero-anchor" href="#contact">דברו איתנו</a></div></div></header>'''
     story=section('הסיפור של BY',f'<ol class="milestone-list">{milestones}</ol>')
     people=f'<section class="team-band" id="by-team" aria-labelledby="team-t"><div class="wrap"><p class="team-outline" aria-hidden="true" lang="en" dir="ltr">OUR TEAM</p><h2 id="team-t" class="team-title">הצוות שלנו</h2><ul class="team-grid">{team}</ul></div></section>'
-    publications=section('BY בתקשורת',f'<div class="press-grid">{press}</div>')
+    publications=f'<section class="press-band" aria-labelledby="press-t"><div class="wrap"><header class="press-head"><span class="pband-en" lang="en" dir="ltr">IN THE PRESS</span><h2 id="press-t">B.Y בתקשורת</h2></header><ol class="press-list">{press}</ol></div></section>'
     page={'@type':'AboutPage','url':canonical(ABOUT),'mainEntity':{'@id':BASE+'/#organization'}}
     shell(ABOUT,'אודות החברה','B.Y Group היא חברת הפקות, תוכן וביתנים שנוסדה ב-1998, עם צוותי קריאייטיב, וידאו והפקה.',top+story+people+publications+close(),[sc,page])
     cr,sc=breadcrumbs([('יצירת קשר',CONTACT)])
