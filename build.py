@@ -77,6 +77,8 @@ def service_path(key): return '/project_type/' + SERVICES[key][1] + '/'
 def project_path(key): return '/projects/' + key + '/'
 LOCAL = {'/', BLOG, EN_BLOG, ABOUT, CONTACT, *PROJECT_DATA, *PROJECT_REDIRECTS, *CATEGORIES, *(p['path'] for p in POSTS.values()), *(service_path(k) for k in SERVICES), *(project_path(k) for k in PROJECTS)}
 SITE_ASSET = '/assets/'
+import hashlib
+ASSET_VERSION = hashlib.md5((Path('dist/assets/site.css').read_bytes()+Path('dist/assets/site.js').read_bytes())).hexdigest()[:10]
 ADDRESS = {'@type':'PostalAddress','streetAddress':'המגשימים 20','addressLocality':'פתח תקווה','postalCode':'4934829','postOfficeBoxNumber':'7631','addressCountry':'IL'}
 KNOWS = ['הפקת אירועי חברה','הפקת כנסים מקצועיים וממשלתיים','הפקת כנסים רפואיים','אירועי השקה','נופש חברה בארץ ובחו״ל','עיצוב והקמת ביתנים לתערוכות','ביתני LED','מתקני תצוגה','עיצוב חללים מסחריים ופופ-אפים','הפקת סרטוני תדמית','סרטוני AI לחברות','הפקות וידאו 3D','מיצגי במה ומולטימדיה','Corporate event production','Exhibition booth design','Brand video production']
 ORGANIZATION = {'@type':['Organization','ProfessionalService'],'@id':BASE+'/#organization','name':SITE_TITLE,'alternateName':['B.Y הפקות ותוכן','B.Y Productions','BY הפקות'],'description':'B.Y Group (B.Y הפקות ותוכן) היא חברת הפקות ישראלית שנוסדה ב-1998: הפקת אירועי חברה וכנסים, עיצוב והקמת ביתנים לתערוכות, תוכן ווידאו ופתרונות לחללים מסחריים.','url':BASE+'/','logo':{'@type':'ImageObject','url':BASE+'/wp-content/uploads/2023/11/Logo-BY_new_V23-1.png'},'image':BASE+'/assets/lilly-rise-beyond-2026.webp','telephone':TEL,'address':ADDRESS,'foundingDate':'1998','founder':{'@type':'Person','name':'אמיר בלכר'},'areaServed':[{'@type':'Country','name':'Israel'},{'@type':'Place','name':'Europe'}],'knowsLanguage':['he','en'],'knowsAbout':KNOWS,'contactPoint':{'@type':'ContactPoint','telephone':TEL,'contactType':'sales','areaServed':'IL','availableLanguage':['Hebrew','English']},'sameAs':['https://www.youtube.com/channel/UChxTBpGmEinNcXTjyPy5NnQ','https://www.instagram.com/by_group/','https://www.linkedin.com/company/byproductions/']}
@@ -153,16 +155,18 @@ def form_html(placement):
 
 
 def contact_controls():
-    form = (f'<div class="contact-frame" data-loading><span class="frame-status" role="status">טוען את הטופס…</span><iframe title="טופס יצירת הקשר של B.Y Group" data-contact-frame data-src="{href(LIVE_FORM)}"></iframe></div>'
-            f'<p class="form-fallback">{link("פתיחת הטופס בחלון מלא",LIVE_FORM,"textlink")}</p>') if PREVIEW else form_html('popup').replace('id="contact-form"', 'id="popup-form"')
     wa_icon = '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.7-5.7C5.1 9.9 10 5.2 16 5.2s10.9 4.7 10.9 10.6S22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>'
     return f'''<a class="wa-fab" href="https://wa.me/972524545414" data-channel="whatsapp" data-placement="floating" aria-label="שליחת הודעת וואטסאפ ל-B.Y Group">{wa_icon}</a>
 <aside class="contact-float" aria-label="אפשרויות יצירת קשר">{phone_link('floating','float-phone','חיוג')}{contact_link('השארת פרטים','floating','button float-lead')}</aside>
-<dialog class="lead-dialog" id="lead-dialog" aria-labelledby="lead-title"><div class="lead-panel" dir="rtl">
-<div class="lead-heading"><div><h2 id="lead-title">בואו נדבר על הפרויקט</h2><p class="lead-subtitle">ספרו לנו מה אתם מתכננים ונחזור אליכם.</p></div><form method="dialog"><button class="icon-close" type="submit" aria-label="סגירת חלון הפנייה"><span aria-hidden="true">×</span></button></form></div>
-<div class="lead-content"><div class="lead-main">{form}</div>
-<div class="lead-channels"><p>מעדיפים לשלוח הודעה?</p>{whatsapp_link('popup','button light','להודעה בוואטסאפ')}{phone_link('popup','textlink',PHONE_LABEL)}</div></div>
-</div></dialog>'''
+<dialog class="lead-dialog lead2" id="lead-dialog" aria-labelledby="lead-title"><div class="lead2-shell" dir="rtl">
+<aside class="lead2-side"><img src="https://www.by-p.com/wp-content/uploads/2024/01/Tomer-Foltyn-2022_11_29-Mobileye-IPO-0825-scaled.jpg" alt="" loading="lazy" decoding="async"><div class="lead2-side-in"><span class="lead2-logo">{image("/assets/logo.webp","B.Y Group")}</span><p class="lead2-quote">חברת הפקה שהיא שותפה לדרך</p>
+<ul class="lead2-points"><li>מאז 1998</li><li>הפקה, תוכן ותערוכות</li><li>בארץ ובחו״ל</li></ul>
+<div class="lead2-alt"><span>מעדיפים לדבר?</span><a href="tel:{TEL}" dir="ltr" data-channel="phone" data-placement="popup">{PHONE_LABEL}</a>{whatsapp_link('popup','lead2-wa','וואטסאפ')}</div></div></aside>
+<div class="lead2-main"><form method="dialog" class="lead2-close"><button class="icon-close" type="submit" aria-label="סגירת חלון הפנייה"><span aria-hidden="true">×</span></button></form>
+<h2 id="lead-title">בואו נדבר על הפרויקט</h2><p class="lead-subtitle">ספרו לנו מה אתם מתכננים ונחזור אליכם.</p>
+{popup_form()}
+<div class="lead2-done" hidden><span class="lead2-check" aria-hidden="true">✓</span><h3>הפרטים התקבלו</h3><p>תודה! צוות B.Y יחזור אליכם בהקדם.</p><form method="dialog"><button class="button" type="submit">סגירה</button></form></div>
+</div></div></dialog>'''
 
 
 def group_links(group, current_path):
@@ -219,7 +223,7 @@ def shell(path,title,desc,body,schema=(),lang='he',seo_title='', index=True, soc
 <link rel="canonical" href="{canonical(path)}">{hreflang}<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical(path)}"><meta property="og:site_name" content="B.Y Group"><meta property="og:image" content="{href(social_image)}">
 <meta property="og:type" content="website"><meta property="og:locale" content="{'he_IL' if lang=='he' else 'en_US'}"><meta property="og:image:alt" content="{e(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c0e">
 <link rel="preload" href="/assets/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>{preload}
-<link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css?v={ASSET_VERSION}"><script defer src="/assets/site.js?v={ASSET_VERSION}"></script>
 <script type="application/ld+json">{json.dumps(structured,ensure_ascii=False).replace('<', chr(92)+'u003c')}</script>
 </head><body class="{'is-home' if home else 'is-inner'}">
 <a class="skip" href="#main">דילוג לתוכן</a>
@@ -247,6 +251,24 @@ SOCIAL = [('Facebook','https://www.facebook.com/B.Y.Group.poduction/','M14 9h3V5
 
 def site_url(path):
     return path if path in LOCAL else BASE + quote(path, safe='/')
+
+
+TOPICS_LEAD = ['הפקת אירוע', 'כנס', 'ביתן לתערוכה', 'תוכן ווידאו', 'חלל מסחרי', 'אחר']
+
+
+def popup_form():
+    action = BASE + '/wp-admin/admin-ajax.php'
+    chips = ''.join(f'<button type="button" class="chip" data-topic="{e(t)}" aria-pressed="false">{e(t)}</button>' for t in TOPICS_LEAD)
+    return f'''<form class="lead-form2" method="post" action="{href(action)}" data-live-form data-placement="popup"{' data-preview' if PREVIEW else ''}>
+<input type="hidden" name="action" value="elementor_pro_forms_send_form"><input type="hidden" name="post_id" value="22"><input type="hidden" name="form_id" value="ab7071e"><input type="hidden" name="queried_id" value="22">
+<fieldset class="chips"><legend>מה אתם מתכננים?</legend><div class="chip-row" data-topics>{chips}</div></fieldset>
+<div class="lf-grid">
+<label class="lf"><input name="form_fields[name]" autocomplete="name" required placeholder=" "><span>שם ושם משפחה</span></label>
+<label class="lf"><input name="form_fields[field_c73883b]" type="tel" inputmode="tel" autocomplete="tel" required placeholder=" "><span>טלפון</span></label>
+<label class="lf wide"><input name="form_fields[email]" type="email" autocomplete="email" required placeholder=" "><span>אימייל</span></label>
+<label class="lf wide"><textarea name="form_fields[message]" rows="3" placeholder=" "></textarea><span>ספרו לנו בקצרה: מועד, מספר משתתפים, מקום</span></label></div>
+<div class="lf-submit"><button class="button" type="submit">שליחת פרטים <span aria-hidden="true">←</span></button><p class="lf-note">נחזור אליכם בהקדם. הפרטים נשמרים בהתאם ל{link('מדיניות הפרטיות',site_url('/privacy-policy/'),'textlink')}.</p></div>
+<p role="status" class="lf-status" data-form-status></p></form>'''
 
 
 def footer_form():
@@ -365,7 +387,7 @@ def reviews_section():
     summary = (f'<div class="rv-summary"><strong>{rating:.1f}</strong>{stars(rating)}<span>{count} ביקורות ב-Google</span>'
                + (link('לכל הביקורות', url, 'textlink') if url else '') + '</div>') if rating else ''
     html_out = f'''<section class="section wrap reviews" data-rail aria-labelledby="reviews-t">
-<div class="sectionhead"><div><h2 id="reviews-t">מה הלקוחות אומרים</h2></div>{summary}</div>
+<div class="sectionhead"><div><h2 id="reviews-t">לקוחות מספרים</h2></div>{summary}</div>
 <div data-rail-controls hidden class="rail-controls"><button type="button" data-scroll="back" aria-label="הקודם"><span aria-hidden="true">›</span></button><button type="button" data-scroll="forward" aria-label="הבא"><span aria-hidden="true">‹</span></button></div>
 <div class="rail-track review-track" data-rail-scroll tabindex="0" aria-label="ביקורות מ-Google">{cards}</div>
 <p class="rv-source">ביקורות אמיתיות מתוך פרופיל B.Y ב-Google Business.</p></section>'''
@@ -431,6 +453,12 @@ def write_home():
 
 
 def portfolio_header(crumb, title, summary, visual='', actions='', kind='', summary_html=''):
+    if kind == 'service-header':
+        lead = f'<div class="cat-lead category-lead">{summary_html}</div>' if summary_html else (f'<p class="cat-lead">{e(summary)}</p>' if summary else '')
+        bg = visual.replace('class="banner"', 'class="cat-hero-bg"') if visual else ''
+        return (f'<header class="cat-hero">{bg}<div class="wrap cat-hero-in">{crumb}<div class="cat-hero-grid">'
+                f'<div class="cat-hero-title"><h1>{e(title)}</h1>' + (f'<div class="actions">{actions}</div>' if actions else '') + '</div>'
+                + (f'<div class="cat-hero-panel">{lead}</div>' if lead else '') + '</div></div></header>')
     intro = f'<div class="portfolio-intro"><h1>{e(title)}</h1>'
     if summary_html:
         intro += f'<div class="deck category-lead">{summary_html}</div>'

@@ -55,8 +55,13 @@ for (const form of document.querySelectorAll('[data-live-form]')) {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (submit.disabled) return;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
     submit.disabled = true;
     status.textContent = 'שולחים את הפרטים…';
+    const picked = [...form.querySelectorAll('.chip[aria-pressed="true"]')].map((chip) => chip.dataset.topic);
+    const note = form.querySelector('textarea');
+    const original = note ? note.value : '';
+    if (picked.length && note) note.value = 'נושא: ' + picked.join(', ') + (original ? '\n' + original : '');
     try {
       if (form.hasAttribute('data-preview')) {
         // Preview host: the form posts to the live B.Y form endpoint; the browser cannot read the reply cross-origin.
@@ -68,9 +73,13 @@ for (const form of document.querySelectorAll('[data-live-form]')) {
       }
       status.textContent = 'הפרטים התקבלו. צוות BY יחזור אליכם.';
       form.reset();
+      for (const chip of form.querySelectorAll('.chip')) chip.setAttribute('aria-pressed', 'false');
+      const done = form.parentElement.querySelector('.lead2-done');
+      if (done) { form.hidden = true; form.parentElement.querySelectorAll('h2, .lead-subtitle').forEach((n) => { n.hidden = true; }); done.hidden = false; }
       contactEvent('by_lead_submitted', 'form', form.dataset.placement);
     } catch {
       status.textContent = 'לא ניתן היה לאשר את השליחה. אפשר לנסות שוב או לחייג ל-03-9242682.';
+      if (note) note.value = original;
     } finally {
       submit.disabled = false;
     }
@@ -271,3 +280,19 @@ if ('IntersectionObserver' in window && !motionPreference.matches) {
   }, { threshold: 0.6 });
   for (const node of counters) countWatch.observe(node);
 }
+
+// Lead popup: topic chips, and a fresh form each time it opens
+document.addEventListener('click', (event) => {
+  const chip = event.target.closest('.chip');
+  if (!chip) return;
+  chip.setAttribute('aria-pressed', String(chip.getAttribute('aria-pressed') !== 'true'));
+});
+lead?.addEventListener('close', () => {
+  const form = lead.querySelector('form[data-live-form]');
+  const done = lead.querySelector('.lead2-done');
+  if (form && done && !done.hidden) {
+    form.hidden = false; done.hidden = true;
+    lead.querySelectorAll('.lead2-main > h2, .lead-subtitle').forEach((n) => { n.hidden = false; });
+    form.querySelector('[data-form-status]').textContent = '';
+  }
+});
