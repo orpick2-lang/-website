@@ -64,6 +64,11 @@ if not WP_DATA.exists():
 snapshot = json.loads(WP_DATA.read_text())
 POSTS = {p['slug']: p for p in snapshot['posts']}
 CATEGORIES = {p['path']: p for p in json.loads(Path('categories.json').read_text())}
+# Category cover images chosen by the client (used for the hero, the menu, social sharing and related tiles)
+CATEGORY_COVERS = {'/project_type/ביתנים-וחללים-מסחריים/': '/assets/פופ-אפ-פקטורי-54.webp'}
+for _path, _cover in CATEGORY_COVERS.items():
+    if _path in CATEGORIES:
+        CATEGORIES[_path]['og_image'] = _cover
 SITE_MEDIA = json.loads(Path('site-media.json').read_text())
 CATEGORY_CONTENT = json.loads(Path('category-content.json').read_text())
 PROJECT_DATA = {entry['path']: entry for entry in json.loads(Path('projects-content.json').read_text())}

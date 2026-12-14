@@ -1944,3 +1944,4 @@ dialog.drawer.dw[open] { animation: dw-in .55s cubic-bezier(.2,.7,.1,1) both; }
   .subcats-head .pband-en { order: -1; }
 }
 @media (max-width: 640px) { .subcats-head { align-items: flex-start; } .subcats-head .pband-en { text-align: right; } }
+.dw .dw-phone.mobile-phone { display: block !important; }

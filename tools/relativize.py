@@ -27,7 +27,7 @@ for folder, _, names in os.walk(out):
             continue
         path = os.path.join(folder, name)
         text = open(path, encoding='utf-8').read()
-        text = re.sub(r'(href|src|data-src)=(["\'])(/[^"\']*)',
+        text = re.sub(r'(href|src|data-src|data-image)=(["\'])(/[^"\']*)',
                       lambda m: f'{m.group(1)}={m.group(2)}{rel(up, m.group(3))}', text)
         text = re.sub(r'(srcset|imagesrcset)="([^"]*)"',
                       lambda m: m.group(1) + '="' + ', '.join(
