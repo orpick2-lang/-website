@@ -477,9 +477,12 @@ def write_home():
     clients=f'''<section class="clients-band" id="clients" aria-labelledby="clients-t"><div class="wrap clients-head"><span class="pband-en" lang="en" dir="ltr">OUR CLIENTS</span><h2 id="clients-t">בין לקוחותינו</h2><p>חברות, מותגים וארגונים שבחרו ב-B.Y להפקות, לתוכן ולתערוכות.</p></div><div class="mq-wrap">{marquee}</div></section>'''
     reviews,_=reviews_section()
     reels=''.join(f'<a class="social-reel" href="{href(item["url"])}" aria-label="{href(item["name"])}">{image(item["file"] or item["src"],item["name"])}<span class="reel-play" aria-hidden="true">▶</span></a>' for item in media['reels'])
-    instagram=f'''<section class="ig-band" id="instagram" aria-labelledby="ig-t" data-rail><div class="wrap">
-<a class="ig-head" href="https://www.instagram.com/by_group/" id="ig-t" lang="en" dir="ltr"><span class="ig-outline">FOLLOW US ON</span> <span class="ig-solid">INSTAGRAM</span></a>
-<div class="ig-meta"><a class="ig-handle" href="https://www.instagram.com/by_group/" lang="en" dir="ltr">@by_group</a><div data-rail-controls hidden class="rail-controls"><button type="button" data-scroll="back" aria-label="הקודם"><span aria-hidden="true">›</span></button><button type="button" data-scroll="forward" aria-label="הבא"><span aria-hidden="true">‹</span></button></div></div>
+    ig_icon=next(d for n,u,d in SOCIAL if n=='Instagram')
+    instagram=f'''<section class="ig-band ig2" id="instagram" aria-labelledby="ig-t" data-rail><div class="wrap">
+<div class="ig2-head"><div class="ig2-side"><a class="ig2-badge" href="https://www.instagram.com/by_group/" rel="noopener" target="_blank"><span class="ig2-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="{ig_icon}"/></svg></span><span><strong lang="en" dir="ltr">@by_group</strong><small>Instagram</small></span></a>
+<p>רגעים מההפקות, מאחורי הקלעים ומהשטח. כל פרויקט, כפי שהוא נראה ביום עצמו.</p>
+<div class="ig2-actions"><a class="button ig2-follow" href="https://www.instagram.com/by_group/" rel="noopener" target="_blank">עקבו אחרינו</a><div data-rail-controls hidden class="rail-controls"><button type="button" data-scroll="back" aria-label="הקודם"><span aria-hidden="true">→</span></button><button type="button" data-scroll="forward" aria-label="הבא"><span aria-hidden="true">←</span></button></div></div></div>
+<a class="ig2-title" href="https://www.instagram.com/by_group/" id="ig-t" lang="en" dir="ltr" rel="noopener" target="_blank"><span class="ig-outline">FOLLOW US ON</span><span class="ig-solid">INSTAGRAM</span></a></div>
 <div class="rail-track ig-track" data-rail-scroll tabindex="0" aria-label="סרטונים מעמוד האינסטגרם של B.Y">{reels}</div></div></section>'''
     qa=[('מה B.Y Group עושה?', INTRO+' החברה פועלת מאז 1998 ומשרדיה בפתח תקווה.'),
         ('מה כוללת הפקת אירוע חברה?', SERVICES['events'][4]),

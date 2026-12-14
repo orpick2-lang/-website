@@ -1802,3 +1802,44 @@ dialog.drawer.dw[open] { animation: dw-in .55s cubic-bezier(.2,.7,.1,1) both; }
 .stats.kpi .kpi-num { flex-wrap: wrap; }
 .stats.kpi .kpi-unit { font-size: clamp(20px,1.8vw,28px) !important; line-height: 1; font-weight: 300; color: #a9c3e2 !important; background: none !important; -webkit-text-fill-color: currentColor; opacity: 1; }
 .stats.kpi .kpi-en b { margin-inline-end: 4px; }
+
+/* ===== Instagram band v2 ===== */
+.ig-band.ig2 { position: relative; isolation: isolate; padding-block: clamp(72px,8vw,128px); }
+.ig-band.ig2::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(50% 60% at 0% 0%, #1e3a5f4d 0%, transparent 70%), radial-gradient(40% 50% at 100% 100%, #ffffff08 0%, transparent 70%); }
+.ig2-head { display: grid; grid-template-columns: minmax(280px,.7fr) minmax(0,1.3fr); gap: clamp(28px,5vw,80px); align-items: end; padding-bottom: clamp(30px,3.4vw,48px); margin-bottom: clamp(30px,3.4vw,48px); border-bottom: 1px solid #ffffff1a; }
+.ig2-title { display: flex; flex-direction: column; align-items: flex-start; justify-self: end; text-decoration: none; font-family: 'Arial Black', 'Helvetica Neue', Arial, sans-serif; font-weight: 900; text-transform: uppercase; line-height: .9; letter-spacing: -.02em; white-space: nowrap; }
+.ig2-title .ig-outline { font-size: clamp(26px,3.3vw,54px); letter-spacing: .01em; -webkit-text-stroke-width: 1px; margin-bottom: .18em; }
+.ig2-title .ig-solid { font-size: clamp(46px,6.4vw,106px); }
+.ig2-side { display: grid; gap: 18px; justify-items: start; }
+.ig2-badge { display: inline-flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; }
+.ig2-icon { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(45deg,#f9ce34 0%,#ee2a7b 50%,#6228d7 100%); box-shadow: 0 14px 30px -14px #ee2a7b99; transition: transform .4s var(--ease); }
+.ig2-icon svg { width: 26px; height: 26px; fill: #fff; }
+.ig2-badge:hover .ig2-icon { transform: rotate(-6deg) scale(1.05); }
+.ig2-badge strong { display: block; font-size: 1.15rem; font-weight: 500; letter-spacing: .01em; }
+.ig2-badge small { display: block; font-size: .78rem; color: #ffffff80; letter-spacing: .12em; text-transform: uppercase; }
+.ig2-side p { margin: 0; max-width: 38ch; color: #ffffffa6; font-size: 1rem; line-height: 1.7; font-weight: 300; }
+.ig2-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
+.ig2-follow { background: #fff !important; color: var(--black) !important; }
+.ig2-follow:hover { background: #c9d6e6 !important; }
+.ig2 .rail-controls { display: flex; gap: 8px; margin: 0; }
+.ig2 .rail-controls button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid #ffffff40; background: transparent; color: #fff; font-size: 17px; cursor: pointer; transition: background .25s, color .25s; }
+.ig2 .rail-controls button:hover { background: #fff; color: var(--black); }
+.ig2 .ig-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 4 * 16px) / 5); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0; }
+.ig2 .social-reel { position: relative; display: block; aspect-ratio: 9/15; border-radius: 18px; overflow: hidden; scroll-snap-align: start; background: #15171b; }
+.ig2 .social-reel img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.ig2 .social-reel:hover img { transform: scale(1.05); }
+.ig2 .reel-play { position: absolute; inset: auto auto 16px 16px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; color: #fff; transition: background .3s, color .3s; }
+.ig2 .social-reel:hover .reel-play { background: #fff; color: var(--black); }
+@media (max-width: 1100px) { .ig2 .ig-track { grid-auto-columns: calc((100% - 3 * 16px) / 4); } }
+@media (max-width: 860px) {
+  .ig2-head { grid-template-columns: 1fr; align-items: start; }
+  .ig2-title { justify-self: start; order: -1; }
+  .ig2 .ig-track { grid-auto-columns: 46%; gap: 12px; }
+}
+@media (max-width: 640px) {
+  .ig2-title .ig-outline { font-size: clamp(20px,6.4vw,30px); }
+  .ig2-title .ig-solid { font-size: clamp(40px,13vw,60px); }
+  .ig2 .rail-controls { display: none; }
+  .ig2 .ig-track { grid-auto-columns: 62%; margin-inline: -5vw; padding-inline: 5vw; scroll-padding-inline: 5vw; }
+  .ig-band.ig2 { overflow-x: clip; }
+}
