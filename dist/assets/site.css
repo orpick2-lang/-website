@@ -2445,3 +2445,23 @@ body.is-home .pband-side .textlink { margin-top: 6px; }
 }
 /* team photos always in full color */
 .team-v2 .team-grid img, .team-v2 .team-grid figure:hover img { filter: none !important; }
+
+/* ===== Menu toggle v4: glass circle with two fine lines, X when open ===== */
+.top .menu { gap: 12px; padding: 0; min-height: 44px; }
+.top .menu-icon { position: relative; display: block; width: 44px; height: 44px; flex: none; border: 1px solid #ffffff38 !important; border-radius: 50%; background: #ffffff0d !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .4s cubic-bezier(.2,.7,.2,1), border-color .4s, transform .4s cubic-bezier(.2,.7,.2,1); }
+.top .menu-icon i { position: absolute; top: 50%; inset-inline-end: 12px; height: 1.5px; border-radius: 2px; background: #fff; transition: width .45s cubic-bezier(.2,.7,.2,1), transform .45s cubic-bezier(.2,.7,.2,1), background .4s, top .45s cubic-bezier(.2,.7,.2,1); }
+.top .menu-icon i:first-child { width: 20px; transform: translateY(-4px); }
+.top .menu-icon i:last-child { width: 12px; transform: translateY(3px); }
+.top .menu:hover .menu-icon { background: #fff !important; border-color: #fff !important; }
+.top .menu:hover .menu-icon i { background: #0b0c0e; }
+.top .menu:hover .menu-icon i:last-child { width: 20px; }
+.top .menu[aria-expanded="true"] .menu-icon i { width: 18px; inset-inline-end: 12.5px; }
+.top .menu[aria-expanded="true"] .menu-icon i:first-child { transform: translateY(-.75px) rotate(45deg); }
+.top .menu[aria-expanded="true"] .menu-icon i:last-child { transform: translateY(-.75px) rotate(-45deg); }
+.top .menu-label { font-size: .72rem; font-weight: 500; letter-spacing: .2em; color: #ffffffcc; transition: color .3s; }
+.top .menu:hover .menu-label { color: #fff; }
+.top .menu:hover { opacity: 1; }
+.top .menu:focus-visible { outline: none; }
+.top .menu:focus-visible .menu-icon { box-shadow: 0 0 0 2px #0b0c0e, 0 0 0 4px #fff; }
+@media (max-width: 700px) { .top .menu-icon { width: 40px; height: 40px; } .top .menu-icon i { inset-inline-end: 11px; } .top .menu-icon i:first-child { width: 18px; } .top .menu-icon i:last-child { width: 11px; } }
+.top .menu-label { letter-spacing: .06em; font-size: .8rem; }
