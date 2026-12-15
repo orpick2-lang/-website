@@ -1863,10 +1863,9 @@ def write_about_contact():
              '<section class="ab-motto" aria-label="המוטו שלנו"><div class="wrap"><span class="pband-en" lang="en" dir="ltr">OUR MOTTO</span>'
              '<blockquote><p class="ab-motto-big">המוטו שלנו ב-B.Y Group הפקות הוא שאין חלום שאי אפשר להגשים, אין רעיון שאינו ניתן לפיצוח, אין פרויקט שגדול עלינו, ואין אתגר שאנחנו לא יכולים לעמוד בו.</p>'
              '<p>אנחנו לא מפחדים מעבודה קשה, אנחנו תמיד עם הפנים קדימה, מתפתחים ומתאימים את עצמנו לרוח התקופה ולרצון והחזון של הלקוחות שלנו. אנו באים תמיד בראש פתוח ועם רצון ללמוד, ויודעים להתאים ולהמציא את עצמנו בכל יום מחדש.</p></blockquote></div></section>')
-    team_count = team.count('<li')
     people=(f'<section class="team-band team-v2" id="by-team" aria-labelledby="team-t"><div class="wrap">'
             f'<header class="team-head"><div><span class="pband-en" lang="en" dir="ltr">OUR TEAM</span><h2 id="team-t">הצוות שלנו</h2></div>'
-            f'<p>{team_count} אנשי מקצוע בהפקה, קריאייטיב, עיצוב, וידאו ותפעול, שמלווים כל פרויקט מהרעיון הראשון ועד הביצוע בשטח.</p></header>'
+            f'<p>אנשי מקצוע בהפקה, קריאייטיב, עיצוב, וידאו ותפעול, שמלווים כל פרויקט מהרעיון הראשון ועד הביצוע בשטח.</p></header>'
             f'<ul class="team-grid">{team}</ul></div></section>')
     publications=f'<section class="press-band" aria-labelledby="press-t"><div class="wrap"><header class="press-head"><span class="pband-en" lang="en" dir="ltr">IN THE PRESS</span><h2 id="press-t">B.Y בתקשורת</h2></header><ol class="press-list">{press}</ol></div></section>'
     page={'@type':'AboutPage','url':canonical(ABOUT),'mainEntity':{'@id':BASE+'/#organization'}}
