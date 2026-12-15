@@ -612,6 +612,9 @@ PC_EN = {'אירועי חברה':'CORPORATE EVENTS','אירועי השקה':'LAU
     'ביתנים לתערוכות':'EXHIBITION BOOTHS','חדש! Smart LED':'SMART LED','עיצוב חללים מסחריים, חנויות ופופ-אפים':'RETAIL & POP-UPS','מתקני תצוגה':'DISPLAY UNITS','מיתוג חלל פנים/חוץ':'SPACE BRANDING','לוגיסטיקה והפקה טכנית':'TECHNICAL PRODUCTION'}
 
 
+PBAND_LINK = {'productions': 'לתחום ההפקות', 'content': 'לתחום התוכן והקריאייטיב', 'exhibitions': 'לתחום התערוכות ומרכזי המבקרים'}
+
+
 def pillar_band(anchor, english, title, desc, parent, items, tone, cols, feature=False):
     cards = []
     for index, (label, slug) in enumerate(items):
@@ -630,7 +633,7 @@ def pillar_band(anchor, english, title, desc, parent, items, tone, cols, feature
                      f'<span class="pc-body">' + (f'<span class="pc-en" lang="en" dir="ltr">{PC_EN[label]}</span>' if label in PC_EN else '') + f'<h3>{e(label)}</h3>{count}{extra}<span class="pc-arrow" aria-hidden="true">←</span></span></a>')
     return (f'<section class="pband {tone}" id="{anchor}" aria-labelledby="{anchor}-t"><div class="wrap">'
             f'<header class="pband-head"><div><span class="pband-en" lang="en" dir="ltr">{english}</span>'
-            f'<h2 id="{anchor}-t">{e(title)}</h2></div><div class="pband-side"><p>{e(desc)}</p>{link("לכל תחום " + title, category_path(parent), "textlink")}</div></header>'
+            f'<h2 id="{anchor}-t">{e(title)}</h2></div><div class="pband-side"><p>{e(desc)}</p>{link(PBAND_LINK.get(anchor, "לכל " + title), category_path(parent), "textlink")}</div></header>'
             f'<div class="pgrid cols-{cols}">{"".join(cards)}</div></div></section>')
 
 
@@ -692,7 +695,7 @@ def write_home():
 </section><section class="stats kpi" aria-label="B.Y Group במספרים"><ul class="wrap">{stat_html}</ul></section>'''
     productions=pillar_band('productions','PRODUCTIONS','הפקות','אירועי חברה, השקות, כנסים ונופשי עובדים. צוות ההפקה מפתח את הקונספט, בונה את התוכנית ומלווה את האירוע עד הביצוע בשטח.','הפקות',
         [('אירועי חברה','אירועי-חברה'),('אירועי השקה','אירועי-השקה'),('כנסים וירטואליים ואירועים משודרים','אירועים-משודרים'),('כנסים מקצועיים וממשלתיים','כנסים-ממשלתיים'),('כנסים רפואיים','הפקת-כנסים-רפואיים'),('נופש בארץ ובחו״ל','נופש-בארץ-ובחו״ל')],'light',3)
-    content=pillar_band('content','CONTENT','תוכן וקריאטיב','סרטוני תדמית ומוצר, סרטוני AI ותוכן לבמה. הסטודיו מרכז את התסריט, הצילום, האנימציה והעריכה.','תוכן-וקריאייטיב',
+    content=pillar_band('content','CONTENT','תוכן וקריאייטיב','סרטוני תדמית ומוצר, סרטוני AI ותוכן לבמה. הסטודיו מרכז את התסריט, הצילום, האנימציה והעריכה.','תוכן-וקריאייטיב',
         [('הפקות וידאו 3D','הפקות-וידאו-3d'),('מופעים ואירועי קונספט','מופעים-ואירועי-קונספט'),('מיצגי במה ומולטימדיה','מיצגי-במה-ומולטימדיה'),('סרטוני תדמית','סרטוני-תדמית-ומוצר'),('סרטוני מוצר','הפקת-סרטוני-מוצר'),('סרטוני Ai לחברות','ai-video'),('סרטונים לאירוע חברה','סרטונים-לאירוע-חברה'),('פרסומות וקליפים','פרסומות-וקליפים'),('תוכן וטכנולוגיה','תוכן-וטכנולוגיה')],'dark',3)
     exhibitions=pillar_band('exhibitions','EXHIBITIONS','תערוכות ומרכזי מבקרים','עיצוב והקמת ביתנים, מתקני תצוגה וחללי מותג בארץ ובחו״ל. מהבריף וההדמיה ועד להתקנה.','ביתנים-ותערוכות',
         [('ביתנים לתערוכות','ביתנים-ותערוכות'),('חדש! Smart LED','/smart-led/'),('עיצוב חללים מסחריים, חנויות ופופ-אפים','חללים-מסחריים-חנויות-ופופ-אפים'),('מתקני תצוגה','מתקני-תצוגה'),('מיתוג חלל פנים/חוץ','מיתוג-חלל-פנים-חוץ'),('לוגיסטיקה והפקה טכנית','לוגיסטיקה-והפקה-טכנית')],'light',3,feature=True)
