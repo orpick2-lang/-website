@@ -2633,3 +2633,13 @@ main :is(.work-band, .pband.dark, .clients-band, .ig-band) .sectionhead .textlin
   html[dir="ltr"] .dnav-all:hover i { transform: translateX(3px); }
 }
 @media (min-width: 1180px) and (max-width: 1320px) { .dnav-link { padding: 0 7px; font-size: .88rem; } .top.has-dnav .nav { gap: 22px; } }
+
+/* ===== Side "דברו איתנו" tab: elegant deep-blue, more visible ===== */
+@media (min-width: 768px) {
+  .quote-tab { overflow: hidden; padding: 24px 13px; border-radius: 0 16px 16px 0; background: linear-gradient(160deg, #2a5285 0%, #1e3a5f 55%, #16304f 100%) !important; color: #fff !important; font-weight: 500; letter-spacing: .02em; box-shadow: 0 0 0 1px #ffffff1f inset, 0 18px 40px -14px #1e3a5fcc, 0 6px 16px -8px #0b0c0e66; transition: padding .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s, filter .4s; }
+  .quote-tab::before { content: ""; position: absolute; inset: -40% auto -40% 0; width: 60%; background: linear-gradient(90deg, transparent, #ffffff2e, transparent); transform: translateY(-120%); animation: tab-sheen 7s cubic-bezier(.4,0,.2,1) 2.5s infinite; pointer-events: none; }
+  .quote-tab:hover { padding-inline-start: 19px; background: linear-gradient(160deg, #3463a0 0%, #23446d 55%, #1a3757 100%) !important; box-shadow: 0 0 0 1px #ffffff33 inset, 0 22px 48px -14px #2a5285e6, 0 6px 16px -8px #0b0c0e66; }
+  .quote-tab:focus-visible { outline: 2px solid #8fb3dc; outline-offset: 3px; }
+  @keyframes tab-sheen { 0%, 78% { transform: translateY(-120%); } 100% { transform: translateY(260%); } }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) { .quote-tab::before { animation: none; display: none; } }
