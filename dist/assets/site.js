@@ -512,3 +512,34 @@ for (const input of document.querySelectorAll('[data-cv]')) {
   more.addEventListener('click', () => { limit += step; apply(); });
   apply();
 })();
+
+// Desktop header navigation: hover opens via CSS; the caret button opens/closes for keyboard and touch,
+// Escape and outside clicks close, and a link click closes its panel.
+(() => {
+  const items = [...document.querySelectorAll('.dnav-item.has-sub')];
+  if (!items.length) return;
+  const close = (item, focusCaret) => {
+    item.classList.remove('is-open');
+    const caret = item.querySelector('.dnav-caret');
+    caret?.setAttribute('aria-expanded', 'false');
+    if (focusCaret) caret?.focus();
+  };
+  for (const item of items) {
+    const caret = item.querySelector('.dnav-caret');
+    caret.addEventListener('click', (event) => {
+      event.preventDefault();
+      const open = !item.classList.contains('is-open');
+      items.forEach((other) => other !== item && close(other));
+      item.classList.toggle('is-open', open);
+      item.classList.remove('is-closed');
+      caret.setAttribute('aria-expanded', String(open));
+    });
+    item.addEventListener('mouseenter', () => { item.classList.remove('is-closed'); caret.setAttribute('aria-expanded', 'true'); });
+    item.addEventListener('mouseleave', () => { if (!item.classList.contains('is-open')) caret.setAttribute('aria-expanded', 'false'); });
+    item.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') { item.classList.add('is-closed'); close(item, true); }
+    });
+    item.querySelectorAll('.dnav-panel a').forEach((link) => link.addEventListener('click', () => { item.classList.add('is-closed'); close(item); }));
+  }
+  document.addEventListener('click', (event) => { if (!event.target.closest('.dnav-item')) items.forEach((item) => close(item)); });
+})();

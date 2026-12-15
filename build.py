@@ -302,6 +302,35 @@ def logo_img(alt='B.Y Group', priority=False):
     return f'<img src="/assets/logo.svg" alt="{e(alt)}" width="371" height="288" decoding="async"' + (' fetchpriority="high"' if priority else '') + '>'
 
 
+# Desktop header navigation (old-site structure, refined). The full-screen menu (drawer) is kept as is
+# for mobile; set DESKTOP_NAV = False to return to the full-screen menu on desktop too.
+DESKTOP_NAV = True
+DNAV_ALL = {'הפקות': 'לכל תחום ההפקות', 'תוכן וקריאייטיב': 'לכל תחום התוכן והקריאייטיב',
+            'חללים מסחריים': 'לכל תחום החללים המסחריים', 'ביתנים לתערוכות': 'לכל תחום הביתנים והתערוכות'}
+CHEVRON = '<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def desktop_nav(path, lang='he'):
+    if not DESKTOP_NAV:
+        return ''
+    he = lang == 'he'
+    groups = ([(label, category_path(slug), [(t, category_path(c)) for t, c in children]) for label, slug, children in GROUPS] if he
+              else [(label, url, list(children)) for label, url, children in EN_GROUPS])
+    items = []
+    for n, (label, url, children) in enumerate(groups):
+        current = path == url or any(path == u for _, u in children)
+        sub = ''.join(f'<li><a href="{href(u)}"' + (' aria-current="page"' if path == u else '') + f'><span>{e(t)}</span><i aria-hidden="true">{"←" if he else "→"}</i></a></li>' for t, u in children)
+        all_label = DNAV_ALL.get(label, 'לכל התחום') if he else f'All {label}'
+        items.append(
+            f'<li class="dnav-item has-sub{" is-current" if current else ""}"><a class="dnav-link" href="{href(url)}"' + (' aria-current="page"' if path == url else '') + f'>{e(label)}</a>'
+            f'<button type="button" class="dnav-caret" aria-expanded="false" aria-controls="dnav-{n}" aria-label="{("תת-תפריט " if he else "Submenu: ") + e(label)}">{CHEVRON}</button>'
+            f'<div class="dnav-panel" id="dnav-{n}"><ul class="dnav-sub{" cols-2" if len(children) > 6 else ""}">{sub}</ul>'
+            f'<a class="dnav-all" href="{href(url)}">{e(all_label)} <i aria-hidden="true">{"←" if he else "→"}</i></a></div></li>')
+    for label, url in ((('אודות', ABOUT), ('יצירת קשר', CONTACT)) if he else (('About', EN_ABOUT), ('Contact', EN_CONTACT))):
+        items.append(f'<li class="dnav-item{" is-current" if path == url else ""}"><a class="dnav-link" href="{href(url)}"' + (' aria-current="page"' if path == url else '') + f'>{e(label)}</a></li>')
+    return f'<nav class="dnav" aria-label="{"ניווט ראשי" if he else "Main navigation"}"><ul class="dnav-list">{"".join(items)}</ul></nav>'
+
+
 def shell(path,title,desc,body,schema=(),lang='he',seo_title='', index=True, social_image='', preload=''):
     PAGES.add(path)
     if path in LIVE_ROBOTS:
@@ -349,9 +378,10 @@ def shell(path,title,desc,body,schema=(),lang='he',seo_title='', index=True, soc
 <script type="application/ld+json">{json.dumps(structured,ensure_ascii=False).replace('<', chr(92)+'u003c')}</script>
 </head><body class="{'is-home' if home else 'is-inner'}">
 <a class="skip" href="#main">{'דילוג לתוכן' if lang=='he' else 'Skip to content'}</a>
-<header class="top{' over-hero' if home else ''}" data-top><div class="wrap nav" dir="{'rtl' if lang=='he' else 'ltr'}">
+<header class="top{' over-hero' if home else ''}{' has-dnav' if DESKTOP_NAV else ''}" data-top><div class="wrap nav" dir="{'rtl' if lang=='he' else 'ltr'}">
 <div class="header-identity"><button type="button" class="menu" data-menu aria-controls="navigation" aria-haspopup="dialog" aria-expanded="false"><span class="menu-icon" aria-hidden="true"><i></i><i></i></span><span class="menu-label">{'תפריט' if lang=='he' else 'MENU'}</span></button></div>
 <a class="brand" href="{'/' if lang=='he' else EN_HOME}" aria-label="{'B.Y Group, עמוד הבית' if lang=='he' else 'B.Y Group, home'}">{brand}</a>
+{desktop_nav(path, lang)}
 <div class="header-actions">{switch}{contact_link('להצעת מחיר','header','header-lead') if lang=='he' else en_contact_link('Get a quote','header','header-lead')}</div></div></header>
 {drawer(path) if lang=='he' else en_drawer(path)}
 <main id="main" tabindex="-1">{body}</main>
