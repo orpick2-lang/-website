@@ -14,6 +14,8 @@ ABOUT = '/אודות/'
 CONTACT = '/יצירת-קשר/'
 DIST = Path(os.environ.get('BY_OUTPUT_DIR', 'dist'))
 PREVIEW = os.environ.get('BY_BUILD_TARGET') != 'production'
+# Preview builds are fully closed to search engines and AI crawlers
+PREVIEW_ROBOTS = 'noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai'
 EN_BLOG = '/en/category/blog/'
 PROJECT_INDEX = '/projects/'
 EN_PROJECT_INDEX = '/en/projects/'
@@ -288,12 +290,19 @@ def drawer(path):
 
 
 
+# Meta tags copied from the live by-p.com site (title, description, robots), so the new site keeps them identical
+LIVE_META = json.loads(Path('live-meta.json').read_text(encoding='utf-8'))
+LIVE_ROBOTS = json.loads(Path('live-robots.json').read_text(encoding='utf-8'))
+
+
 def shell(path,title,desc,body,schema=(),lang='he',seo_title='', index=True, social_image='', preload=''):
     PAGES.add(path)
+    if path in LIVE_ROBOTS:
+        index = 'noindex' not in LIVE_ROBOTS[path]
     brand = image('/assets/logo.webp','B.Y Group',False)
     if index:
         INDEXABLE.add(path)
-    robots = 'index,follow,max-image-preview:large' if index and not PREVIEW else 'noindex,follow'
+    robots = PREVIEW_ROBOTS if PREVIEW else LIVE_ROBOTS.get(path) or ('index,follow,max-image-preview:large' if index else 'noindex,follow')
     social_image = social_image or '/assets/lilly-rise-beyond-2026.webp'
     if social_image.startswith('/'):
         social_image = BASE + quote(social_image, safe='/')
@@ -304,6 +313,8 @@ def shell(path,title,desc,body,schema=(),lang='he',seo_title='', index=True, soc
         if heb.search(desc or ''):
             desc=f'{title} by B.Y Group, an Israeli production company since 1998: corporate events, conferences, exhibition booths, video and creative content.'
     title=pretty(seo_title) if seo_title else title+' | '+(SITE_TITLE if lang=='he' else 'B.Y Group Productions')
+    if path in LIVE_META:
+        title, desc = LIVE_META[path]['title'], LIVE_META[path]['description']
     schema=[x for x in schema if x]
     pagetypes=('WebPage','AboutPage','CollectionPage','ContactPage','ProfilePage')
     if not any(x.get('@type') in pagetypes for x in schema):
@@ -323,8 +334,8 @@ def shell(path,title,desc,body,schema=(),lang='he',seo_title='', index=True, soc
     destination.write_text(f'''<!doctype html>
 <html lang="{lang}" dir="{'rtl' if lang=='he' else 'ltr'}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="{robots}">
-<link rel="canonical" href="{canonical(path)}">{hreflang}<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical(path)}"><meta property="og:site_name" content="B.Y Group"><meta property="og:image" content="{href(social_image)}">
+<title>{e(title)}</title>{f'<meta name="description" content="{e(desc)}">' if desc else ''}<meta name="robots" content="{robots}">
+<link rel="canonical" href="{canonical(path)}">{hreflang}<meta property="og:title" content="{e(title)}">{f'<meta property="og:description" content="{e(desc)}">' if desc else ''}<meta property="og:url" content="{canonical(path)}"><meta property="og:site_name" content="B.Y Group"><meta property="og:image" content="{href(social_image)}">
 <meta property="og:type" content="website"><meta property="og:locale" content="{'he_IL' if lang=='he' else 'en_US'}"><meta property="og:image:alt" content="{e(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c0e"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>{preload}
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_VERSION}"><script defer src="/assets/site.js?v={ASSET_VERSION}"></script>
@@ -1935,7 +1946,7 @@ def write_project_redirects():
         f=path_file(old)
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(f'''<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width"><meta name="robots" content="{PREVIEW_ROBOTS if PREVIEW else 'noindex,follow'}">
 <meta http-equiv="refresh" content="0; url={href(target)}"><link rel="canonical" href="{canonical(target)}">
 <title>ביתנים ותערוכות | B.Y Group</title></head><body><h1>ביתנים ותערוכות</h1>{link('מעבר לעמוד הקטגוריה',target)}</body></html>''')
 
@@ -1967,8 +1978,14 @@ def write_llms():
 
 def write_crawl_files():
     bots=['OAI-SearchBot','ChatGPT-User','GPTBot','ClaudeBot','Claude-SearchBot','Claude-User','PerplexityBot','Perplexity-User','Google-Extended','Applebot-Extended','Bingbot','CCBot']
-    robots = 'User-agent: *\nAllow: /\n\n' + ''.join(f'User-agent: {b}\nAllow: /\n\n' for b in bots)
-    write_llms()
+    if PREVIEW:
+        # Block every crawler, named search and AI bots included, and publish no llms.txt
+        robots = 'User-agent: *\nDisallow: /\n\n' + ''.join(f'User-agent: {b}\nDisallow: /\n\n' for b in bots + ['Googlebot', 'Bytespider', 'Amazonbot', 'meta-externalagent', 'cohere-ai', 'Diffbot'])
+        if (DIST/'llms.txt').exists():
+            (DIST/'llms.txt').unlink()
+    else:
+        robots = 'User-agent: *\nAllow: /\n\n' + ''.join(f'User-agent: {b}\nAllow: /\n\n' for b in bots)
+        write_llms()
     sitemap = DIST/'sitemap.xml'
     if not PREVIEW:
         robots += '\nSitemap: '+BASE+'/sitemap.xml\n'
@@ -1999,5 +2016,5 @@ write_english_pages()
 write_taxonomies()
 write_english_blog()
 write_crawl_files()
-(DIST/'404.html').write_text('<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>העמוד לא נמצא | B.Y Group</title><link rel="stylesheet" href="/assets/site.css"><main class="wrap inner"><h1>העמוד לא נמצא</h1><p class="deck">אפשר להמשיך לעמוד הבית או לעיין בבלוג.</p><a href="/" class="button">לעמוד הבית</a> <a href="/category/בלוג/" class="button plain">לבלוג</a></main></html>')
+(DIST/'404.html').write_text('<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex, nofollow"><title>העמוד לא נמצא | B.Y Group</title><link rel="stylesheet" href="/assets/site.css"><main class="wrap inner"><h1>העמוד לא נמצא</h1><p class="deck">אפשר להמשיך לעמוד הבית או לעיין בבלוג.</p><a href="/" class="button">לעמוד הבית</a> <a href="/category/בלוג/" class="button plain">לבלוג</a></main></html>')
 print(f'{len(PAGES)} pages, including {len(POSTS)} posts.')
