@@ -1745,7 +1745,7 @@ def write_english_pages():
     motto = ('<section class="ab-motto" aria-label="Our motto"><div class="wrap"><span class="pband-en">OUR MOTTO</span><blockquote>'
              '<p class="ab-motto-big">Our motto at B.Y is that no dream is impossible, no idea can\'t be cracked, no project is too big, and no challenge is beyond us.</p>'
              '<p>We embrace hard work, always face forward, evolve and adapt ourselves to the spirit of the times and to the wishes and vision of our clients. We approach every day with an open mind and a willingness to learn, and we know how to adapt and reinvent ourselves again and again.</p></blockquote></div></section>')
-    leaders_html = f'<section class="team-band" aria-labelledby="team-t"><div class="wrap"><p class="team-outline" aria-hidden="true">OUR TEAM</p><h2 id="team-t" class="team-title">Leadership</h2><ul class="team-grid">{people}</ul></div></section>'
+    leaders_html = f'<section class="team-band team-v2" aria-labelledby="team-t"><div class="wrap"><header class="team-head"><div><span class="pband-en" lang="en" dir="ltr">OUR TEAM</span><h2 id="team-t">Leadership</h2></div><p>The people who lead every B.Y production, from the first idea to the final day on site.</p></header><ul class="team-grid">{people}</ul></div></section>'
     shell(path, 'About us', 'B.Y Group (B.Y Productions and Content) was founded in 1998: event production, creative content and video, and exhibition booths for companies in Israel and abroad.',
           top + story + motto + leaders_html, [crumb_schema, {'@type': 'AboutPage', 'url': canonical(path), 'mainEntity': {'@id': BASE + '/#organization'}}], lang='en', seo_title='About us | B.Y Group Productions')
 
@@ -1863,7 +1863,11 @@ def write_about_contact():
              '<section class="ab-motto" aria-label="המוטו שלנו"><div class="wrap"><span class="pband-en" lang="en" dir="ltr">OUR MOTTO</span>'
              '<blockquote><p class="ab-motto-big">המוטו שלנו ב-B.Y Group הפקות הוא שאין חלום שאי אפשר להגשים, אין רעיון שאינו ניתן לפיצוח, אין פרויקט שגדול עלינו, ואין אתגר שאנחנו לא יכולים לעמוד בו.</p>'
              '<p>אנחנו לא מפחדים מעבודה קשה, אנחנו תמיד עם הפנים קדימה, מתפתחים ומתאימים את עצמנו לרוח התקופה ולרצון והחזון של הלקוחות שלנו. אנו באים תמיד בראש פתוח ועם רצון ללמוד, ויודעים להתאים ולהמציא את עצמנו בכל יום מחדש.</p></blockquote></div></section>')
-    people=f'<section class="team-band" id="by-team" aria-labelledby="team-t"><div class="wrap"><p class="team-outline" aria-hidden="true" lang="en" dir="ltr">OUR TEAM</p><h2 id="team-t" class="team-title">הצוות שלנו</h2><ul class="team-grid">{team}</ul></div></section>'
+    team_count = team.count('<li')
+    people=(f'<section class="team-band team-v2" id="by-team" aria-labelledby="team-t"><div class="wrap">'
+            f'<header class="team-head"><div><span class="pband-en" lang="en" dir="ltr">OUR TEAM</span><h2 id="team-t">הצוות שלנו</h2></div>'
+            f'<p>{team_count} אנשי מקצוע בהפקה, קריאייטיב, עיצוב, וידאו ותפעול, שמלווים כל פרויקט מהרעיון הראשון ועד הביצוע בשטח.</p></header>'
+            f'<ul class="team-grid">{team}</ul></div></section>')
     publications=f'<section class="press-band" aria-labelledby="press-t"><div class="wrap"><header class="press-head"><span class="pband-en" lang="en" dir="ltr">IN THE PRESS</span><h2 id="press-t">B.Y בתקשורת</h2></header><ol class="press-list">{press}</ol></div></section>'
     page={'@type':'AboutPage','url':canonical(ABOUT),'mainEntity':{'@id':BASE+'/#organization'}}
     shell(ABOUT,'אודות החברה','B.Y Group היא חברת הפקות, תוכן וביתנים שנוסדה ב-1998, עם צוותי קריאייטיב, וידאו והפקה.',top+story+people+publications+close(),[sc,page])
