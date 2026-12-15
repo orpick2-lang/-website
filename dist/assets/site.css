@@ -2516,3 +2516,24 @@ html.reveal-ready [data-reveal].is-in { opacity: 1; transform: none; }
   .stats.kpi .kpi-sub { display: none; }
   .hero:has(+ .stats.kpi) .hero-content h1 { font-size: clamp(48px,6.2vw,92px); }
 }
+
+/* ===== KPI strip on the showreel — refinements ===== */
+@media (min-width: 901px) {
+  .stats.kpi li { position: relative; }
+  .stats.kpi ul > li::before { content: "" !important; display: block !important; position: absolute; top: -29px; inset-inline-start: clamp(18px,2.4vw,40px); width: 34px; height: 1px; background: #8fb3dc; opacity: .9; transform: none !important; }
+  .stats.kpi ul > li:first-child::before { inset-inline-start: 0; }
+  .stats.kpi .kpi-en { margin-bottom: 12px; font-weight: 500; }
+  .stats.kpi .kpi-num .stat-num { font-weight: 200; letter-spacing: -.045em; }
+  .stats.kpi .kpi-num .kpi-unit, .stats.kpi .kpi-num small, .stats.kpi .kpi-num em { color: #8fb3dc; font-style: normal; }
+  .stats.kpi .kpi-title { font-weight: 400; letter-spacing: -.005em; }
+  .stats.kpi .kpi-sub { color: #ffffff8c; font-weight: 300; }
+}
+@media (min-width: 901px) and (max-height: 800px) { .stats.kpi ul > li::before { top: -21px; } }
+/* mobile: same hierarchy */
+@media (max-width: 900px) {
+  .stats.kpi .kpi-title { font-weight: 400; }
+  .stats.kpi .kpi-sub { font-weight: 300; }
+}
+/* KPI labels: same eyebrow treatment as the section headings (short line beside the label) */
+.stats.kpi ul > li::before { content: none !important; display: none !important; }
+.stats.kpi .kpi-en::after { content: ""; display: inline-block; vertical-align: middle; width: 22px; height: 1px; margin-inline-start: 10px; background: currentColor; opacity: .6; }
