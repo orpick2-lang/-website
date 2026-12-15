@@ -908,6 +908,11 @@ def service_cards(path):
             f'<h2 id="subcats-t">התחומים שלנו ב{e(label)}</h2></div><ul class="svc-cards">{"".join(cards)}</ul>{more}</div></section>')
 
 
+SC_EN = {'הפקות וידאו 3D': '3D VIDEO', 'סרטוני תדמית': 'BRAND FILMS', 'סרטוני מוצר': 'PRODUCT FILMS', 'סרטוני AI לחברות': 'AI VIDEO',
+         'ביתני לד': 'LED BOOTHS', 'ביתני לייטבוקס': 'LIGHTBOX BOOTHS', 'ביתני בינוי': 'CONSTRUCTED BOOTHS', 'ביתני טראס': 'TRUSS BOOTHS',
+         'Smart LED': 'SMART LED', 'חנויות ופופ-אפים': 'RETAIL & POP-UPS'}
+
+
 def subcategory_strip(path):
     """Main categories: their sub-categories as a visual strip right under the hero."""
     if path in SUBCAT_CARDS:
@@ -919,11 +924,15 @@ def subcategory_strip(path):
     cards = []
     for caption, slug in children:
         address = category_path(slug)
-        pic = CATEGORY_COVER.get(address, '')
-        img = f'<span class="sc-img"><img src="{href(pic)}" alt="" loading="lazy" decoding="async"></span>' if pic else '<span class="sc-img empty" aria-hidden="true"></span>'
-        cards.append(f'<li><a href="{href(address)}">{img}<span class="sc-name">{e(caption)}</span><span class="sc-go" aria-hidden="true">←</span></a></li>')
-    return (f'<section class="subcats" aria-labelledby="subcats-t"><div class="wrap"><div class="subcats-head"><span class="pband-en" lang="en" dir="ltr">OUR SERVICES</span>'
-            f'<h2 id="subcats-t">התחומים שלנו ב{e(label)}</h2></div><ul class="subcats-list count-{min(len(cards), 8)}">{"".join(cards)}</ul></div></section>')
+        pic = CATEGORY_COVER.get(address, '') or (POSTS['smart-led']['image'] if address == '/smart-led/' and 'smart-led' in POSTS else category_picture(address))
+        media = (f'<span class="sc2-media"><img src="{href(pic)}" alt="" loading="lazy" decoding="async"></span>' if pic
+                 else '<span class="sc2-media sc2-empty" aria-hidden="true"><i></i></span>')
+        en = SC_EN.get(caption) or PC_EN.get(caption, '')
+        en_html = f'<span class="sc2-en" lang="en" dir="ltr">{en}</span>' if en else ''
+        cards.append(f'<li><a class="sc2" href="{href(address)}">{media}<span class="sc2-body">{en_html}<span class="sc2-name">{e(caption)}</span>'
+                     f'<span class="sc2-go" aria-hidden="true">←</span></span></a></li>')
+    return (f'<section class="subcats subcats-v2" aria-labelledby="subcats-t"><div class="wrap"><div class="subcats-head"><span class="pband-en" lang="en" dir="ltr">OUR SERVICES</span>'
+            f'<h2 id="subcats-t">התחומים שלנו ב{e(label)}</h2></div><ul class="sc2-grid count-{len(cards)}" data-rail-scroll>{"".join(cards)}</ul></div></section>')
 
 
 def other_departments(path):
