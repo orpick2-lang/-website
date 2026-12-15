@@ -667,10 +667,10 @@ def contact_section():
 def write_home():
     shot=image('/assets/showreel-poster-1280.webp','שואוריל B.Y Group: אירועים, כנסים, ביתנים ותוכן',False,srcset='/assets/showreel-poster-660.webp 660w, /assets/showreel-poster-1280.webp 1280w',sizes='100vw')
     he_projects=sum(1 for p in PROJECT_DATA.values() if p['lang']=='he')
-    stats=[('EXPERIENCE','29','','שנות ניסיון','מאז 1998, בהפקות לחברות וארגונים','count'),
+    stats=[('EXPERIENCE','29','','שנות ניסיון','מאז 1998, לחברות וארגונים','count'),
            ('PROJECTS','אלפי','','פרויקטים שהפקנו','אירועים, כנסים, ביתנים ותוכן',''),
            ('DEPARTMENTS','3','','מחלקות','הפקת אירועים, תוכן ותערוכות','count'),
-           ('WORLDWIDE','בארץ','ובחו״ל','פריסה','אירועים, כנסים וביתנים בכל העולם','')]
+           ('WORLDWIDE','בארץ','ובחו״ל','פריסה','אירועים וביתנים בכל העולם','')]
     stat_html=''.join(f'<li><span class="kpi-en" lang="en" dir="ltr">{en}</span><strong class="kpi-num"><span class="stat-num"'+(f' data-count="{a}"' if c else '')+f'>{e(a)}</span>'+(f'<span class="kpi-unit">{e(u)}</span>' if u else '')+f'</strong><span class="kpi-title">{e(t)}</span><span class="kpi-sub">{e(sub)}</span></li>' for i,(en,a,u,t,sub,c) in enumerate(stats))
     hero=f'''<section class="hero" aria-label="B.Y הפקות ותוכן">
 <div class="hero-media"><div class="hero-glow" aria-hidden="true"></div><div class="hero-video" data-video-background="v5xcp3cIclc" aria-hidden="true"></div></div>
