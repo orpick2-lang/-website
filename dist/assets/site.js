@@ -95,6 +95,12 @@ const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 function setupHeroVideo() {
   if (!background || background.dataset.requested || motionPreference.matches || navigator.connection?.saveData) return;
   background.dataset.requested = 'true';
+  if (!window.YT?.Player && !document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+    const api = document.createElement('script');   // fetched in parallel with the player itself
+    api.src = 'https://www.youtube.com/iframe_api';
+    api.async = true;
+    document.head.append(api);
+  }
   const videoId = background.dataset.videoBackground;
   const parameters = new URLSearchParams({
     autoplay: '1', loop: '1', playlist: videoId, controls: '0',
@@ -123,7 +129,8 @@ function setupHeroVideo() {
           if (event.data === YT.PlayerState.PLAYING) {
             clearTimeout(background._reveal);
             // Phones show YouTube's play/pause bar for a few seconds after start; wait it out.
-            const wait = window.matchMedia('(pointer: coarse), (max-width: 900px)').matches ? 5200 : 3000;
+            // The film is cropped (scaled up) so YouTube's title bar and corner buttons sit outside the frame.
+            const wait = window.matchMedia('(pointer: coarse), (max-width: 900px)').matches ? 1800 : 700;
             background._reveal = setTimeout(() => background.classList.add('is-playing'), wait);
           } else {
             clearTimeout(background._reveal);
@@ -146,24 +153,22 @@ function setupHeroVideo() {
       usePoster();
     });
   };
-  if (window.YT?.Player) {
-    bindPlayer();
-  } else {
-    window.onYouTubeIframeAPIReady = bindPlayer;
-    const script = document.createElement('script');
-    script.src = 'https://www.youtube.com/iframe_api';
-    script.async = true;
-    document.head.append(script);
-  }
+  if (window.YT?.Player) bindPlayer();
+  else window.onYouTubeIframeAPIReady = bindPlayer;
 }
 
 if (background) {
+  // Start right after the first paint: the headline (LCP) is already on screen, and the
+  // cross-origin player runs in its own process, so the page itself is not slowed down.
   const afterPoster = () => {
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(setupHeroVideo, { timeout: 650 });
-    } else {
-      requestAnimationFrame(() => requestAnimationFrame(setupHeroVideo));
-    }
+    const start = () => setTimeout(setupHeroVideo, 0);          // guarded: runs only once
+    if (performance.getEntriesByName?.('first-contentful-paint').length) return start();
+    try {
+      new PerformanceObserver((list, observer) => {
+        if (list.getEntriesByName('first-contentful-paint').length) { observer.disconnect(); start(); }
+      }).observe({ type: 'paint', buffered: true });
+    } catch (error) { /* older browsers: fall back to the timer below */ }
+    setTimeout(start, 1200);
   };
   const poster = background.parentElement.querySelector('img');
   if (poster && !poster.complete) {
