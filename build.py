@@ -683,7 +683,7 @@ def contact_section():
 def write_home():
     shot=image('/assets/showreel-poster-1280.webp','שואוריל B.Y Group: אירועים, כנסים, ביתנים ותוכן',False,srcset='/assets/showreel-poster-660.webp 660w, /assets/showreel-poster-1280.webp 1280w',sizes='100vw')
     he_projects=sum(1 for p in PROJECT_DATA.values() if p['lang']=='he')
-    stats=[('EXPERIENCE','29','','שנות ניסיון','בהפקות לחברות וארגונים','count'),
+    stats=[('EXPERIENCE','30','','שנות ניסיון','בהפקות לחברות וארגונים','count'),
            ('PROJECTS','אלפי','','פרויקטים שהפקנו','אירועים, כנסים, ביתנים ותוכן',''),
            ('DEPARTMENTS','3','','מחלקות','הפקות, תוכן ותערוכות','count'),
            ('WORLDWIDE','בארץ','ובחו״ל','פריסה בינלאומית','אירועים, נופשים וביתנים בחו״ל','')]
@@ -1778,7 +1778,7 @@ def write_english_pages():
 
     # Home
     path = EN_HOME
-    stats = [('EXPERIENCE', '29', 'Years of experience', 'Since 1998, producing for companies and organizations', 'count'),
+    stats = [('EXPERIENCE', '30', 'Years of experience', 'Producing for companies and organizations', 'count'),
              ('PROJECTS', 'Thousands', 'Projects produced', 'Events, conferences, booths and content', ''),
              ('DEPARTMENTS', '3', 'Departments', 'Event production, content and exhibitions', 'count'),
              ('WORLDWIDE', 'Global', 'Israel & abroad', 'Events, conferences and booths worldwide', '')]
