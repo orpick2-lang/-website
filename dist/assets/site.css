@@ -2403,3 +2403,11 @@ body.is-home main .pband.dark .textlink:hover { background: #fff; color: var(--b
 body.is-home main .pband.dark .textlink:hover::after { background: var(--black, #0b0c0e); color: #fff; }
 body.is-home .pband-side .textlink { margin-top: 6px; }
 @media (max-width: 700px) { body.is-home main .textlink { font-size: .9rem; padding: 6px 18px 6px 6px; } body.is-home main .textlink::after { width: 30px; height: 30px; } }
+
+/* ===== Secondary hero CTA ("להצעת מחיר"): glass outline button matched to the primary ===== */
+.hero-anchor { align-self: stretch; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; border: 1px solid #ffffff59; border-radius: 999px; background: #ffffff14; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; font-weight: 500; text-decoration: none; transition: background .35s var(--ease, ease), border-color .35s, color .35s; }
+.hero-anchor::after { content: "←"; font-size: 15px; transition: transform .35s var(--ease, ease); }
+.hero-anchor:hover { background: #ffffff2b; border-color: #ffffffb3; color: #fff; text-decoration: none; }
+.hero-anchor:hover::after { transform: translateX(-3px); }
+.hero-anchor:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.actions:has(.hero-anchor) { align-items: stretch; gap: 12px; }
