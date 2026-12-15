@@ -76,6 +76,7 @@ CATEGORY_COVERS = {
     '/project_type/ביתנים-ותערוכות/': '/assets/roche.webp',
     '/project_type/תוכן-וקריאייטיב/': 'https://www.by-p.com/wp-content/uploads/2025/09/תמונת-רקע-scaled.jpg',
     '/project_type/אירועי-חברה/': 'https://www.by-p.com/wp-content/uploads/2024/05/פוסט-אירוע-מופע-scaled.jpg',
+    '/project_type/חללים-מסחריים-חנויות-ופופ-אפים/': 'https://www.by-p.com/wp-content/uploads/2026/01/IMG-20251029-WA0049.jpg',
 }
 for _path, _cover in CATEGORY_COVERS.items():
     if _path in CATEGORIES:
