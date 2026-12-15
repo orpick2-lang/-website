@@ -1072,6 +1072,7 @@ def write_projects():
         if live:
             # the generic projects archive is not part of the hierarchy: leave it out of the breadcrumbs
             kept=[(name,p) for name,p in live['trail'] if name.strip() not in ('פרויקטים','פרוייקטים','Projects') and p.rstrip('/') not in ('/projects','/en/projects')]
+            kept=kept[-1:]   # only the project's own (sub-)category, directly under the home page
             trail=[(name,(p if p in LOCAL else BASE+quote(p,safe='/'))) for name,p in kept]
             cr,sc=breadcrumbs(trail+[(pretty(live['label']) or title,path)],lang=language)
             last=kept[-1][1] if kept else ''
