@@ -637,7 +637,7 @@ def reviews_section():
     summary = (f'<div class="rv-summary"><strong>{rating:.1f}</strong>{stars(rating)}<span>{count} ביקורות ב-Google</span>'
                + (link('לכל הביקורות', url, 'textlink') if url else '') + '</div>') if rating else ''
     html_out = f'''<section class="section wrap reviews" data-rail aria-labelledby="reviews-t">
-<div class="sectionhead"><div><h2 id="reviews-t">לקוחות מספרים</h2></div>{summary}</div>
+<div class="sectionhead"><div><span class="pband-en" lang="en" dir="ltr">TESTIMONIALS</span><h2 id="reviews-t">לקוחות מספרים</h2></div>{summary}</div>
 <div data-rail-controls hidden class="rail-controls"><button type="button" data-scroll="back" aria-label="הקודם"><span aria-hidden="true">›</span></button><button type="button" data-scroll="forward" aria-label="הבא"><span aria-hidden="true">‹</span></button></div>
 <div class="rail-track review-track" data-rail-scroll tabindex="0" aria-label="ביקורות מ-Google">{cards}</div>
 <p class="rv-source">ביקורות אמיתיות מתוך פרופיל B.Y ב-Google Business.</p></section>'''
@@ -656,57 +656,6 @@ def contact_section():
 <div class="hc-form">{form}</div></div></section>'''
 
 
-SHOWCASE = [
-    ('/projects/מובילאיי-אירוע-הנפקה/', 'https://www.by-p.com/wp-content/uploads/2024/01/Tomer-Foltyn-2022_11_29-Mobileye-IPO-0387-1024x683.jpg', 'אירוע חברה', 'אירוע ההנפקה של מובילאיי', 'אלפי עובדים, במה מרכזית ושידור חי לחגיגת ההנפקה בנאסד״ק.'),
-    ('/projects/אירוע-השקת-חנות-הדגל-tesla/', 'https://www.by-p.com/wp-content/uploads/2026/01/A7408194-scaled.jpg', 'אירוע השקה', 'השקת חנות הדגל של Tesla', ''),
-    ('/projects/trashtech-live-event-hangar-11/', 'https://www.by-p.com/wp-content/uploads/2026/11/TECHטראש-24-of-150-scaled.jpg', 'אירוע לייב', 'טראשטק בהאנגר 11', ''),
-    ('/projects/ביתן-אבווי-נוירוסיינס/', 'https://www.by-p.com/wp-content/uploads/2026/01/20251210_181751-scaled.jpg', 'ביתן לתערוכה', 'ביתן אבווי נוירוסיינס', ''),
-    ('/projects/dyson-flagship-store-launch-big-glilot/', '/assets/case-06-1.webp', 'השקת חנות', 'חנות הדגל של Dyson', ''),
-    ('/projects/טל-פרידמן-הפינוקים-של-מובילאיי/', 'https://www.by-p.com/wp-content/uploads/2024/01/שפרירה-ומשה2-1024x576.png', 'תוכן ווידאו', 'טל פרידמן ומובילאיי', ''),
-]
-
-
-def showcase_section():
-    cards = []
-    for i, (path, pic, tag, title, blurb) in enumerate(SHOWCASE):
-        lead = i == 0
-        cards.append(f'<a class="sw-card{" sw-lead" if lead else ""}" href="{href(path)}"><span class="sw-media">{image(pic, title)}</span>'
-                     f'<span class="sw-body"><span class="sw-tag">{e(tag)}</span><h3>{e(title)}</h3>' + (f'<p>{e(blurb)}</p>' if blurb else '')
-                     + '<span class="sw-go" aria-hidden="true">←</span></span></a>')
-    return (f'<section class="showcase" id="work" aria-labelledby="work-t" data-rail><div class="wrap">'
-            f'<header class="pband-head"><div><span class="pband-en" lang="en" dir="ltr">SELECTED WORK</span><h2 id="work-t">פרויקטים נבחרים</h2></div>'
-            f'<div class="pband-side"><p>הצצה לכמה מההפקות, הביתנים והתכנים שיצרנו לאחרונה ללקוחות שלנו.</p>{link("לכל הפרויקטים", category_path("הפקות"), "textlink")}</div></header>'
-            f'<div class="sw-grid" data-rail-scroll>{"".join(cards)}</div></div></section>')
-
-
-PROCESS = [
-    ('BRIEF', 'היכרות ובריף', 'מבינים את המטרה, הקהל, התקציב ולוחות הזמנים, ומגדירים יחד מה ייחשב הצלחה.'),
-    ('CONCEPT', 'קונספט וקריאייטיב', 'מפתחים רעיון שמחובר למותג: תוכנית, הדמיות, תוכן ושפה עיצובית.'),
-    ('PRODUCTION', 'תכנון והפקה', 'ספקים, לוגיסטיקה, בינוי, טכניקה ותוכן, תחת מנהל הפקה אחד שמחזיק את כל החוטים.'),
-    ('SHOWTIME', 'ביצוע בשטח', 'הצוות שלנו בשטח מההקמה ועד הפירוק, כדי שאתם תוכלו ליהנות מהאירוע.'),
-]
-
-
-def process_section():
-    steps = ''.join(f'<li><span class="pr-en" lang="en" dir="ltr">{en}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for en, t, d in PROCESS)
-    return (f'<section class="process" aria-labelledby="process-t"><div class="wrap">'
-            f'<div class="pr-head"><span class="pband-en" lang="en" dir="ltr">HOW WE WORK</span><h2 id="process-t">איך עובדים איתנו</h2>'
-            f'<p>תהליך אחד, צוות אחד ואחריות מלאה, מהשיחה הראשונה ועד שהאורח האחרון יוצא.</p>{contact_link("בואו נתחיל","home_process","button")}</div>'
-            f'<ol class="pr-steps">{steps}</ol></div></section>')
-
-
-def hero_trust():
-    try:
-        data = json.loads(Path('reviews.json').read_text())
-    except Exception:
-        return ''
-    if not data.get('rating'):
-        return ''
-    g = ('<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>')
-    return (f'<a class="hero-trust" href="#reviews-t">{g}<strong>{data["rating"]:.1f}</strong><span class="ht-stars" aria-hidden="true">★★★★★</span>'
-            f'<span>{data.get("count")} ביקורות ב-Google</span></a>')
-
-
 def write_home():
     shot=image('/assets/showreel-poster-1280.webp','שואוריל B.Y Group: אירועים, כנסים, ביתנים ותוכן',False,srcset='/assets/showreel-poster-660.webp 660w, /assets/showreel-poster-1280.webp 1280w',sizes='100vw')
     he_projects=sum(1 for p in PROJECT_DATA.values() if p['lang']=='he')
@@ -719,7 +668,7 @@ def write_home():
 <div class="hero-media"><div class="hero-glow" aria-hidden="true"></div><div class="hero-video" data-video-background="v5xcp3cIclc" aria-hidden="true"></div></div>
 <div class="wrap hero-content"><h1><bdi>B.Y</bdi> הפקות ותוכן</h1><p class="hero-tagline">חברת הפקה שהיא שותפה לדרך</p>
 <p class="hero-intro">{INTRO}</p>
-<div class="actions"><a class="button" href="#contact">דברו איתנו</a>{contact_link('להצעת מחיר','hero','hero-anchor')}</div>{hero_trust()}</div>
+<div class="actions"><a class="button" href="#contact">דברו איתנו</a>{contact_link('להצעת מחיר','hero','hero-anchor')}</div></div>
 <span class="scroll-cue" aria-hidden="true"></span>
 </section><section class="stats kpi" aria-label="B.Y Group במספרים"><ul class="wrap">{stat_html}</ul></section>'''
     productions=pillar_band('productions','PRODUCTIONS','הפקות','אירועי חברה, השקות, כנסים ונופשי עובדים. צוות ההפקה מפתח את הקונספט, בונה את התוכנית ומלווה את האירוע עד הביצוע בשטח.','הפקות',
@@ -728,7 +677,7 @@ def write_home():
         [('הפקות וידאו 3D','הפקות-וידאו-3d'),('מופעים ואירועי קונספט','מופעים-ואירועי-קונספט'),('מיצגי במה ומולטימדיה','מיצגי-במה-ומולטימדיה'),('סרטוני תדמית','סרטוני-תדמית-ומוצר'),('סרטוני מוצר','הפקת-סרטוני-מוצר'),('סרטוני Ai לחברות','ai-video'),('סרטונים לאירוע חברה','סרטונים-לאירוע-חברה'),('פרסומות וקליפים','פרסומות-וקליפים'),('תוכן וטכנולוגיה','תוכן-וטכנולוגיה')],'dark',3)
     exhibitions=pillar_band('exhibitions','EXHIBITIONS','תערוכות ומרכזי מבקרים','עיצוב והקמת ביתנים, מתקני תצוגה וחללי מותג בארץ ובחו״ל. מהבריף וההדמיה ועד להתקנה.','ביתנים-ותערוכות',
         [('ביתנים לתערוכות','ביתנים-ותערוכות'),('חדש! Smart LED','/smart-led/'),('עיצוב חללים מסחריים, חנויות ופופ-אפים','חללים-מסחריים-חנויות-ופופ-אפים'),('מתקני תצוגה','מתקני-תצוגה'),('מיתוג חלל פנים/חוץ','מיתוג-חלל-פנים-חוץ'),('לוגיסטיקה והפקה טכנית','לוגיסטיקה-והפקה-טכנית')],'light',3,feature=True)
-    about=f'''<section class="home-about"><div class="wrap"><div><span class="pband-en" lang="en" dir="ltr">Pleasure to meet you, we are B.Y Productions</span><h2>נעים להכיר,<br>אנחנו B.Y</h2><p>מאז 1998 אנחנו מפיקים אירועים וכנסים, יוצרים תוכן ווידאו ומעצבים ביתנים וחללים לחברות ולארגונים. צוותי ההפקה, הקריאייטיב והסטודיו עובדים יחד כדי לפתח רעיון שמתאים למותג ולהוציא אותו לפועל.</p>{link('עוד על B.Y',ABOUT,'textlink')}</div>{image('https://www.by-p.com/wp-content/uploads/2026/11/TECHטראש-106-of-150-scaled.jpg','אירוע הלייב של טראשטק בהאנגר 11 בהפקת B.Y')}</div></section>'''
+    about=f'''<section class="home-about"><div class="wrap"><div><span class="pband-en" lang="en" dir="ltr">ABOUT B.Y</span><h2>נעים להכיר,<br>אנחנו B.Y</h2><p>מאז 1998 אנחנו מפיקים אירועים וכנסים, יוצרים תוכן ווידאו ומעצבים ביתנים וחללים לחברות ולארגונים. צוותי ההפקה, הקריאייטיב והסטודיו עובדים יחד כדי לפתח רעיון שמתאים למותג ולהוציא אותו לפועל.</p>{link('עוד על B.Y',ABOUT,'textlink')}</div>{image('https://www.by-p.com/wp-content/uploads/2026/11/TECHטראש-106-of-150-scaled.jpg','אירוע הלייב של טראשטק בהאנגר 11 בהפקת B.Y')}</div></section>'''
     media=json.loads(Path('homepage-media.json').read_text())
     named=[i['alt'] for i in media['logos'] if i['alt']]
     def logo_row(items, hidden=False):
@@ -757,7 +706,7 @@ def write_home():
     home_faq={'@type':'FAQPage','@id':BASE+'/#faq','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in qa]}
     webpage={'@type':'WebPage','@id':BASE+'/#webpage','url':BASE+'/','name':'B.Y הפקות ותוכן | הפקת אירועי חברה, כנסים, ביתנים ותוכן','inLanguage':'he','isPartOf':{'@id':BASE+'/#website'},'about':{'@id':BASE+'/#organization'},'primaryImageOfPage':BASE+'/assets/showreel-poster-1280.webp'}
     clientlist={'@type':'ItemList','name':'בין לקוחותינו','itemListElement':[{'@type':'ListItem','position':i+1,'name':n} for i,n in enumerate(named)]}
-    shell('/','הפקת אירועי חברה, כנסים, ביתנים ותוכן',INTRO,hero+productions+content+exhibitions+showcase_section()+about+process_section()+clients+instagram+reviews+facts,[webpage,home_faq,clientlist],
+    shell('/','הפקת אירועי חברה, כנסים, ביתנים ותוכן',INTRO,hero+productions+content+exhibitions+about+clients+instagram+reviews+facts,[webpage,home_faq,clientlist],
           preload='<link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com">')
 
 
