@@ -243,7 +243,7 @@ def contact_controls():
 <a class="quote-tab" href="{form_link()}" data-lead data-channel="form_open" data-placement="side_tab" aria-haspopup="dialog"><span>דברו איתנו</span></a>
 <aside class="contact-float" aria-label="אפשרויות יצירת קשר"><a href="tel:{TEL}" class="float-phone" data-channel="phone" data-placement="floating" aria-label="חיוג ל-B.Y Group {PHONE_LABEL}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a><a href="https://wa.me/972524545414" class="float-wa2" data-channel="whatsapp" data-placement="floating" aria-label="שליחת הודעת וואטסאפ ל-B.Y Group"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.4 11.4 0 0 1-4.4-3.9c-.3-.4-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg></a><a class="float-lead" href="{form_link()}" data-lead data-channel="form_open" data-placement="floating" aria-haspopup="dialog"><span class="fl-label">לקבלת הצעת מחיר</span><span class="fl-arrow" aria-hidden="true">←</span></a></aside>
 <dialog class="lead-dialog lead2" id="lead-dialog" aria-labelledby="lead-title"><div class="lead2-shell" dir="rtl">
-<aside class="lead2-side"><img src="https://www.by-p.com/wp-content/uploads/2024/01/Tomer-Foltyn-2022_11_29-Mobileye-IPO-0825-scaled.jpg" alt="" loading="lazy" decoding="async"><div class="lead2-side-in"><span class="lead2-logo">{image("/assets/logo.webp","B.Y Group")}</span><p class="lead2-quote">חברת הפקה שהיא שותפה לדרך</p>
+<aside class="lead2-side"><img src="https://www.by-p.com/wp-content/uploads/2024/01/Tomer-Foltyn-2022_11_29-Mobileye-IPO-0825-scaled.jpg" alt="" loading="lazy" decoding="async"><div class="lead2-side-in"><span class="lead2-logo">{logo_img()}</span><p class="lead2-quote">חברת הפקה שהיא שותפה לדרך</p>
 <ul class="lead2-points"><li>מאז 1998</li><li>הפקה, תוכן ותערוכות</li><li>בארץ ובחו״ל</li></ul>
 <div class="lead2-alt"><span>מעדיפים לדבר?</span><a href="tel:{TEL}" dir="ltr" data-channel="phone" data-placement="popup">{PHONE_LABEL}</a>{whatsapp_link('popup','lead2-wa','וואטסאפ')}</div></div></aside>
 <div class="lead2-main"><form method="dialog" class="lead2-close"><button class="icon-close" type="submit" aria-label="סגירת חלון הפנייה"><span aria-hidden="true">×</span></button></form>
@@ -276,7 +276,7 @@ def drawer(path):
     social = ''.join(f'<a href="{href(u)}" aria-label="{n}" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg></a>' for n, u, d in SOCIAL)
     return (
         '<dialog class="drawer dw" id="navigation" aria-labelledby="drawer-heading" dir="rtl"><div class="dw-shell">'
-        f'<div class="dw-top"><a class="dw-logo" href="/">{image("/assets/logo.webp", "B.Y Group – עמוד הבית")}</a>'
+        f'<div class="dw-top"><a class="dw-logo" href="/">{logo_img('B.Y Group – עמוד הבית')}</a>'
         '<p id="drawer-heading" class="dw-title">תפריט</p>'
         '<form method="dialog"><button class="dw-close" type="submit" aria-label="סגירת התפריט"><span aria-hidden="true"></span></button></form></div>'
         '<div class="dw-body"><nav class="dw-nav" aria-label="תפריט ראשי"><p class="dw-eyebrow" lang="en" dir="ltr">OUR DEPARTMENTS</p>'
@@ -297,11 +297,16 @@ LIVE_META = json.loads(Path('live-meta.json').read_text(encoding='utf-8'))
 LIVE_ROBOTS = json.loads(Path('live-robots.json').read_text(encoding='utf-8'))
 
 
+def logo_img(alt='B.Y Group', priority=False):
+    """The B.Y mark as a vector (sharp at any size); same artwork as the favicon."""
+    return f'<img src="/assets/logo.svg" alt="{e(alt)}" width="371" height="288" decoding="async"' + (' fetchpriority="high"' if priority else '') + '>'
+
+
 def shell(path,title,desc,body,schema=(),lang='he',seo_title='', index=True, social_image='', preload=''):
     PAGES.add(path)
     if path in LIVE_ROBOTS:
         index = 'noindex' not in LIVE_ROBOTS[path]
-    brand = image('/assets/logo.webp','B.Y Group',False)
+    brand = logo_img('B.Y Group', True)
     if index:
         INDEXABLE.add(path)
     robots = PREVIEW_ROBOTS if PREVIEW else LIVE_ROBOTS.get(path) or ('index,follow,max-image-preview:large' if index else 'noindex,follow')
@@ -424,7 +429,7 @@ def footer_html(with_form=True):
     cols = ''.join(f'<nav class="foot-col" aria-label="{e(h)}"><h4>{e(h)}</h4><ul>' + ''.join(f'<li><a href="{href(site_url(u))}">{e(t)}</a></li>' for t, u in links) + '</ul></nav>' for h, links in FOOTER_COLUMNS)
     social = ''.join(f'<a href="{href(u)}" aria-label="{n}" class="soc"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="{d}"/></svg></a>' for n, u, d in SOCIAL)
     return f'''<footer class="footer" id="contact"><div class="wrap">
-<div class="foot-top"><div class="foot-brand"><a class="brand" href="/" aria-label="B.Y Group, עמוד הבית">{image("/assets/logo.webp","B.Y Group")}</a><p>חברת הפקה שהיא שותפה לדרך</p><div class="foot-social">{social}</div></div>
+<div class="foot-top"><div class="foot-brand"><a class="brand" href="/" aria-label="B.Y Group, עמוד הבית">{logo_img()}</a><p>חברת הפקה שהיא שותפה לדרך</p><div class="foot-social">{social}</div></div>
 <section class="foot-contact{"" if with_form else " no-form"}" aria-labelledby="foot-contact-t"><h2 id="foot-contact-t">דברו איתנו</h2>{footer_form() if with_form else ""}
 <div class="foot-lines"><a href="tel:{TEL}" class="foot-phone" dir="ltr">{PHONE_LABEL}</a><a href="https://waze.com/ul?q=%D7%94%D7%9E%D7%92%D7%A9%D7%99%D7%9E%D7%99%D7%9D%2020%20%D7%A4%D7%AA%D7%97%20%D7%AA%D7%A7%D7%95%D7%95%D7%94" class="foot-addr"><address>המגשימים 20 פתח תקווה, ת.ד. 7631, מיקוד 4934829</address></a>{whatsapp_link('footer','foot-wa','וואטסאפ')}</div></section></div>
 <div class="foot-cols">{cols}</div>
@@ -509,7 +514,7 @@ def en_drawer(path):
     utility = ''.join(f'<a href="{href(site_url(u))}"' + (' aria-current="page"' if u == path else '') + f'>{e(t)}</a>' for t, u in [('Home', EN_HOME), ('About', EN_ABOUT), ('Blog', '/en/category/blog/'), ('Contact', EN_CONTACT)])
     social = ''.join(f'<a href="{href(u)}" aria-label="{n}" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg></a>' for n, u, d in SOCIAL)
     return ('<dialog class="drawer dw" id="navigation" aria-labelledby="drawer-heading" dir="ltr"><div class="dw-shell">'
-            f'<div class="dw-top"><a class="dw-logo" href="{EN_HOME}">{image("/assets/logo.webp", "B.Y Group – home")}</a><p id="drawer-heading" class="dw-title">Menu</p>'
+            f'<div class="dw-top"><a class="dw-logo" href="{EN_HOME}">{logo_img('B.Y Group – home')}</a><p id="drawer-heading" class="dw-title">Menu</p>'
             '<form method="dialog"><button class="dw-close" type="submit" aria-label="Close menu"><span aria-hidden="true"></span></button></form></div>'
             f'<div class="dw-body"><nav class="dw-nav" aria-label="Main menu"><p class="dw-eyebrow">OUR DEPARTMENTS</p><div class="dw-groups">{"".join(groups)}</div></nav>'
             '<aside class="dw-side"><div class="dw-contact"><p class="dw-eyebrow">LET&#39;S TALK</p>'
@@ -532,7 +537,7 @@ def en_footer_html(with_form=True):
 <label class="ff wide"><textarea name="form_fields[message]" rows="3" placeholder=" "></textarea><span>Message</span></label>
 <div class="ff-submit wide"><button class="button" type="submit">Send <span aria-hidden="true">→</span></button><p role="status" data-form-status></p></div></form>''' if with_form else ''
     return f'''<footer class="footer" id="contact" dir="ltr"><div class="wrap">
-<div class="foot-top"><div class="foot-brand"><a class="brand" href="{EN_HOME}" aria-label="B.Y Group, home">{image("/assets/logo.webp","B.Y Group")}</a><p>A production company that is a true partner</p><div class="foot-social">{social}</div></div>
+<div class="foot-top"><div class="foot-brand"><a class="brand" href="{EN_HOME}" aria-label="B.Y Group, home">{logo_img()}</a><p>A production company that is a true partner</p><div class="foot-social">{social}</div></div>
 <section class="foot-contact{"" if with_form else " no-form"}" aria-labelledby="foot-contact-t"><h2 id="foot-contact-t">Let's talk</h2>{form}
 <div class="foot-lines"><a href="tel:{TEL}" class="foot-phone">+972-3-9242682</a><a href="https://waze.com/ul?q=%D7%94%D7%9E%D7%92%D7%A9%D7%99%D7%9E%D7%99%D7%9D%2020%20%D7%A4%D7%AA%D7%97%20%D7%AA%D7%A7%D7%95%D7%95%D7%94" class="foot-addr"><address>20 HaMagshimim St., Petah Tikva, Israel · P.O.B. 7631, 4934829</address></a>{whatsapp_link('footer','foot-wa','WhatsApp')}</div></section></div>
 <div class="foot-cols">{cols}</div>
@@ -546,7 +551,7 @@ def en_contact_controls():
 <a class="quote-tab" href="{en_form_link()}" data-lead data-channel="form_open" data-placement="side_tab" aria-haspopup="dialog"><span>Let's talk</span></a>
 <aside class="contact-float" aria-label="Contact options"><a href="tel:{TEL}" class="float-phone" data-channel="phone" data-placement="floating" aria-label="Call B.Y Group">{phone_icon}</a><a href="https://wa.me/972524545414" class="float-wa2" data-channel="whatsapp" data-placement="floating" aria-label="Message B.Y Group on WhatsApp">{wa_icon}</a><a class="float-lead" href="{en_form_link()}" data-lead data-channel="form_open" data-placement="floating" aria-haspopup="dialog"><span class="fl-label">Get a quote</span><span class="fl-arrow" aria-hidden="true">→</span></a></aside>
 <dialog class="lead-dialog lead2" id="lead-dialog" aria-labelledby="lead-title"><div class="lead2-shell" dir="ltr">
-<aside class="lead2-side"><img src="https://www.by-p.com/wp-content/uploads/2024/01/Tomer-Foltyn-2022_11_29-Mobileye-IPO-0825-scaled.jpg" alt="" loading="lazy" decoding="async"><div class="lead2-side-in"><span class="lead2-logo">{image("/assets/logo.webp","B.Y Group")}</span><p class="lead2-quote">A production company that is a true partner</p>
+<aside class="lead2-side"><img src="https://www.by-p.com/wp-content/uploads/2024/01/Tomer-Foltyn-2022_11_29-Mobileye-IPO-0825-scaled.jpg" alt="" loading="lazy" decoding="async"><div class="lead2-side-in"><span class="lead2-logo">{logo_img()}</span><p class="lead2-quote">A production company that is a true partner</p>
 <ul class="lead2-points"><li>Since 1998</li><li>Productions, content & exhibitions</li><li>Israel & abroad</li></ul>
 <div class="lead2-alt"><span>Prefer to talk?</span><a href="tel:{TEL}" data-channel="phone" data-placement="popup">+972-3-9242682</a>{whatsapp_link('popup','lead2-wa','WhatsApp')}</div></div></aside>
 <div class="lead2-main"><form method="dialog" class="lead2-close"><button class="icon-close" type="submit" aria-label="Close"><span aria-hidden="true">×</span></button></form>
@@ -692,7 +697,7 @@ def write_home():
 <div class="hero-media"><div class="hero-glow" aria-hidden="true"></div><div class="hero-video" data-video-background="v5xcp3cIclc" aria-hidden="true"></div></div>
 <div class="wrap hero-content"><h1><bdi>B.Y</bdi> הפקות ותוכן</h1><p class="hero-tagline">חברת הפקה שהיא שותפה לדרך</p>
 <p class="hero-intro">{INTRO}</p>
-<div class="actions"><a class="button" href="#contact">דברו איתנו</a>{contact_link('להצעת מחיר','hero','hero-anchor')}</div></div>
+<div class="actions"><a class="button" href="#contact">דברו איתנו</a></div></div>
 <span class="scroll-cue" aria-hidden="true"></span>
 </section><section class="stats kpi" aria-label="B.Y Group במספרים"><ul class="wrap">{stat_html}</ul></section>'''
     productions=pillar_band('productions','PRODUCTIONS','הפקות','אירועי חברה, השקות, כנסים ונופשי עובדים. צוות ההפקה מפתח את הקונספט, בונה את התוכנית ומלווה את האירוע עד הביצוע בשטח.','הפקות',

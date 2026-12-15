@@ -2589,3 +2589,6 @@ main :is(.work-band, .pband.dark, .clients-band, .ig-band) .sectionhead .textlin
 main :is(.work-band, .pband.dark, .clients-band, .ig-band) .sectionhead .textlink::after { background: #fff; color: var(--black, #0b0c0e); }
 main :is(.work-band, .pband.dark, .clients-band, .ig-band) .sectionhead .textlink:hover { background: #fff; color: var(--black, #0b0c0e); }
 @media (max-width: 700px) { main .sectionhead .textlink { font-size: .9rem; padding: 6px 18px 6px 6px; } main .sectionhead .textlink::after { width: 30px; height: 30px; } }
+/* Header logo: vector mark, about 20% larger */
+.top .brand img { height: 41px !important; width: auto; }
+@media (max-width: 700px) { .top .brand img { height: 34px !important; } }
