@@ -2477,3 +2477,15 @@ html.reveal-ready [data-reveal].is-in { opacity: 1; transform: none; }
 /* Hero showreel: slightly larger crop keeps YouTube's start-up UI out of frame, so it can appear sooner */
 .hero-video iframe { transform: translate(-50%,-50%) scale(1.3); }
 .hero-video { transition: opacity .8s ease; }
+
+/* ===== Unified section backgrounds: one light tone, one dark tone =====
+   Sections use --base (light) or --ink (dark) only; --surface stays for cards, --stone for image placeholders. */
+:root { --ink: #0b0c0e; }
+.home-about, .press-band, .ct-map, .rel-band { background: var(--base) !important; }
+.post-hero { background: var(--base) !important; }
+.hero, .footer, .about-hero, .cat-hero, .blog-hero, .ct-hero, .legal-hero, .ab-motto, .blog-cta, .work-band, .clients-band, .ig-band, .pband.dark { background-color: var(--ink); }
+.hero { background: var(--ink) !important; }
+.footer { background: var(--ink) !important; }
+/* two neighbouring light sections are now separated by a hairline, not by a near-identical shade */
+.pband.light + .home-about, .ct-steps + .ct-map, .section + .rel-band, .ab-story + .press-band, .section + .section { border-top: 1px solid var(--line); }
+.home-about { border-block: 0; border-top: 1px solid var(--line); }
