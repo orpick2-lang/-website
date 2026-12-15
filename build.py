@@ -80,6 +80,7 @@ CATEGORY_COVERS = {
     '/project_type/אירועי-חברה/': 'https://www.by-p.com/wp-content/uploads/2024/05/פוסט-אירוע-מופע-scaled.jpg',
     '/project_type/חללים-מסחריים-חנויות-ופופ-אפים/': 'https://www.by-p.com/wp-content/uploads/2026/01/IMG-20251029-WA0049.jpg',
     '/project_type/מיצגי-במה-ומולטימדיה/': 'https://www.by-p.com/wp-content/uploads/2024/11/Foltyn-2024_11_09-Zohar-Revivo-102-1-scaled.jpg',
+    '/project_type/מופעים-ואירועי-קונספט/': 'https://www.by-p.com/wp-content/uploads/2024/01/סייברארק-הזמר-במסכה.jpg',
 }
 for _path, _cover in CATEGORY_COVERS.items():
     if _path in CATEGORIES:
