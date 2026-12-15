@@ -593,6 +593,11 @@ def category_picture(path, fallback=''):
     return CATEGORY_COVER.get(path) or cat['og_image'] or next((p['image'] for p in cat['projects'] if p['image']), '') or fallback
 
 
+PC_EN = {'אירועי חברה':'CORPORATE EVENTS','אירועי השקה':'LAUNCH EVENTS','כנסים וירטואליים ואירועים משודרים':'VIRTUAL & HYBRID','כנסים מקצועיים וממשלתיים':'CONFERENCES','כנסים רפואיים':'MEDICAL CONFERENCES','נופש בארץ ובחו״ל':'COMPANY RETREATS',
+    'הפקות וידאו 3D':'3D VIDEO','מופעים ואירועי קונספט':'SHOWS & CONCEPTS','מיצגי במה ומולטימדיה':'STAGE & MULTIMEDIA','סרטוני תדמית':'BRAND FILMS','סרטוני מוצר':'PRODUCT FILMS','סרטוני Ai לחברות':'AI VIDEO','סרטונים לאירוע חברה':'EVENT VIDEOS','פרסומות וקליפים':'COMMERCIALS & CLIPS','תוכן וטכנולוגיה':'CONTENT & TECH',
+    'ביתנים לתערוכות':'EXHIBITION BOOTHS','חדש! Smart LED':'SMART LED','עיצוב חללים מסחריים, חנויות ופופ-אפים':'RETAIL & POP-UPS','מתקני תצוגה':'DISPLAY UNITS','מיתוג חלל פנים/חוץ':'SPACE BRANDING','לוגיסטיקה והפקה טכנית':'TECHNICAL PRODUCTION'}
+
+
 def pillar_band(anchor, english, title, desc, parent, items, tone, cols, feature=False):
     cards = []
     for index, (label, slug) in enumerate(items):
@@ -608,7 +613,7 @@ def pillar_band(anchor, english, title, desc, parent, items, tone, cols, feature
         extra = f'<span class="pc-cta">לכל הביתנים לתערוכות</span>' if lead else ''
         media = image(pic, label, not lead) if pic else f'<span class="pc-type" aria-hidden="true"><span lang="en" dir="ltr">{NO_IMAGE.get(path, "B.Y GROUP")}</span></span>'
         cards.append(f'<a class="pc{" pc-feature" if lead else ""}{"" if pic else " pc-noimg"}" href="{href(path)}"><span class="pc-media">{media}</span>'
-                     f'<span class="pc-body"><h3>{e(label)}</h3>{count}{extra}<span class="pc-arrow" aria-hidden="true">←</span></span></a>')
+                     f'<span class="pc-body">' + (f'<span class="pc-en" lang="en" dir="ltr">{PC_EN[label]}</span>' if label in PC_EN else '') + f'<h3>{e(label)}</h3>{count}{extra}<span class="pc-arrow" aria-hidden="true">←</span></span></a>')
     return (f'<section class="pband {tone}" id="{anchor}" aria-labelledby="{anchor}-t"><div class="wrap">'
             f'<header class="pband-head"><div><span class="pband-en" lang="en" dir="ltr">{english}</span>'
             f'<h2 id="{anchor}-t">{e(title)}</h2></div><div class="pband-side"><p>{e(desc)}</p>{link("לכל תחום " + title, category_path(parent), "textlink")}</div></header>'
