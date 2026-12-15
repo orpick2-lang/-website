@@ -325,7 +325,7 @@ def shell(path,title,desc,body,schema=(),lang='he',seo_title='', index=True, soc
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="{robots}">
 <link rel="canonical" href="{canonical(path)}">{hreflang}<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical(path)}"><meta property="og:site_name" content="B.Y Group"><meta property="og:image" content="{href(social_image)}">
-<meta property="og:type" content="website"><meta property="og:locale" content="{'he_IL' if lang=='he' else 'en_US'}"><meta property="og:image:alt" content="{e(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c0e">
+<meta property="og:type" content="website"><meta property="og:locale" content="{'he_IL' if lang=='he' else 'en_US'}"><meta property="og:image:alt" content="{e(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c0e"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>{preload}
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_VERSION}"><script defer src="/assets/site.js?v={ASSET_VERSION}"></script>
 <script type="application/ld+json">{json.dumps(structured,ensure_ascii=False).replace('<', chr(92)+'u003c')}</script>
