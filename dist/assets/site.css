@@ -2578,3 +2578,14 @@ html.reveal-ready [data-reveal].is-in { opacity: 1; transform: none; }
 .subcats-v2 .subcats-head { flex-direction: column !important; align-items: flex-start !important; justify-content: flex-start !important; }
 .subcats-v2 .subcats-head .pband-en { order: -1 !important; }
 @media (max-width: 700px) { .sc2-grid, .sc2-grid.count-3 { scroll-padding-inline: var(--gutter, 20px); } }
+
+/* ===== Section-heading links sitewide ("לבלוג", "לכל המאמרים", category links): same refined button as the homepage ===== */
+main .sectionhead .textlink { display: inline-flex; align-items: center; gap: 14px; padding: 7px 22px 7px 7px; border: 1px solid #0b0c0e2e; border-radius: 999px; background: #ffffff80; color: var(--black, #0b0c0e); font-size: .95rem; font-weight: 500; line-height: 1; text-decoration: none; white-space: nowrap; transition: background .35s cubic-bezier(.2,.7,.2,1), color .35s, border-color .35s, box-shadow .35s; }
+main .sectionhead .textlink::after { content: "←"; order: 2; display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--black, #0b0c0e); color: #fff; font-size: 15px; transition: transform .35s cubic-bezier(.2,.7,.2,1), background .35s, color .35s; }
+main .sectionhead .textlink:hover { background: var(--black, #0b0c0e); color: #fff; border-color: var(--black, #0b0c0e); box-shadow: 0 16px 30px -18px #0b0c0e80; }
+main .sectionhead .textlink:hover::after { background: #fff; color: var(--black, #0b0c0e); transform: translateX(-3px); }
+main .sectionhead .textlink:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+main :is(.work-band, .pband.dark, .clients-band, .ig-band) .sectionhead .textlink { border-color: #ffffff3d; background: #ffffff0f; color: #fff; }
+main :is(.work-band, .pband.dark, .clients-band, .ig-band) .sectionhead .textlink::after { background: #fff; color: var(--black, #0b0c0e); }
+main :is(.work-band, .pband.dark, .clients-band, .ig-band) .sectionhead .textlink:hover { background: #fff; color: var(--black, #0b0c0e); }
+@media (max-width: 700px) { main .sectionhead .textlink { font-size: .9rem; padding: 6px 18px 6px 6px; } main .sectionhead .textlink::after { width: 30px; height: 30px; } }

@@ -769,10 +769,7 @@ def write_services():
     for key,(label,_,title,desc,intro,sections,projects,guides) in SERVICES.items():
         path=service_path(key)
         parent={'medical':'conferences','video':'studio','ai':'studio','concept':'events'}.get(key)
-        rows=[(SERVICES[parent][0],service_path(parent))] if parent else []
-        if not rows:
-            owner=next(((g_label,category_path(g_slug)) for g_label,g_slug,g_children in GROUPS if any(category_path(c)==path for _,c in g_children)),None)
-            if owner: rows=[owner]
+        rows=[]   # every sub-category sits directly under the home page in the breadcrumbs
         menu_label=next((c_label for _,_,g_children in GROUPS for c_label,c in g_children if category_path(c)==path),label)
         crumb,schema=breadcrumbs([*rows,(menu_label,path)])
         cover=CATEGORY_COVERS.get(path)
@@ -1946,7 +1943,7 @@ def write_taxonomies():
         else:
             intro = '<p>דוגמאות לביתן המבוסס על מערכת מודולרית, שאפשר להתאים לשטח, למיתוג ולצרכי התצוגה בכל תערוכה.</p>'
         parent, relatives=positions.get(slug,(slug,[]))
-        rows=[(category_title(parent),category_path(parent))] if slug in positions and parent!=slug else []
+        rows=[]   # sub-categories are first-level in the breadcrumbs
         crumb, schema = breadcrumbs([*rows,(label,path)])
         items=cat['projects']
         summary=plain(original).split('. ')[0].strip() if original else ''
@@ -1974,7 +1971,7 @@ def write_taxonomies():
             crumb, schema = breadcrumbs([*rows,(label,path)])
         else:
             en_parent=next(((g_label,g_parent) for g_label,g_parent,g_children in EN_GROUPS if any(u==path for _,u in g_children)),None)
-            crumb, schema = breadcrumbs(([en_parent] if en_parent else [])+[(en_label(path) if path in [u for g in EN_GROUPS for _,u in g[2]]+[g[1] for g in EN_GROUPS] else label,path)],'en')
+            crumb, schema = breadcrumbs([(en_label(path) if path in [u for g in EN_GROUPS for _,u in g[2]]+[g[1] for g in EN_GROUPS] else label,path)],'en')
         data,lead,original_body,faq=original_category(path)
         group_service={'/project_type/ביתנים-וחללים-מסחריים/':'spaces','/project_type/הפקות/':'events'}.get(path) if lang=='he' else None
         guides_html=''
