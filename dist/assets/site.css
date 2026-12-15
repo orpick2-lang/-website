@@ -2443,3 +2443,5 @@ body.is-home .pband-side .textlink { margin-top: 6px; }
   .team-v2 .team-grid figcaption strong { font-size: .95rem; }
   .team-v2 .team-grid figcaption span { font-size: .8rem; }
 }
+/* team photos always in full color */
+.team-v2 .team-grid img, .team-v2 .team-grid figure:hover img { filter: none !important; }
