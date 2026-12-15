@@ -174,6 +174,8 @@ def related_areas(pairs, hebrew=True):
     """Related categories as image tiles: each with the category's own cover image."""
     tiles = []
     for label, address in pairs:
+        if address == '/project_type/חללים-מסחריים-חנויות-ופופ-אפים/':
+            label = 'חנויות ופופ-אפים'
         pic = CATEGORY_COVER.get(address, '')
         img = f'<img src="{href(pic)}" alt="" loading="lazy" decoding="async">' if pic else ''
         if not pic:
