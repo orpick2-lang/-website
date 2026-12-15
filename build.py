@@ -1222,6 +1222,50 @@ def video_facade(vid, title, hebrew=True):
             f'<figcaption><span class="yt-badge">VIDEO</span>{e(clean)}</figcaption></figure>'), clean
 
 
+# In-text links in blog posts that are irrelevant to the surrounding content: removed (text kept)
+POST_LINK_REMOVE = {
+    '/company-vacation-production/': ['אירועי שטח במדבר'],
+    '/exhibition-booth-design-and-production/': ['סרטוני תדמית', 'המגשימים 20'],
+    '/איך-מפיקים-אירוע-חברה-מוצלח/': ['חוויית מותג', 'מנחה כנסים מקצועי'],
+    '/תוכן-לאירועים/': ['הרצאות'],
+    '/מציאות-מדומה-לאירועים/': ['פרסומות בלתי נשכחות'],
+}
+# Links whose text and target did not match: pointed to the page the text actually talks about
+POST_LINK_RETARGET = {
+    ('/event-branding/', 'פרויקט השקת המותג של Swish'): '/projects/אירוע-השקה-למותג-swish/',
+    ('/conference-production/', 'הפקת כנסים לחברות הייטק'): '/הפקת-אירועים-לחברות-הייטק/',
+    ('/פופאפ/', 'ביצירת קונספט, עיצוב והקמה של חנויות'): '/project_type/חללים-מסחריים-חנויות-ופופ-אפים/',
+    ('/פופ-אפ/', 'שימוש במתקני פופאפ'): '/project_type/מתקני-תצוגה/',
+}
+
+
+def clean_post_links(tree, post_path):
+    """Drop unnecessary in-text links: homepage links, dead old-site URLs, irrelevant targets and repeats of the same target."""
+    seen = set()
+    links = tree.xpath('.//a[@href][ancestor::p or ancestor::li or ancestor::td or ancestor::h2 or ancestor::h3 or ancestor::h4]')
+    # links with visible text win over empty (image-only) duplicates
+    links.sort(key=lambda a: 0 if ' '.join(a.text_content().split()) else 1)
+    keep_order = {id(a): i for i, a in enumerate(tree.xpath('.//a[@href]'))}
+    links.sort(key=lambda a: (0 if ' '.join(a.text_content().split()) else 1, keep_order.get(id(a), 0)))
+    for a in links:
+        text = ' '.join(a.text_content().split())
+        target = unquote(a.get('href')).replace('https://www.by-p.com', '').replace('http://www.by-p.com', '')
+        if target.startswith('#') or target.startswith(('tel:', 'mailto:')):
+            continue
+        for (post, prefix), new in POST_LINK_RETARGET.items():
+            if post == post_path and text.startswith(prefix):
+                a.set('href', 'https://www.by-p.com' + new); target = new
+        local = target.split('#')[0].split('?')[0]
+        drop = (local == '/'
+                or any(text.startswith(t) for t in POST_LINK_REMOVE.get(post_path, []))
+                or (local.startswith('/') and local not in LOCAL and local not in ALTERNATES and not local.startswith('/wp-content/'))
+                or (local.startswith('/') and local in seen))
+        if drop:
+            a.drop_tag()
+        elif local.startswith('/'):
+            seen.add(local)
+
+
 def article_layout(post, service_key):
     """Clean the WordPress body and build an editorial reading layout with TOC, videos, project cards and FAQ."""
     hebrew = post['lang'] == 'he'
@@ -1239,6 +1283,7 @@ def article_layout(post, service_key):
     for box in tree.xpath('//*[@id="ez-toc-container"] | //*[contains(@class,"ez-toc-v2_0")]'):
         if box.getparent() is not None:
             box.drop_tree()
+    clean_post_links(tree, post['path'])
     for grid in tree.xpath('//*[contains(@data-widget_type,"post_grid")]'):
         cards = []
         for item in grid.find_class('ue_post_grid_item'):
