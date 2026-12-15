@@ -1070,9 +1070,11 @@ def write_projects():
         category=project_category(project)
         live=CRUMBS.get(path)
         if live:
-            trail=[(name,(p if p in LOCAL else BASE+quote(p,safe='/'))) for name,p in live['trail']]
+            # the generic projects archive is not part of the hierarchy: leave it out of the breadcrumbs
+            kept=[(name,p) for name,p in live['trail'] if name.strip() not in ('פרויקטים','פרוייקטים','Projects') and p.rstrip('/') not in ('/projects','/en/projects')]
+            trail=[(name,(p if p in LOCAL else BASE+quote(p,safe='/'))) for name,p in kept]
             cr,sc=breadcrumbs(trail+[(pretty(live['label']) or title,path)],lang=language)
-            last=live['trail'][-1][1] if live['trail'] else ''
+            last=kept[-1][1] if kept else ''
             if last in CATEGORIES: category=CATEGORIES[last]
         else:
             cr,sc=breadcrumbs(([(category['name'],category['path'])] if category else [])+[(title,path)],lang=language)
