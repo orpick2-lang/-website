@@ -249,18 +249,62 @@ if (topBar?.classList.contains('over-hero')) {
   window.addEventListener('scroll', setTop, { passive: true });
   setTop();
 }
+// Reveal on scroll v2 — progressive enhancement, SEO-safe:
+// content is fully visible without JS; above-the-fold content is never hidden (no LCP delay);
+// only opacity/transform animate (no layout shift); disabled for reduced motion and in print.
 if ('IntersectionObserver' in window && !motionPreference.matches) {
-  const targets = document.querySelectorAll('.sectionhead, .pband-head, .pc, .service, .tile, .home-category, .home-about .wrap > *, .answer-grid > *, .stats li, .detail-card, .faq-list, .hc-info, .hc-form');
-  for (const node of targets) node.setAttribute('data-reveal', '');
+  const HEADS = '.sectionhead, .pband-head, .rel-head, .team-head, .faq-head, .ig2-head, .press-head, .ba-head, .subcats-head, .ab-motto, .blog-cta, .post-service, .post-author, .ct-map-card, .work-band > .wrap > header';
+  const CARDS = '.pc, .tile, .rel-tile, .svc-card, .bcard, .review, .team-grid > li, .stats li, .faq-list > *, .ct-steps > *, .press-row > *, .post-project, .post-video, .bf-grid > *, .home-about .wrap > *, .answer-grid > *, .detail-card, .hc-info, .hc-form, .job, .ab-story-text, .story-film';
+  const skip = (node) => node.closest('.hero, .cat-hero, .post-hero, .blog-hero, .about-hero, .case-hero, .ct-hero, .legal-hero, [data-top], .drawer, .mq-wrap, form');
+  const scroller = (node) => { const parent = node.parentElement; if (!parent) return null; const ox = getComputedStyle(parent).overflowX; return ox === 'auto' || ox === 'scroll' ? parent : null; };
+  const targets = new Map();
+  for (const node of document.querySelectorAll(HEADS)) if (!skip(node)) targets.set(node, 'head');
+  for (const node of document.querySelectorAll(CARDS)) {
+    if (skip(node)) continue;
+    const rail = scroller(node);                     // items inside a horizontal rail reveal as one block
+    targets.set(rail || node, node.matches('.story-film, .home-about .wrap > figure, .post-video') ? 'media' : 'card');
+  }
+  const fold = window.innerHeight;
+  const pending = [];
+  for (const [node, kind] of targets) {
+    const top = node.getBoundingClientRect().top;
+    if (top < fold * 0.92) continue;                 // already on screen at load: leave untouched
+    node.setAttribute('data-reveal', kind);
+    pending.push(node);
+  }
   document.documentElement.classList.add('reveal-ready');
+  const settle = (node) => { node.removeAttribute('data-reveal'); node.style.removeProperty('--rd'); };
+  const reveal = (nodes) => {
+    nodes.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    nodes.forEach((node, index) => {
+      if (node.classList.contains('is-in')) return;
+      seen.unobserve(node);
+      node.style.setProperty('--rd', `${Math.min(index, 6) * 80}ms`);
+      requestAnimationFrame(() => node.classList.add('is-in'));
+      // hand the element back to its own styles (hover effects etc.) once the entrance is done
+      const done = () => settle(node);
+      node.addEventListener('transitionend', (event) => { if (event.target === node && event.propertyName === 'opacity') done(); }, { once: false });
+      setTimeout(done, 1800 + Math.min(index, 6) * 80);
+    });
+  };
   const seen = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('is-in');
-      seen.unobserve(entry.target);
-    }
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  for (const node of targets) seen.observe(node);
+    reveal(entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target));
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+  for (const node of pending) seen.observe(node);
+  // Safety net: on scroll, reveal anything that is on screen or already scrolled past,
+  // so no content can stay hidden even where the observer does not report (grids, rails, late layout).
+  let ticking = false;
+  const sweep = () => {
+    ticking = false;
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+    const limit = window.innerHeight * (atBottom ? 1 : 0.94);
+    const due = pending.filter((node) => node.hasAttribute('data-reveal') && !node.classList.contains('is-in') && node.getClientRects().length && node.getBoundingClientRect().top < limit);
+    if (due.length) reveal(due);
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } }, { passive: true });
+  window.addEventListener('load', sweep);
+  document.addEventListener('click', () => setTimeout(sweep, 60));   // content shown by "load more", tabs, filters
+  window.addEventListener('beforeprint', () => pending.forEach(settle));
 }
 
 // Counter: count up the numeric stats once they enter the viewport
