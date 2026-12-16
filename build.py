@@ -866,7 +866,7 @@ def write_services():
         related_services=related
         related_posts=section('מדריכים לתכנון',guide_tiles(guides),link('לבלוג',BLOG,'textlink'),anchor='category-guides')
         gallery=category_gallery(path,projects_heading(path),projects)
-        body=top+category_navigation(bool(gallery),bool(guides),has_details=bool(c),has_faq=bool(faq))+subcategory_strip(path)+gallery+c+category_faq(faq,path)+related_posts+related_services+close()
+        body=top+category_navigation(bool(gallery),bool(guides),has_details=bool(c),has_faq=bool(faq))+('' if path in SUBCATS_AFTER else subcategory_strip(path))+gallery+(subcategory_strip(path) if path in SUBCATS_AFTER else '')+c+category_faq(faq,path)+related_posts+related_services+close()
         service={'@type':'Service','@id':canonical(path)+'#service','name':title,'serviceType':label,'description':intro,'url':canonical(path),'provider':{'@id':BASE+'/#organization'},'areaServed':ORGANIZATION['areaServed'],'image':BASE+'/assets/'+projects[0]+'.webp'}
         shell(path,title,desc,body,[schema,service,faq_schema(faq,path)],social_image=cover or '/assets/'+projects[0]+'.webp')
 
@@ -964,23 +964,30 @@ SVC_EN = {'אירועי חברה': 'CORPORATE EVENTS', 'כנסים ממשלתי�
           'נופש/אינסנטיב בארץ ובחו"ל': 'RETREATS & INCENTIVES', 'אירועי השקה': 'LAUNCH EVENTS'}
 
 
+def svc2_band(label, items, more=''):
+    n = len(items)
+    wide = 2 if n >= 5 and (n - 2) % 3 == 0 else 0
+    cards = []
+    for i, (title, address, desc, pic, en) in enumerate(items):
+        media = (f'<img src="{href(pic)}" alt="" loading="lazy" decoding="async">' if pic else '<i aria-hidden="true"></i>')
+        cards.append(f'<li class="svc2-item{" is-wide" if i < wide else ""}"><a class="svc2" href="{href(address)}"><span class="svc2-media">{media}</span>'
+                     f'<span class="svc2-body"><span class="svc2-meta"><span class="svc2-n">{i + 1:02d}</span>' + (f'<span class="svc2-en" lang="en" dir="ltr">{e(en)}</span>' if en else '') + '</span>'
+                     f'<h3>{e(title)}</h3>' + (f'<p>{e(desc)}</p>' if desc else '') + '<span class="svc2-go" aria-hidden="true">←</span></span></a></li>')
+    return (f'<section class="subcats svc-cards-band svc2-band" aria-labelledby="subcats-t"><div class="wrap"><div class="subcats-head svc2-head"><span class="pband-en" lang="en" dir="ltr">OUR SERVICES</span>'
+            f'<h2 id="subcats-t">התחומים שלנו ב{e(label)}</h2></div><ul class="svc2-grid count-{n}" data-rail-scroll>{"".join(cards)}</ul>{more}</div></section>')
+
+
 def service_cards(path):
     found = group_parent(path)
     label = found[0] if found else ''
-    cards = []
-    for i, (title, slug, desc) in enumerate(SUBCAT_CARDS[path]):
+    items = []
+    for title, slug, desc in SUBCAT_CARDS[path]:
         address = category_path(slug)
-        pic = CATEGORY_COVER.get(address, '')
-        media = (f'<img src="{href(pic)}" alt="" loading="lazy" decoding="async">' if pic else '<i aria-hidden="true"></i>')
-        en = SVC_EN.get(title, '')
-        cards.append(f'<li class="svc2-item{" is-wide" if i < 2 else ""}"><a class="svc2" href="{href(address)}"><span class="svc2-media">{media}</span>'
-                     f'<span class="svc2-body"><span class="svc2-meta"><span class="svc2-n">{i + 1:02d}</span>' + (f'<span class="svc2-en" lang="en" dir="ltr">{en}</span>' if en else '') + '</span>'
-                     f'<h3>{e(title)}</h3><p>{e(desc)}</p><span class="svc2-go" aria-hidden="true">←</span></span></a></li>')
+        items.append((title, address, desc, CATEGORY_COVER.get(address, ''), SVC_EN.get(title, '')))
     listed = {category_path(slug) for _, slug, _ in SUBCAT_CARDS[path]}
     extra = [(c, category_path(slug)) for c, slug in (found[1] if found else []) if category_path(slug) not in listed]
     more = ('<div class="svc2-more"><span class="svc2-more-t">עוד בתחום</span>' + ''.join(f'<a href="{href(a)}"><span>{e(c)}</span><i aria-hidden="true"></i></a>' for c, a in extra) + '</div>') if extra else ''
-    return (f'<section class="subcats svc-cards-band svc2-band" aria-labelledby="subcats-t"><div class="wrap"><div class="subcats-head svc2-head"><span class="pband-en" lang="en" dir="ltr">OUR SERVICES</span>'
-            f'<h2 id="subcats-t">התחומים שלנו ב{e(label)}</h2></div><ul class="svc2-grid" data-rail-scroll>{"".join(cards)}</ul>{more}</div></section>')
+    return svc2_band(label, items, more)
 
 
 SC_EN = {'הפקות וידאו 3D': '3D VIDEO', 'סרטוני תדמית': 'BRAND FILMS', 'סרטוני מוצר': 'PRODUCT FILMS', 'סרטוני AI לחברות': 'AI VIDEO',
@@ -988,32 +995,46 @@ SC_EN = {'הפקות וידאו 3D': '3D VIDEO', 'סרטוני תדמית': 'BRA
          'Smart LED': 'SMART LED', 'חנויות ופופ-אפים': 'RETAIL & POP-UPS'}
 
 
-# pages where the sub-category cards band is not shown (by request)
-SUBCATS_HIDE = {'/project_type/ביתנים-ותערוכות/'}
+# main categories whose sub-category band sits below the projects instead of above them
+SUBCATS_AFTER = {'/project_type/ביתנים-ותערוכות/'}
+
+
+SUB_DESC = {
+    'הפקות וידאו 3D': 'הדמיות והנפשות תלת-ממד שמציגות מוצר, חלל או רעיון בצורה מרהיבה ומדויקת.',
+    'מופעים ואירועי קונספט': 'מופעים מקוריים ואירועים בנויים סביב רעיון אחד חזק, מהתסריט ועד הבמה.',
+    'מיצגי במה ומולטימדיה': 'מיצגים, מסכי LED ותוכן מולטימדיה שהופכים את הבמה לחוויה שזוכרים.',
+    'סרטוני תדמית': 'סרטים שמספרים את סיפור החברה, האנשים והערכים, ברמת הפקה גבוהה.',
+    'סרטוני מוצר': 'סרטונים שמציגים מוצר ויתרונותיו בצורה ברורה, מדויקת ומושכת.',
+    'סרטוני AI לחברות': 'תוכן וידאו בטכנולוגיות AI, במהירות ובגמישות, עם מראה מקצועי.',
+    'סרטונים לאירוע חברה': 'פתיחים, סרטוני ברכה ותוכן מותאם שמלווים את האירוע מהרגע הראשון.',
+    'פרסומות וקליפים': 'פרסומות וקליפים מקונספט ותסריט ועד צילום ועריכה סופית.',
+    'תוכן וטכנולוגיה': 'חוויות אינטראקטיביות ופתרונות טכנולוגיים שמחברים בין תוכן לקהל.',
+    'חנויות ופופ-אפים': 'עיצוב והקמה של חנויות ופופ-אפים, כולל בינוי, מולטימדיה ואישורים.',
+    'מיתוג חלל פנים/חוץ': 'מיתוג משרדים, קירות, חזיתות ומבנים שמכניס את המותג לכל פינה.',
+    'מתקני תצוגה': 'מתקני תצוגה ומעמדים בהתאמה אישית, לחנויות, לובאים ותערוכות.',
+    'ביתני לד': 'ביתנים עם מסכי LED ענקיים שמושכים את העין מכל קצה של אולם התערוכה.',
+    'ביתני לייטבוקס': 'ביתנים מוארים בהדפסת בד מתוחה, אלגנטיים, מהירים להקמה וחסכוניים.',
+    'ביתני בינוי': 'ביתנים בבנייה מלאה בעיצוב ייחודי, לנוכחות מרשימה בתערוכה.',
+    'ביתני טראס': 'ביתנים מבוססי טראס, גמישים ומודולריים לכל גודל ותצורה.',
+    'Smart LED': 'מערכת LED חכמה ומודולרית לביתנים ולחללים, עם תוכן משתנה בזמן אמת.',
+    'לוגיסטיקה והפקה טכנית': 'הובלה, הקמה, פירוק ומעטפת טכנית מלאה, בארץ ובחו״ל.',
+}
 
 
 def subcategory_strip(path):
-    if path in SUBCATS_HIDE:
-        return ''
-    """Main categories: their sub-categories as a visual strip right under the hero."""
+    """Main categories: their sub-categories as editorial image cards (same design in every main category)."""
     if path in SUBCAT_CARDS:
         return service_cards(path)
     found = group_parent(path)
     if not found:
         return ''
     label, children = found
-    cards = []
+    items = []
     for caption, slug in children:
         address = category_path(slug)
         pic = CATEGORY_COVER.get(address, '') or (POSTS['smart-led']['image'] if address == '/smart-led/' and 'smart-led' in POSTS else category_picture(address))
-        media = (f'<span class="sc2-media"><img src="{href(pic)}" alt="" loading="lazy" decoding="async"></span>' if pic
-                 else '<span class="sc2-media sc2-empty" aria-hidden="true"><i></i></span>')
-        en = SC_EN.get(caption) or PC_EN.get(caption, '')
-        en_html = f'<span class="sc2-en" lang="en" dir="ltr">{en}</span>' if en else ''
-        cards.append(f'<li><a class="sc2" href="{href(address)}">{media}<span class="sc2-body">{en_html}<span class="sc2-name">{e(caption)}</span>'
-                     f'<span class="sc2-go" aria-hidden="true">←</span></span></a></li>')
-    return (f'<section class="subcats subcats-v2" aria-labelledby="subcats-t"><div class="wrap"><div class="subcats-head"><span class="pband-en" lang="en" dir="ltr">OUR SERVICES</span>'
-            f'<h2 id="subcats-t">התחומים שלנו ב{e(label)}</h2></div><ul class="sc2-grid count-{len(cards)}" data-rail-scroll>{"".join(cards)}</ul></div></section>')
+        items.append((caption, address, SUB_DESC.get(caption, ''), pic, SC_EN.get(caption) or PC_EN.get(caption) or DNAV_SUB_EN.get(caption, '')))
+    return svc2_band(label, items)
 
 
 def other_departments(path):
@@ -2076,7 +2097,7 @@ def write_taxonomies():
         if path in SUBCAT_CARDS:
             detail_text=''
         details=section('על השירות' if lang=='he' else 'About the service',service_story(detail_text,lang),anchor='category-details') if detail_text else ''
-        body=top+category_navigation(bool(projects),bool(guides_html),lang=lang,has_details=bool(details),has_faq=bool(faq))+(subcategory_strip(path) if lang=='he' else '')+projects+details+category_faq(faq,path,lang)+guides_html
+        body=top+category_navigation(bool(projects),bool(guides_html),lang=lang,has_details=bool(details),has_faq=bool(faq))+(subcategory_strip(path) if lang=='he' and path not in SUBCATS_AFTER else '')+projects+(subcategory_strip(path) if lang=='he' and path in SUBCATS_AFTER else '')+details+category_faq(faq,path,lang)+guides_html
         service={'@type':'Service','@id':canonical(path)+'#service','name':name,'serviceType':label,'description':desc,'url':canonical(path),'provider':{'@id':BASE+'/#organization'},'areaServed':ORGANIZATION['areaServed']}
         shell(path,label,desc,body+related+end,[schema,service,faq_schema(faq,path)],lang=lang,seo_title=cat['seo_title'],index=(cat['live_index'] or lang=='en'),social_image=picture)
 
