@@ -1008,7 +1008,13 @@ SC_EN = {'הפקות וידאו 3D': '3D VIDEO', 'סרטוני תדמית': 'BRA
 BOOTHS_MAIN = ('עיצוב ביתנים לתערוכות', '/project_type/ביתנים-ותערוכות/')
 
 
+# single sub-categories nested under another category in the breadcrumbs
+CRUMB_PARENTS = {'/project_type/הפקת-מסיבות-ואירועי-פורים-לחברות/': ('אירועי חברה', '/project_type/אירועי-חברה/')}
+
+
 def crumb_parent(path):
+    if path in CRUMB_PARENTS:
+        return [CRUMB_PARENTS[path]]
     kids = next((g[2] for g in GROUPS if g[0] == 'ביתנים לתערוכות'), [])
     return [BOOTHS_MAIN] if any(category_path(c) == path for _, c in kids) and path != BOOTHS_MAIN[1] else []
 
