@@ -709,7 +709,7 @@ def reviews_section():
     reviews = [r for r in data.get('reviews', []) if r.get('text') and (r.get('rating') or 5) >= 4]
     if not reviews:
         return '', None
-    star = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.3 5.8.68-4.29 3.96 1.15 5.73L10 14.4l-5.13 2.87 1.15-5.73L1.73 7.58l5.8-.68z"/></svg>'
+    star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>'
     def stars(n, cls='rv-stars'):
         n = round(n or 0)
         return f'<span class="{cls}" role="img" aria-label="{n} מתוך 5 כוכבים">' + ''.join(('<i class="off">' if k >= n else '<i>') + star + '</i>' for k in range(5)) + '</span>'
