@@ -310,6 +310,20 @@ DNAV_ALL = {'הפקות': 'לכל תחום ההפקות', 'תוכן וקריאי
 CHEVRON = '<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 
+DNAV_INTRO = {
+    'הפקות': ('PRODUCTIONS', 'אירועי חברה, כנסים, השקות ונופשים, מהרעיון ועד הרגע שהאורות נדלקים.'),
+    'תוכן וקריאייטיב': ('CONTENT & CREATIVE', 'סרטונים, מיצגים ומופעים שמספרים את הסיפור של המותג שלכם.'),
+    'חללים מסחריים': ('COMMERCIAL SPACES', 'חנויות, פופ-אפים, מתקני תצוגה ומיתוג חללים שמושכים את העין.'),
+    'ביתנים לתערוכות': ('EXHIBITIONS', 'ביתנים בכל קנה מידה, טכנולוגיית LED והפקה טכנית מלאה.'),
+    'Productions': ('PRODUCTIONS', 'Company events, conferences, launches and retreats, from concept to the moment the lights go up.'),
+    'Video, Content & Creative': ('CONTENT & CREATIVE', 'Films, stage installations and shows that tell your brand story.'),
+    'Exhibitions & Visitor Centers': ('EXHIBITIONS', 'Pavilions, retail spaces, display platforms and full technical production.'),
+}
+DNAV_SUB_EN = {'מסיבות ואירועי פורים לחברות': 'PARTIES & PURIM', 'מיתוג חלל פנים/חוץ': 'SPACE BRANDING', 'מתקני תצוגה': 'DISPLAY UNITS',
+               'לוגיסטיקה והפקה טכנית': 'TECHNICAL PRODUCTION', 'סרטונים לאירוע חברה': 'EVENT VIDEOS', 'פרסומות וקליפים': 'COMMERCIALS & CLIPS',
+               'תוכן וטכנולוגיה': 'CONTENT & TECH', 'מופעים ואירועי קונספט': 'SHOWS & CONCEPTS', 'מיצגי במה ומולטימדיה': 'STAGE & MULTIMEDIA'}
+
+
 def desktop_nav(path, lang='he'):
     if not DESKTOP_NAV:
         return ''
@@ -319,13 +333,23 @@ def desktop_nav(path, lang='he'):
     items = []
     for n, (label, url, children) in enumerate(groups):
         current = path == url or any(path == u for _, u in children)
-        sub = ''.join(f'<li><a href="{href(u)}"' + (' aria-current="page"' if path == u else '') + f'><span>{e(t)}</span><i aria-hidden="true">{"←" if he else "→"}</i></a></li>' for t, u in children)
+        def sub_en(t):
+            if not he:
+                return ''
+            en = DNAV_SUB_EN.get(t) or SC_EN.get(t) or PC_EN.get(t, '')
+            return f'<small lang="en" dir="ltr">{e(en)}</small>' if en else ''
+        sub = ''.join(f'<li style="--i:{k}"><a href="{href(u)}"' + (' aria-current="page"' if path == u else '') + f'><span class="dnav-t"><span>{e(t)}</span>{sub_en(t)}</span><i aria-hidden="true"></i></a></li>' for k, (t, u) in enumerate(children))
         all_label = DNAV_ALL.get(label, 'לכל התחום') if he else f'All {label}'
+        eyebrow, blurb = DNAV_INTRO.get(label, ('', ''))
+        count = len(children)
+        intro = (f'<div class="dnav-intro"><span class="dnav-eyebrow" lang="en" dir="ltr">{e(eyebrow)}</span>'
+                 f'<p class="dnav-title">{e(label)}</p><p class="dnav-blurb">{e(blurb)}</p>'
+                 f'<a class="dnav-all" href="{href(url)}" aria-label="{e(all_label)}"><span>{"לכל התחום" if he else "View all"}</span><i aria-hidden="true"></i></a>'
+                 f'<span class="dnav-count" aria-hidden="true">{count:02d} {"תחומים" if he else "areas"}</span></div>')
         items.append(
             f'<li class="dnav-item has-sub{" is-current" if current else ""}"><a class="dnav-link" href="{href(url)}"' + (' aria-current="page"' if path == url else '') + f'>{e(label)}</a>'
             f'<button type="button" class="dnav-caret" aria-expanded="false" aria-controls="dnav-{n}" aria-label="{("תת-תפריט " if he else "Submenu: ") + e(label)}">{CHEVRON}</button>'
-            f'<div class="dnav-panel" id="dnav-{n}"><ul class="dnav-sub{" cols-2" if len(children) > 6 else ""}">{sub}</ul>'
-            f'<a class="dnav-all" href="{href(url)}">{e(all_label)} <i aria-hidden="true">{"←" if he else "→"}</i></a></div></li>')
+            f'<div class="dnav-panel dnav-mega" id="dnav-{n}">{intro}<ul class="dnav-sub{" cols-2" if count > 4 else ""}">{sub}</ul></div></li>')
     for label, url in ((('אודות', ABOUT), ('יצירת קשר', CONTACT)) if he else (('About', EN_ABOUT), ('Contact', EN_CONTACT))):
         items.append(f'<li class="dnav-item{" is-current" if path == url else ""}"><a class="dnav-link" href="{href(url)}"' + (' aria-current="page"' if path == url else '') + f'>{e(label)}</a></li>')
     return f'<nav class="dnav" aria-label="{"ניווט ראשי" if he else "Main navigation"}"><ul class="dnav-list">{"".join(items)}</ul></nav>'

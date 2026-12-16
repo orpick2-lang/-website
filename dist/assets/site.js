@@ -543,6 +543,21 @@ for (const input of document.querySelectorAll('[data-cv]')) {
       item.classList.remove('is-closed');
       caret.setAttribute('aria-expanded', String(open));
     });
+    // keep the mega panel inside the viewport
+    const panel = item.querySelector('.dnav-panel');
+    const fit = () => {
+      if (!panel) return;
+      panel.style.setProperty('--dx', '0px');
+      // measure the untransformed box (the panel scales in from its top corner)
+      const r = panel.getBoundingClientRect(), w = panel.offsetWidth, pad = 20, rtl = document.dir === 'rtl';
+      const left = rtl ? r.right - w : r.left, right = rtl ? r.right : r.left + w;
+      let dx = 0;
+      if (left < pad) dx = pad - left; else if (right > window.innerWidth - pad) dx = window.innerWidth - pad - right;
+      panel.style.setProperty('--dx', Math.round(dx) + 'px');
+    };
+    item.addEventListener('mouseenter', () => { fit(); requestAnimationFrame(fit); });
+    item.addEventListener('focusin', fit);
+    caret.addEventListener('click', fit);
     item.addEventListener('mouseenter', () => { item.classList.remove('is-closed'); caret.setAttribute('aria-expanded', 'true'); });
     item.addEventListener('mouseleave', () => { if (!item.classList.contains('is-open')) caret.setAttribute('aria-expanded', 'false'); });
     item.addEventListener('keydown', (event) => {
