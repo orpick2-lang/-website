@@ -2742,3 +2742,43 @@ body.is-home .pc-arrow, .sc2-go { box-shadow: inset 0 1px 0 #ffffff33, 0 10px 24
   .dw-arrow { box-shadow: inset 0 1px 0 #ffffff1f; }
   .dw-group.is-active .dw-arrow { background: #ffffff14; border-color: #ffffff4d; }
 }
+
+/* ===== Header v3: larger logo, condensing glass bar on scroll, reading-progress hairline ===== */
+.top { --hdr-h: 90px; --hdr-h2: 70px; --logo-h: 56px; --logo-h2: 46px; }
+@media (max-width: 1179px) { .top { --hdr-h: 78px; --hdr-h2: 64px; --logo-h: 48px; --logo-h2: 38px; } }
+@media (max-width: 767px)  { .top { --hdr-h: 66px; --hdr-h2: 58px; --logo-h: 40px; --logo-h2: 34px; } }
+:root { --header: 90px; }
+@media (max-width: 1179px) { :root { --header: 78px; } }
+@media (max-width: 767px)  { :root { --header: 66px; } }
+
+.top .nav { min-height: var(--hdr-h) !important; }
+.top .brand img { height: var(--logo-h) !important; width: auto; }
+.top .dnav-link { min-height: var(--hdr-h); }
+/* scrolled: the bar condenses; on sticky pages a matching bottom margin keeps the content from jumping */
+.top.is-scrolled { --hdr-cur: var(--hdr-h2); }
+.top.is-scrolled .nav { min-height: var(--hdr-h2) !important; }
+.top.is-scrolled .brand img { height: var(--logo-h2) !important; }
+.top.is-scrolled .dnav-link { min-height: var(--hdr-h2); }
+.top:not(.over-hero).is-scrolled { margin-bottom: calc(var(--hdr-h) - var(--hdr-h2)); }
+.top.hdr-ready, .top.hdr-ready .nav, .top.hdr-ready .brand img, .top.hdr-ready .dnav-link {
+  transition: min-height .5s cubic-bezier(.2,.7,.2,1), height .5s cubic-bezier(.2,.7,.2,1), margin .5s cubic-bezier(.2,.7,.2,1), background .5s, box-shadow .5s, color .3s !important;
+}
+.top .brand { filter: drop-shadow(0 6px 18px #00000040); }
+.top .brand:hover { opacity: 1; filter: drop-shadow(0 6px 18px #00000040) brightness(1.08); }
+
+/* glass when scrolled: deeper blur, soft shadow, finer hairline */
+.top.is-scrolled { background: #0b0c0ec7 !important; -webkit-backdrop-filter: saturate(1.8) blur(22px) !important; backdrop-filter: saturate(1.8) blur(22px) !important; box-shadow: 0 1px 0 #ffffff0f inset, 0 18px 40px -26px #000000d9; }
+.top::after { background: linear-gradient(90deg, transparent, #ffffff1f 18%, #ffffff1f 82%, transparent) !important; }
+/* reading progress: a fine blue hairline along the bottom edge */
+.top::before { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: 2px; background: linear-gradient(90deg, #16304f, #2f5d94 40%, #8fb3dc); transform-origin: 100% 50%; transform: scaleX(var(--sp, 0)); opacity: 0; transition: opacity .5s; pointer-events: none; }
+html[dir="ltr"] .top::before { transform-origin: 0 50%; background: linear-gradient(90deg, #8fb3dc, #2f5d94 60%, #16304f); }
+.top.is-scrolled::before { opacity: 1; }
+.top.over-hero:not(.is-scrolled) { background: linear-gradient(180deg, #0b0c0eb3 0%, #0b0c0e4d 55%, #0b0c0e00 100%) !important; box-shadow: none; }
+
+/* header CTA: glass outline at the top, deep-blue fill once scrolled (matches the side tab) */
+.top .header-lead { min-height: 44px; padding: 0 20px 0 22px; border-color: #ffffff47; background: #ffffff0d !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 #ffffff1f; transition: background .5s, border-color .5s, box-shadow .5s, color .3s, min-height .5s cubic-bezier(.2,.7,.2,1) !important; }
+.top .header-lead::after { content: "" !important; width: 15px; height: 15px; background: currentColor; -webkit-mask: var(--arr-go) center / contain no-repeat; mask: var(--arr-go) center / contain no-repeat; }
+.top.is-scrolled .header-lead { min-height: 40px; border-color: #ffffff2e; background: linear-gradient(150deg, #2f5d94 0%, #1e3a5f 60%, #16304f 100%) !important; box-shadow: inset 0 1px 0 #ffffff2e, 0 10px 24px -14px #1e3a5fcc; }
+.top .header-lead:hover { background: #fff !important; color: #0b0c0e !important; border-color: #fff !important; }
+.top .menu-icon { transition: background .4s, border-color .4s, width .5s cubic-bezier(.2,.7,.2,1), height .5s cubic-bezier(.2,.7,.2,1) !important; }
+@media (prefers-reduced-motion: reduce) { .top, .top *, .top::before { transition: none !important; } }

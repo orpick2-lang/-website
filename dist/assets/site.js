@@ -249,10 +249,19 @@ for (const gallery of document.querySelectorAll('[data-case-gallery]')) {
 
 // Premium layer: header state over the hero, and gentle reveal on scroll
 const topBar = document.querySelector('[data-top]');
-if (topBar?.classList.contains('over-hero')) {
-  const setTop = () => topBar.classList.toggle('is-scrolled', window.scrollY > 40);
-  window.addEventListener('scroll', setTop, { passive: true });
+if (topBar) {
+  // Header v3: condensed state + reading-progress hairline, on every page (rAF-throttled, passive)
+  let raf = 0;
+  const setTop = () => {
+    raf = 0;
+    const y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+    topBar.classList.toggle('is-scrolled', y > 24);
+    topBar.style.setProperty('--sp', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+  };
+  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(setTop); }, { passive: true });
+  window.addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(setTop); }, { passive: true });
   setTop();
+  requestAnimationFrame(() => topBar.classList.add('hdr-ready'));
 }
 // Reveal on scroll v2 — progressive enhancement, SEO-safe:
 // content is fully visible without JS; above-the-fold content is never hidden (no LCP delay);
