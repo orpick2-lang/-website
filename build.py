@@ -839,7 +839,7 @@ def write_services():
     for key,(label,_,title,desc,intro,sections,projects,guides) in SERVICES.items():
         path=service_path(key)
         parent={'medical':'conferences','video':'studio','ai':'studio','concept':'events'}.get(key)
-        rows=[]   # every sub-category sits directly under the home page in the breadcrumbs
+        rows=crumb_parent(path)   # sub-categories sit under the home page; booth sub-categories under their main category
         menu_label=next((c_label for _,_,g_children in GROUPS for c_label,c in g_children if category_path(c)==path),label)
         crumb,schema=breadcrumbs([*rows,(menu_label,path)])
         cover=CATEGORY_COVERS.get(path)
@@ -1002,6 +1002,15 @@ def service_cards(path):
 SC_EN = {'הפקות וידאו 3D': '3D VIDEO', 'סרטוני תדמית': 'BRAND FILMS', 'סרטוני מוצר': 'PRODUCT FILMS', 'סרטוני AI לחברות': 'AI VIDEO',
          'ביתני לד': 'LED BOOTHS', 'ביתני לייטבוקס': 'LIGHTBOX BOOTHS', 'ביתני בינוי': 'CONSTRUCTED BOOTHS', 'ביתני טראס': 'TRUSS BOOTHS',
          'Smart LED': 'SMART LED', 'חנויות ופופ-אפים': 'RETAIL & POP-UPS'}
+
+
+# Booth sub-categories show their main category in the breadcrumbs (key SEO page)
+BOOTHS_MAIN = ('עיצוב ביתנים לתערוכות', '/project_type/ביתנים-ותערוכות/')
+
+
+def crumb_parent(path):
+    kids = next((g[2] for g in GROUPS if g[0] == 'ביתנים לתערוכות'), [])
+    return [BOOTHS_MAIN] if any(category_path(c) == path for _, c in kids) and path != BOOTHS_MAIN[1] else []
 
 
 # main categories whose sub-category band sits below the projects instead of above them
@@ -2060,7 +2069,7 @@ def write_taxonomies():
         else:
             intro = '<p>דוגמאות לביתן המבוסס על מערכת מודולרית, שאפשר להתאים לשטח, למיתוג ולצרכי התצוגה בכל תערוכה.</p>'
         parent, relatives=positions.get(slug,(slug,[]))
-        rows=[]   # sub-categories are first-level in the breadcrumbs
+        rows=crumb_parent(path)   # first-level, except booth sub-categories (under their main category)
         crumb, schema = breadcrumbs([*rows,(label,path)])
         items=cat['projects']
         summary=plain(original).split('. ')[0].strip() if original else ''

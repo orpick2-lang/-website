@@ -608,3 +608,38 @@ for (const input of document.querySelectorAll('[data-cv]')) {
   window.addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
   update();
 })();
+
+// Mobile rails: progress line + "01 / 06" counter under swipeable card rows
+(() => {
+  const rails = [...document.querySelectorAll('.pband .pgrid, .svc2-grid')];
+  for (const rail of rails) {
+    const items = [...rail.children].filter((el) => el.offsetParent !== null || el.getClientRects().length);
+    if (items.length < 2) continue;
+    const foot = document.createElement('div');
+    foot.className = 'mrail-foot';
+    foot.setAttribute('aria-hidden', 'true');
+    foot.innerHTML = `<div class="mrail-bar"><span></span></div><span class="mrail-count"><b>01</b> / ${String(items.length).padStart(2, '0')}</span>`;
+    rail.after(foot);
+    const bar = foot.querySelector('.mrail-bar'), num = foot.querySelector('b');
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const max = rail.scrollWidth - rail.clientWidth;
+      if (max <= 0) return;
+      const ratio = Math.min(1, Math.abs(rail.scrollLeft) / max);
+      const shown = Math.max(1, rail.clientWidth / (items[0].offsetWidth || 1));
+      bar.style.setProperty('--p', Math.max(shown / items.length, ratio).toFixed(4));
+      const stride = items.length > 1 ? Math.abs(items[1].getBoundingClientRect().left - items[0].getBoundingClientRect().left) : 1;
+      const idx = ratio > .985 ? items.length : Math.min(items.length, Math.round(Math.abs(rail.scrollLeft) / (stride || 1)) + 1);
+      num.textContent = String(idx).padStart(2, '0');
+    };
+    rail.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    update();
+  }
+})();
+// Desktop dropdowns: fit every panel into the viewport up front (not only on hover)
+(() => {
+  const fitAll = () => document.querySelectorAll('.dnav-item.has-sub').forEach((item) => item.dispatchEvent(new Event('focusin')));
+  if (document.querySelector('.dnav-panel')) { window.addEventListener('load', fitAll); window.addEventListener('resize', () => requestAnimationFrame(fitAll), { passive: true }); }
+})();
