@@ -1,88 +1,752 @@
 {
- "source": "Google Business profile, copied 2026-12-14",
- "rating": 4.9,
- "count": 94,
- "url": "https://www.google.com/maps?cid=11922413079460084450",
- "reviews": [
-  {
-   "author": "Rachel Nistor",
-   "author_url": "https://www.google.com/maps/contrib/104760651498727320451/reviews",
-   "photo": "https://lh3.googleusercontent.com/a-/ALV-UjVnDM-heZlg-jFEQWnhsNU0DuA87eX5gKAX5N_ibpVCT-jn0ZE62A=w96-h96-p-rp-mo-br100",
-   "rating": 5,
-   "text": "ככה נראה כנס לקוחות שעושים נכון! BY הפיקו כנס שהיה הרבה מעבר לעוד אירוע עסקי. שילוב מצוין של תוכן איכותי עם נבחרת המרצים המעולה של קרן אלוף, אירוח מפנק, כיבוד עשיר ומוקפד ברמה גבוהה, ובעיקר תחושה שחשבו על חוויית האורחים עד הפרט האחרון. ואז הגיע עילי בוטנר עם הלהקה שלו והפך את הכנס למסיבה של ממש באמצע היום! מוזיקה מעולה, אנרגיות שיא וקהל שקם לרקוד. פשוט שובר שגרה במובן הכי טוב של המילה. יצאתי עם חיוך גדול ועם תחושה שאפשר לעשות כנס מקצועי, מושקע ומהנה בלי להתפשר על אף אחד מהמרכיבים. שאפו ל-BY על ההפקה!",
-   "when": ""
-  },
-  {
-   "author": "moran nishli",
-   "author_url": "https://www.google.com/maps/contrib/103206669835905331108/reviews",
-   "photo": "https://lh3.googleusercontent.com/a-/ALV-UjU_m2tfmgeujaN8qSYzFlFmpgXveynVUR6V7KFuOPlBQgeNDbg=w96-h96-p-rp-mo-br100",
-   "rating": 5,
-   "text": "By ומדיקל זה סיפור אהבה. האנשים שמאחורי המקצוע מלאים בנתינה, לב אחד גדול ומקצועיות גדולה. בחודש ימים ובאפס זמן הפיקו לנו נופש חברה בחו״ל שלא היה כמותו. התכנון, הרעיונות והביצוע המוקפד והמדויק, חשיבה על הפרטים הקטנים, השירותיות שהביאו עימם והעשייה המבורכת. תודה על כל רגע!",
-   "when": ""
-  },
-  {
-   "author": "ilan edry",
-   "author_url": "https://www.google.com/maps/contrib/105312606306461201398/reviews",
-   "photo": "https://lh3.googleusercontent.com/a-/ALV-UjVrAMuUVE1W0JLkEchEaKwQOoOkQ34sdhlUip2AIgQQHjUg0ZjKkA=w96-h96-p-rp-mo-br100",
-   "rating": 5,
-   "text": "אין מילים לתאר את רמת המקצועיות והשירות שקיבלנו. מהרגע הראשון ועד לסיום ההפקה הכול התנהל בצורה מושלמת – עם יחס אישי, הקשבה לכל פרט, יצירתיות, זמינות מלאה וביצוע ברמה הגבוהה ביותר. הצוות הפך את כל התהליך לחוויה נעימה, עמד בכל ההתחייבויות, סיפק תוצאה מרשימה ואף עלה על כל הציפיות שלנו. אם אתם מחפשים חברת הפקות אמינה, מקצועית ואיכותית שאפשר לסמוך עליה בעיניים עצומות – זו ללא ספק הבחירה הנכונה. !ממליץ בחום ומחכה כבר לפרויקט הבא יחד",
-   "when": ""
-  },
-  {
-   "author": "Irena Toraty",
-   "author_url": "https://www.google.com/maps/contrib/117265455996136448790/reviews",
-   "photo": "https://lh3.googleusercontent.com/a/ACg8ocIDMlxFYTwX0CQF6os3tz1VnxtkkZX_PJ_MX1pi8DXtTxg3Aw=w96-h96-p-rp-mo-br100",
-   "rating": 5,
-   "text": "טלי, איתן ואמיר היקרים! תודה על אירוע מהמם, מדויק ומתוקתק. תכנון אירוע כזה בזמן כל כך קצר, בכלל לא מובן מאליו. הייתם קשובים, סבלניים ובמקביל גם סופר מקצועיים. ניפגש באירוע הבא!",
-   "when": ""
-  },
-  {
-   "author": "Gal Frenkel",
-   "author_url": "https://www.google.com/maps/contrib/116888895100224522284/reviews",
-   "photo": "https://lh3.googleusercontent.com/a-/ALV-UjUHDOjA7Y3zIHHq5XEqaibKKwfm-4yaEziJMcn7AUWIz5gTtw3nUQ=w96-h96-p-rp-mo-br100",
-   "rating": 5,
-   "text": "עבדנו עם B.Y על סדרת אירועים פילנטרופיים ומסחריים מורכבת שדרשה מעטפת רחבה וגמישות רבה לאורך הדרך. טלי, איתן, אמיר, זוהר ושאר הצוות נתנו תמיכה מכל הלב, היו זמינים ותגובתיים, ובכל פעם שפנינו אליהם עם צורך או אתגר ניסו לסייע ולמצוא פתרון. קיבלנו מהם מעטפת שכללה הפקה ותפעול, גרפיקה, חיבור לספקים ומענה לצרכים שונים שעלו במהלך הפרויקט. טלי מקסימה, נעימה ושחקנית נשמה, והיה ברור שחשוב לה שהאירוע יצליח. לאורך כל הדרך הורגש שהצוות פועל מתוך רצון טוב, מחויבות ואכפתיות אמיתית. הערכנו במיוחד את השקיפות, את הניסיון לשמור על התקציב, ואת התחושה שיש עם מי לדבר גם ברגעים מורכבים. תודה לאמיר, זוהר, וכל צוות B.Y על הליווי, ההשקעה והלב.",
-   "when": ""
-  },
-  {
-   "author": "חן אסולין",
-   "author_url": "https://www.google.com/maps/contrib/102339699774139935859/reviews",
-   "photo": "https://lh3.googleusercontent.com/a/ACg8ocLzrfrjrsvXK1px6fmm5jK_qgXp2AhdfEgbJlUkHRhpPQeIOw=w96-h96-p-rp-mo-br100",
-   "rating": 5,
-   "text": "By היקרים שלנו רגע אחרי סיום האירוע.. קודם כול כיף לדעת שתחושות הבטן שלנו היו כל כך נכונות אתם משהו מיוחד! כל התהליך איתכם היה מופלא. התוצאה חשובה מאוד, אבל מבחינתנו גם הדרך, והדרך איתכם הייתה נעימה, משותפת ומלאה בהקשבה לאורך כל שלב. בתוך כל הנאומים הבלתי נגמרים 😅 האייטמים שיצרתם היו קרן אור עבור כולם. אנחנו לא מפסיקים לקבל מחמאות, וחשוב לנו להעביר אותן אליכם כי מגיע לכם בענק! תודה על ההפקה, על הבימוי, על היצירתיות ועל הלב שהבאתם לכל התהליך. מקווה שזאת רק התחלה של דרך משותפת … תודה רבה 🙏❤️",
-   "when": ""
-  },
-  {
-   "author": "Noga Mannor",
-   "author_url": "https://www.google.com/maps/contrib/106073289792855301661/reviews",
-   "photo": "https://lh3.googleusercontent.com/a-/ALV-UjVuV52Ue2uKYfMdnSP4faeoRIBos1zyqWvBrjq6Y5xMjjoXiQk=w96-h96-p-rp-mo-br100",
-   "rating": 5,
-   "text": "רוצה להמליץ מכל הלב על החברה. עבדנו איתם על סרטון לכנס חשוב במיוחד, תחת לוחות זמנים צפופים ולחץ של הרגע האחרון, והם היו פשוט יוצאי דופן. לאורך כל הדרך הם הפגינו מקצועיות, זמינות, יצירתיות ושירות מצוין, והצליחו להפיק סרטון ברמה גבוהה מאוד, שהעביר את המסר בצורה מדויקת ומרשימה. היה תענוג לעבוד איתם, ואני ממליצה עליהם בחום לכל מי שמחפש שותף מקצועי ואמין להפקה.",
-   "when": ""
-  },
-  {
-   "author": "danis604",
-   "author_url": "https://www.google.com/maps/contrib/115512387079988393721/reviews",
-   "photo": "https://lh3.googleusercontent.com/a-/ALV-UjVA8Y6a7njmhqufp5PIVHgQf-TXOA85r28ZKum0vmOs733ikKEr=w96-h96-p-rp-mo-br100",
-   "rating": 5,
-   "text": "חוות דעת על – B.Y Group יצירתיות וחדשנות צוות הקריאייטיב והתכנון מציג חשיבה מחוץ לקופסה ותרגום הדרישות לפתרונות עיצוב ייחודיים ובולטים, תוך התאמה מדויקת של קונספט הדוכן לרוח המותג והגדרות הפרויקט. אמינות ומקצועיות עבודה ברמת זמינות גבוהה, עמידה בזמנים צפופים ושקיפות מלאה לאורך כל שלבי ההקמה. ניכר ניסיון עשיר בניהול פרויקטים תוך שמירה על סטנדרט גימור ואיכות ביצוע גבוהים ללא פשרות. מתן פתרון לכל אתגר יכולת מענה מקיפה ומיידית בשטח – החל מתכנון הנדסי ולוגיסטי, דרך פתרונות בינוי מותאמים אישית, ועד לטיפול מהיר ויעיל בכל בלת\"ם שעולה בזמן ההקמה. גלעד וזוהר מקצועם גמישים ובעל מעטפת פתרונות שלמה בתחום הדוכנים, המהווה שותף ואמיתי לכל פרויקט.",
-   "when": ""
-  },
-  {
-   "author": "orly cohen",
-   "author_url": "https://www.google.com/maps/contrib/116523353141404324912/reviews",
-   "photo": "https://lh3.googleusercontent.com/a/ACg8ocJtidGlLoFKYrW_uAX1GfBH2kAQHPLOdvsW0_HtHAHezWr9JQ=w96-h96-p-rp-mo-br100",
-   "rating": 5,
-   "text": "אירוע חנוכת בית שלמה ביטוח והסוכנים היה מושלם, מותאם לוויב של החברה והסוכנים שלה. היה מכבד ומושקע ובהתאם למוטה של חברת שלמה ביטוח - תמיד כן.",
-   "when": ""
-  },
-  {
-   "author": "שרית כהן שיננית מוסמכת",
-   "author_url": "https://www.google.com/maps/contrib/115138470297472853455/reviews",
-   "photo": "https://lh3.googleusercontent.com/a-/ALV-UjWlPSAQVGJKaOvrQ9ea-XLJ2i3Iy3jCzVKzpW3XKMpf4LzDD9duNg=w96-h96-p-rp-mo-br100",
-   "rating": 5,
-   "text": "אם אתם מחפשים מפיקת אירועים שאפשר להיות רגועים איתה מהרגע הראשון אז טלי שמש היא הכתובת. היא מקצועית, יסודית, אמינה, חושבת על כל פרט קטן, תמיד כמה צעדים קדימה ותמיד בחיוך. לאורך כל התהליך הרגשנו שיש מי שמנהל את הכול בצורה מדויקת, רגועה ונעימה, תוך מתן מענה מהיר לכל צורך. בזכות הניסיון, היצירתיות והיכולת שלה להוביל את הכנס ברמה הגבוהה ביותר בהתאמה לצרכינו. ממליצה עליה בחום לכל חברה, ארגון או עסק שמחפשים הפקה איכותית, מוקפדת ונטולת דאגות.",
-   "when": ""
-  }
- ]
+  "source": "Google Maps, copied 2026-12-16",
+  "rating": 4.9,
+  "count": 95,
+  "url": "https://www.google.com/maps?cid=11922413079460084450",
+  "reviews": [
+    {
+      "author": "ורד וולפס",
+      "author_url": "https://www.google.com/maps/contrib/111709507050544779767/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocJ6vbmrApm3ypsbHKlVrxWendEpdG1IJ_ve4_EJRcKa3faYTA=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 6,
+      "text": "B.Y הפקות ⭐️\nאירוע מדהים מהפרט הראשון ועד האחרון.\nבניית אירוע שבו הושקעה מחשבה בכל דבר ודבר. מיתוג ועיצוב מהטובים שהיו לנו!\nהצוות הכי טוב שיכולתי לבקש כשותפים לדרך 🙏\nתודה רבה עד האירוע הבא 🫶"
+    },
+    {
+      "author": "orly cohen",
+      "author_url": "https://www.google.com/maps/contrib/116523353141404324912/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocJtidGlLoFKYrW_uAX1GfBH2kAQHPLOdvsW0_HtHAHezWr9JQ=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 7,
+      "text": "אירוע חנוכת בית שלמה ביטוח והסוכנים היה מושלם, מותאם לוויב של החברה והסוכנים שלה. היה מכבד ומושקע ובהתאם למוטה של חברת שלמה ביטוח - תמיד כן."
+    },
+    {
+      "author": "ענת סבר",
+      "author_url": "https://www.google.com/maps/contrib/112885015729214520990/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocIzLzObuPVXHptr_glXK4jXmzV25AHNBUPbxPw5ah3YALdmvw=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 7,
+      "text": "תהליך העבודה היה נהדר- צוות מקצועי שידע לתת מענה בזמן ומחפש דרכים ופתרונות לאפשר ולהפוך את האירוע לכמה שיותר משמעותי ואיכותי. נהנו לעבוד איתם מאוד ולייצר יחד אירוע מיוחד וחדשני."
+    },
+    {
+      "author": "אסתי יומטוביאן",
+      "author_url": "https://www.google.com/maps/contrib/103869550180794215218/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocLbs__lyMYDCura7qx_W4o1XT7I63UdnqoF717USNJvemtwFWU=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 7,
+      "text": "‏חברת הפקה מספר 1 מהפרט הקטן ועד הגדול תמיד תמיד תמיד סמינים מבינים חדישים תמיד פתוחים צמודים לתקציב מרוצה מאוד!!!!"
+    },
+    {
+      "author": "שירן מוזס",
+      "author_url": "https://www.google.com/maps/contrib/101994516295268760049/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocJl_k6_5Ls04A7glz-JfSneXS96g-VpHKsDwMUlof4diD2PU2zj=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 7,
+      "text": "אנחנו כבר המון שנים עובדים עם חברת BY. גם השנה היה לנו אירוע חברה מקסים. הכל התנהל בצורה יוצאת מן הכלל והצוות של BY היה קשוב ודאג לכל מה שביקשנו. העובדים פשוט נהנו מכל רגע ❤️"
+    },
+    {
+      "author": "Rachel Nistor",
+      "author_url": "https://www.google.com/maps/contrib/104760651498727320451/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjVnDM-heZlg-jFEQWnhsNU0DuA87eX5gKAX5N_ibpVCT-jn0ZE62A=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 14,
+      "text": "ככה נראה כנס לקוחות שעושים נכון!\nBY הפיקו כנס שהיה הרבה מעבר לעוד אירוע עסקי. שילוב מצוין של תוכן איכותי עם נבחרת המרצים המעולה של קרן אלוף, אירוח מפנק, כיבוד עשיר ומוקפד ברמה גבוהה, ובעיקר תחושה שחשבו על חוויית האורחים עד הפרט האחרון.\nואז הגיע עילי בוטנר עם הלהקה שלו והפך את הכנס למסיבה של ממש באמצע היום! מוזיקה מעולה, אנרגיות שיא וקהל שקם לרקוד. פשוט שובר שגרה במובן הכי טוב של המילה.\nיצאתי עם חיוך גדול ועם תחושה שאפשר לעשות כנס מקצועי, מושקע ומהנה בלי להתפשר על אף אחד מהמרכיבים. שאפו ל-BY על ההפקה!"
+    },
+    {
+      "author": "סיגל פסט",
+      "author_url": "https://www.google.com/maps/contrib/104490088496992368463/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocK6pQZyP1eCDVN0ni3HF3C23cQnDbmyMm-1V94pZC6j1QzDBw=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 14,
+      "text": "תודה לכם על ארוע מדהים לעמותת איזון\nתודה שפתחתם את הלב\nתודה שנתתם את כל כולכם למעננו\nכמה כיף לפגוש אנשים מקצועיים וטובים באמצע הדרך!\nאין מספיק מילים לתאר את הרמה המקצועית ואנושית של מי שעובד אצלכם\nתודה\nתודה\nתודה"
+    },
+    {
+      "author": "Anat Kaplan",
+      "author_url": "https://www.google.com/maps/contrib/118420828621314956811/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocK00zIKo_CrdIDBVs76EFjPQWjc-sLAyCvXHSGmZcnI-VDjog=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 14,
+      "text": "Amir and all the team at BY did an amazing job producing our yearly all employee cycle meeting! They took care of every detail and they knew how to match the location and activities to our employees, which were very appreciative. We felt true partnership and the event was a huge success!"
+    },
+    {
+      "author": "Inbal Katz-Gvili",
+      "author_url": "https://www.google.com/maps/contrib/106153781223010710166/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjVe4PD9cmy6RxTg_eMrdGiaojABrr8s4JlQB90ua7BaYqPLOsh-Ow=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 21,
+      "text": "הפקה ברמה אחרת. שלושה ימים של סייקל חברה בבראשית, ולא היה רגע אחד שלא הרגשנו מפונקים. צוות מקצועי, קשוב ולבבי, שחשב על הכל עד הפרט הכי קטן. תודה על חוויה בלתי נשכחת ❤️"
+    },
+    {
+      "author": "Hani Janah",
+      "author_url": "https://www.google.com/maps/contrib/112712932580700151948/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjVu47c-tNqaRpyvopBNZVQdt5PH0T9QelsKU-t-s87c6jhyfzM_vA=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 21,
+      "text": "חברת ההפקות הכי טובה שיש! מקצועיים ברמות, נעימים, אנשי עשייה, חרוצים ותענוג לעבוד איתם תמיד ❤️"
+    },
+    {
+      "author": "moran nishli",
+      "author_url": "https://www.google.com/maps/contrib/103206669835905331108/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjU_m2tfmgeujaN8qSYzFlFmpgXveynVUR6V7KFuOPlBQgeNDbg=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 30,
+      "text": "By ומדיקל זה סיפור אהבה.\nהאנשים שמאחורי המקצוע מלאים בנתינה, לב אחד גדול ומקצועיות גדולה. בחודש ימים ובאפס זמן הפיקו לנו נופש חברה בחו״ל שלא היה כמותו. התכנון, הרעיונות והביצוע המוקפד והמדויק,  חשיבה על הפרטים הקטנים, השירותיות שהביאו עימם והעשייה המבורכת.\n\nתודה על כל רגע!"
+    },
+    {
+      "author": "Irena Toraty",
+      "author_url": "https://www.google.com/maps/contrib/117265455996136448790/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocIDMlxFYTwX0CQF6os3tz1VnxtkkZX_PJ_MX1pi8DXtTxg3Aw=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 30,
+      "text": "טלי, איתן ואמיר היקרים!\nתודה על אירוע מהמם, מדויק ומתוקתק. תכנון אירוע כזה בזמן כל כך קצר, בכלל לא מובן מאליו.\nהייתם קשובים, סבלניים ובמקביל גם סופר מקצועיים.\nניפגש באירוע הבא!"
+    },
+    {
+      "author": "Ronen Zaltzman",
+      "author_url": "https://www.google.com/maps/contrib/118395957581453708328/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjXhofn4x8iJQ3-M7OFl4XI6vKJ7JZnrKQcWiT81t4tYtkAw5_a6=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 30,
+      "text": "Professional at its glory\nOne of the best events we did with by\nAttention to the smallest details and creative ideas that make our event to be perfect"
+    },
+    {
+      "author": "חן אסולין",
+      "author_url": "https://www.google.com/maps/contrib/102339699774139935859/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocLzrfrjrsvXK1px6fmm5jK_qgXp2AhdfEgbJlUkHRhpPQeIOw=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 60,
+      "text": "By היקרים שלנו\nרגע אחרי סיום האירוע.. קודם כול כיף לדעת שתחושות הבטן שלנו היו כל כך נכונות\nאתם משהו מיוחד!\n\nכל התהליך איתכם היה מופלא. התוצאה חשובה מאוד, אבל מבחינתנו גם הדרך, והדרך איתכם הייתה נעימה, משותפת ומלאה בהקשבה לאורך כל שלב.\n\nבתוך כל הנאומים הבלתי נגמרים 😅 האייטמים שיצרתם היו קרן אור עבור כולם. אנחנו לא מפסיקים לקבל מחמאות, וחשוב לנו להעביר אותן אליכם כי מגיע לכם בענק!\n\nתודה על ההפקה, על הבימוי, על היצירתיות ועל הלב שהבאתם לכל התהליך.\n\nמקווה שזאת רק התחלה של דרך משותפת …\nתודה רבה 🙏❤️"
+    },
+    {
+      "author": "Moran Goldshtein",
+      "author_url": "https://www.google.com/maps/contrib/114785653960806309157/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocJc-mXuM9HA1CS-1BCEeHjQSurcbWC0F3YvQzOyGJGJs4myvw=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 90,
+      "text": "לאורך כל הדרך טלי היא הייתה מקצועית, קשובה וסבלנית, עברה איתי על כל השאלות והפרטים, תמיד הייתה זמינה לעזור, לייעץ ולתמוך, ונתנה לי תחושה שיש על מי לסמוך.\n\nביום האירוע עצמו היא תיפעלה את הכול בצורה פשוט מדהימה – הייתה בשליטה על כל פרט, ידעה לתת מענה לכל דבר שעלה ודאגה שהכול יתקתק בצורה חלקה ומקצועית.\n\nהעבודה איתה הייתה נעימה, מרגיעה ומאוד מקצועית, מפיקה שאפשר לסמוך עליה בעיניים עצומות. ❤️\nתודה רבה רבה!"
+    },
+    {
+      "author": "Shlomit Riklin",
+      "author_url": "https://www.google.com/maps/contrib/101979597969035377256/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjUYHo9aQX7uz-in6VBWs9fcqRRQ1Jr3o7P0a_EZ6GDO7ev98yX7=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 90,
+      "text": "טל היקרה, הרבה מפיקים עובדים אצלנו בהיכל , את אחת המקצועיות והנחמדות שילוב שהוא מנצח. לעוד הרבה אירועים ביחד שלומית היכל התרבות איירפורט-סיטי."
+    },
+    {
+      "author": "Mano Solis",
+      "author_url": "https://www.google.com/maps/contrib/106651768908899377255/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjX0fMX3w5RFwuyEZErhMbeOyZYHEmMikWb9MEOHYapybHxUE9Y=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 90,
+      "text": "קיבלתי המלצות מעולות על גלעד לגבי ייצור פודיומים מעץ ומההתחלה גלעד היה מאוד קשוב, יצירתי, זמין ומעל הכל תקשורתי!\nקיבלתי את הייצור במועד שגלעד נתן ובטווח השעות שהציב.\nעבודה נפלאה!"
+    },
+    {
+      "author": "tal litani",
+      "author_url": "https://www.google.com/maps/contrib/107093626491660303635/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocLVGU6uEkd6uVEG4pQ6CQSw4k-5-GCQ_BvdW5R82V4nB7-anA=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 90,
+      "text": "טלי שמש הפיקה לנו את האירוע - מההתחלה עשתה זאת במקצועיות ומתוך רצון שהכל יהיה בדיוק כמו שאנחנו רוצים ממציאת המקום ועד הסקר שיצא לאחר האירוע והכל עם חיוך, אנרגיה, והכי הרבה אהבה למה שהיא עושה ולאירוע שלנו."
+    },
+    {
+      "author": "Yamit Peled",
+      "author_url": "https://www.google.com/maps/contrib/103138781465257178991/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocJFbsJu2eeO3KqQ3eonXDX26hnQekVclcW3m8qzJGAF4eL3QQ=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 90,
+      "text": "B.y הפיקו לנו אירוע לראש השנה למאות עובדים\nהיה אירוע מושקע עד לפרטים הקטנים\nליווי ושירות מעל למצופה באכפתיות רבה\nהפקת סרטון עובדים וניהול אירוע מושלם מכל בחינה\nממליצה בחום ⭐️"
+    },
+    {
+      "author": "Gal Frenkel",
+      "author_url": "https://www.google.com/maps/contrib/116888895100224522284/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjUHDOjA7Y3zIHHq5XEqaibKKwfm-4yaEziJMcn7AUWIz5gTtw3nUQ=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 120,
+      "text": "עבדנו עם B.Y על סדרת אירועים פילנטרופיים ומסחריים מורכבת שדרשה מעטפת רחבה וגמישות רבה לאורך הדרך.\n\nטלי, איתן, אמיר, זוהר ושאר הצוות נתנו תמיכה מכל הלב, היו זמינים ותגובתיים, ובכל פעם שפנינו אליהם עם צורך או אתגר ניסו לסייע ולמצוא פתרון. קיבלנו מהם מעטפת שכללה הפקה ותפעול, גרפיקה, חיבור לספקים ומענה לצרכים שונים שעלו במהלך הפרויקט.\n\nטלי מקסימה, נעימה ושחקנית נשמה, והיה ברור שחשוב לה שהאירוע יצליח. לאורך כל הדרך הורגש שהצוות פועל מתוך רצון טוב, מחויבות ואכפתיות אמיתית.\n\nהערכנו במיוחד את השקיפות, את הניסיון לשמור על התקציב, ואת התחושה שיש עם מי לדבר גם ברגעים מורכבים. תודה לאמיר, זוהר, וכל צוות B.Y על הליווי, ההשקעה והלב."
+    },
+    {
+      "author": "danis604",
+      "author_url": "https://www.google.com/maps/contrib/115512387079988393721/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjVA8Y6a7njmhqufp5PIVHgQf-TXOA85r28ZKum0vmOs733ikKEr=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 120,
+      "text": "חוות דעת על – B.Y Group\nיצירתיות וחדשנות\nצוות הקריאייטיב והתכנון מציג חשיבה מחוץ לקופסה ותרגום הדרישות לפתרונות עיצוב ייחודיים ובולטים, תוך התאמה מדויקת של קונספט הדוכן לרוח המותג והגדרות הפרויקט.\nאמינות ומקצועיות\nעבודה ברמת זמינות גבוהה, עמידה בזמנים צפופים ושקיפות מלאה לאורך כל שלבי ההקמה. ניכר ניסיון עשיר בניהול פרויקטים תוך שמירה על סטנדרט גימור ואיכות ביצוע גבוהים ללא פשרות.\nמתן פתרון לכל אתגר\nיכולת מענה מקיפה ומיידית בשטח – החל מתכנון הנדסי ולוגיסטי, דרך פתרונות בינוי מותאמים אישית, ועד לטיפול מהיר ויעיל בכל בלת\"ם שעולה בזמן ההקמה. גלעד וזוהר מקצועם גמישים ובעל מעטפת פתרונות שלמה בתחום הדוכנים, המהווה שותף ואמיתי לכל פרויקט."
+    },
+    {
+      "author": "שרית כהן שיננית מוסמכת",
+      "author_url": "https://www.google.com/maps/contrib/115138470297472853455/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjWlPSAQVGJKaOvrQ9ea-XLJ2i3Iy3jCzVKzpW3XKMpf4LzDD9duNg=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 120,
+      "text": "אם אתם מחפשים מפיקת אירועים שאפשר להיות רגועים איתה מהרגע הראשון אז טלי שמש היא הכתובת. היא מקצועית, יסודית, אמינה, חושבת על כל פרט קטן, תמיד כמה צעדים קדימה ותמיד בחיוך. לאורך כל התהליך הרגשנו שיש מי שמנהל את הכול בצורה מדויקת, רגועה ונעימה, תוך מתן מענה מהיר לכל צורך. בזכות הניסיון, היצירתיות והיכולת שלה להוביל את הכנס ברמה הגבוהה ביותר בהתאמה לצרכינו.  ממליצה עליה בחום לכל חברה, ארגון או עסק שמחפשים הפקה איכותית, מוקפדת ונטולת דאגות."
+    },
+    {
+      "author": "Irina Lazarev",
+      "author_url": "https://www.google.com/maps/contrib/107877341401185486700/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjVXfcNyuhrDtOozrpY9vDR9nRRZ3HcbNLKsIMsFDkBMIHuc1nFSDw=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 120,
+      "text": "טלי לקחה חלק מרכזי בארגון כנס רפואי והעבודה מולה הייתה חוויה מלמדת ומדהימה. בזכות היכולות המופלאות, המקצועיות והסדר שלה, הכנס פשוט עבר בנשימה אחת!\nכל פרט ופרט באירוע היה מתוכנן עד הקטנים ביותר – החל מהדאגה למקומות חנייה ושליחת קישור ל-Waze כדי להקל על הגעת המשתתפים, ועד לבחירה המצוינת של המקום שענה בצורה מושלמת על כל הצרכים של הכנס.\nהעזרה והתמיכה של טלי במהלך כל ניהול האירוע היו יוצאי דופן . היא הייתה זמינה לכל שאלה, תמיד נכונה לעזור ולמצוא פתרון לכל אתגר, וההובלה השקטה והבטוחה שלה נתנה תחושה של ביטחון ורוגע.\nהכנס היה מוצלח באופן יוצא מן הכלל, והפידבקים החמים והנלהבים שמתקבלים ללא הפסקה הם במידה רבה מאוד בזכותה.\nמומלצת בחום מקרב לב, ומאחלת לה המון הצלחה בהמשך הדרך!"
+    },
+    {
+      "author": "Aviv Mor",
+      "author_url": "https://www.google.com/maps/contrib/116386550900920327236/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocKSUedd0d90CKSz305m6AN_XFCdMrOKdXn-v43LAQN41h07rQ=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 120,
+      "text": "סיימנו עכשיו יום גיבוש בהפקת טלי המדהימה מחברת בי.ווי. מושלם ,כל פרט עם תשומת לב,יחס אדיב,ספקים מושלמים,שירות וואוו וההפקה באמת מה עוד אוכל לאמר מלבד שלמות ותודה רבה על הכל,פעם ראשונה שכל הצוות נהנה בלי יוצא מן הכלל וללא תלונה אחת❤️"
+    },
+    {
+      "author": "ציון ששון",
+      "author_url": "https://www.google.com/maps/contrib/111657887621319512276/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocKvpSW0oXjilT72cJGXEIAYNy0LA5ERkGmhM7_Y8M-eNFnLYw=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 120,
+      "text": "תודה רבה לגברת טלי היקרה זכינו לעבוד איתכם בכל שנותי בתחום האירועים( 16 שנה ) לא יצא לי לעבוד עם חברה מקצועית שכזאת ירידה לפרטים הכי קטנים שיוצרים אירוע מושלם אז אם אתם צריכים הפקה לחברה שלכם אין מה לחשוב בי. ווי הפקות זאת הכתובת וטלי זאת הבן אדם\nמחכים לחזור שוב ושוב!!!!!"
+    },
+    {
+      "author": "סיגל שובל",
+      "author_url": "https://www.google.com/maps/contrib/111742210222293604680/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocI7-iWXtRzuHRXFnsPY3oX8t0LhbPJib-mprO1CLbG_QXg6Ng=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 120,
+      "text": "חברה ברמה בינלאומית!\nצוות מקצועי ברמה גבוה ביותר, חשיבה מחוץ לקופסא,  וצוות נדיר\nלהפיק עם BY אירוע, זו חיוויה מטורפת והתוצאה - מושלמת!"
+    },
+    {
+      "author": "orly itzhaki",
+      "author_url": "https://www.google.com/maps/contrib/105093056007128892912/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocKj_W2ZXYLBNTyWjAS7gUXyVYLWaoPee1mcSYRNgF2Qfh2K0g=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 120,
+      "text": "מאוד מרוצה משיתוף הפעולה, תמיד מקצועיים, יצירתיים עם רעיונות ויוזמות מחוץ לקופסא.\nעם חיוך, בנעימות ורצון לעזור."
+    },
+    {
+      "author": "עידן ברק",
+      "author_url": "https://www.google.com/maps/contrib/109277092472034673436/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocLmXao0WysmIyyi87FGb35m14XdwJWiu9eLHaOW7ekH4gd8_g=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 120,
+      "text": "העבודה עם B.Y מלאה ביצירתיות, מקוריות, אסתטיקה, תוצרים מדוייקים, חוויית עבודה שיתופית, נעימה ומעוררת השראה. תודה גדולה לכל הצוות על הזמינות\nוהאווירה הרגועה, המקצועית והנעימה, וכמובן תודה אישית לגלעד הנהדר שיודע להקשיב, להציע רעיונות חכמים ולתת פתרונות לכל בלת\"מ ומגבלה. תודה רבה!"
+    },
+    {
+      "author": "ilan edry",
+      "author_url": "https://www.google.com/maps/contrib/105312606306461201398/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjVrAMuUVE1W0JLkEchEaKwQOoOkQ34sdhlUip2AIgQQHjUg0ZjKkA=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "אין מילים לתאר את רמת המקצועיות והשירות שקיבלנו. מהרגע הראשון ועד לסיום ההפקה הכול התנהל בצורה מושלמת – עם יחס אישי, הקשבה לכל פרט, יצירתיות, זמינות מלאה וביצוע ברמה הגבוהה ביותר.\n\nהצוות הפך את כל התהליך לחוויה נעימה, עמד בכל ההתחייבויות, סיפק תוצאה מרשימה ואף עלה על כל הציפיות שלנו. אם אתם מחפשים חברת הפקות אמינה, מקצועית ואיכותית שאפשר לסמוך עליה בעיניים עצומות – זו ללא ספק הבחירה הנכונה.\n\n!ממליץ בחום ומחכה כבר לפרויקט הבא יחד"
+    },
+    {
+      "author": "Noga Mannor",
+      "author_url": "https://www.google.com/maps/contrib/106073289792855301661/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjVuV52Ue2uKYfMdnSP4faeoRIBos1zyqWvBrjq6Y5xMjjoXiQk=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "רוצה להמליץ מכל הלב על החברה. עבדנו איתם על סרטון לכנס חשוב במיוחד, תחת לוחות זמנים צפופים ולחץ של הרגע האחרון, והם היו פשוט יוצאי דופן. לאורך כל הדרך הם הפגינו מקצועיות, זמינות, יצירתיות ושירות מצוין, והצליחו להפיק סרטון ברמה גבוהה מאוד, שהעביר את המסר בצורה מדויקת ומרשימה. היה תענוג לעבוד איתם, ואני ממליצה עליהם בחום לכל מי שמחפש שותף מקצועי ואמין להפקה."
+    },
+    {
+      "author": "נהוראי רצון",
+      "author_url": "https://www.google.com/maps/contrib/101099416312888282017/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjU7eNskuNrtvk1r8JcgEk3raLbHLqSzr2yADurWP5FwzH95rFwGBA=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "חוויה מצוינת מתחילת הדרך ועד הסיום. יחס אישי, מקצועיות, אמינות ועמידה בלוחות זמנים. רואים שמדובר בחברה שאכפת לה מהלקוחות שלה. ממליץ בחום ואשמח לעבוד איתם שוב בעתיד."
+    },
+    {
+      "author": "אילנה",
+      "author_url": "https://www.google.com/maps/contrib/103627939318214569605/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocJyvDT9xLyu2iX-BIbn214czYI4-n6F33aqyhmnxXkuosQeqw=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "השתתפתי בחוויה המדהימה של טוני רובינס  ברצוני להמליץ בחום על חוויית ההפקה של אירוע UPW של טוני רובינס בגלילות.\nהאירוע היה ברמה גבוהה מאוד, מוקפד, מקצועי ומאורגן היטב, החל משלב הרישום ועד לסיום. ניתן היה להרגיש את ההשקעה, החשיבה על הפרטים הקטנים והרצון להעניק למשתתפים חוויה משמעותית ומעצימה.\nאני רוצה לציין במיוחד את טלי שמש מצוות ההפקה, תותחית כל שכמו קרן שמש, הייתה מדהימה. טלי הפגינה מקצועיות, סבלנות, זמינות, אכפתיות ויחס אישי יוצא דופן. היא נתנה מענה לכל שאלה ובקשה בחיוך, ברוגע בחיוך ובתחושת שירות אמיתית, מה שתרם רבות לחוויה החיובית של המשתתפים.\nתודה רבה לכל צוות ההפקה על אירוע מעורר השראה, מושקע ומקצועי. בהחלט חוויה שאשמח להמליץ עליה לכל מי שרוצה לקחת חלק באירועים של טוני רובינס. 🌟🙏🏻❤️"
+    },
+    {
+      "author": "Hadas Noch",
+      "author_url": "https://www.google.com/maps/contrib/115872407486290893518/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocLdQcf_n_5GEYK3Jn23QVtYUra3_IN8W_gKfy9k6n74jCl0PQ=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "אין ולא יהיו על הביתנים וההפקות של BY!! גם צוות מדהים שתמיד נותן את כל הנשמה! גלעד, זוהר, שירלי ועוד.\nאני עובדת עם BY שנים, בכל מיני סוגי אירועים שונים - כנסים , הפקות , ביתנים, סרטונים.\nבהכל הם מקצועיים בפרטים הכי קטנים ויעשו הכל שהלקוח יצא מרוצה ! פשוט מדהימים ותודה עליכם."
+    },
+    {
+      "author": "Yahalom Hadar",
+      "author_url": "https://www.google.com/maps/contrib/113710524175604633702/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjUii9CA33D7WyCBqngFkhq9_SNcvcizpCmpyAhys8iSyqVj6hZr3w=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "טלי המפיקה הזמינה אותי כרקדנית לסמינר של טוני רובינס וכאחת שמשתתפת בהרבה סמינרים וחיה את עולמות ההתפתחות האישית, אני רוצה לציין לשבח את טלי על ההפקה המשובחת , הסדר והארגון , תמיד מחייכת , תמיד עונה בנעימות , כל בעיה פותרת מיידית. הרבה זמן לא נתקלתי ברמת הפקה כזו איכותית ( ואני עובדת עם הרבה מפיקים) תודה על ההזדמנות ומקווה להמשך עבודה פורה יחד ❤️"
+    },
+    {
+      "author": "אפי בן שושן",
+      "author_url": "https://www.google.com/maps/contrib/102028764096434027364/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocIKZ7UeLW_schoe_GWidKixT2WKY0omGwOJEpIzKmrNlsxt_g=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "השתתפתי בסמינר של טוני וההפקה היתה מיליון דולר מהרישום ביום הראשון ובמשך  כל הימים דאגה וירידה לפרטים הכי קטנים .\nטלי מסתובבת כל הזמן מוודאת שהכל מתוקתק והכל במקום הנכון ובתיזמון הנכון\nאליפות"
+    },
+    {
+      "author": "Gold Cosmetics",
+      "author_url": "https://www.google.com/maps/contrib/104978375678615251202/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocIWw30vWsFTFRo48QM5KxnhG8x68mUan-Hcoqaoi2jfF9Moeg=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "אחרי שנתיים ברציפות ממליצה בחום, שירות אדיב, יחס טוב ואישי. כל שנה מעצבים את הביתנים הכי מודרניים וחדשניים, הכי מקצועיים בתחום"
+    },
+    {
+      "author": "stein stein",
+      "author_url": "https://www.google.com/maps/contrib/113715705043669387196/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjUfEN7LP-_hzyYoMBLEaSoT_eBTk8j6ZSPWEUrTXn7l9XMQZOlQ=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "טלי היקרה\nהרשי לי להביע את תודתי לבחירה שלך בגברת יהלום לסדנא של טוני,\nעם כל הרגש והעוצמות המתפרצות, העצב והקימה ממנו, דרך החתירה לנפש האדם מול אולם של זרים, היתה זאת יהלום שמיקדה אותנו בחוכמה רגש וחום בין הרצאה להרצאה ובנוכחותה בעצם הפכה את ההרצאות המוקלטות למונגשות, הרי שבלעדיה החוסר של הארוע בלייב היה מורגש כפליים, על כן מחיאות כפיים מצד לצד כמו שמראה יהלום עם קפיצה ענקית לתוך אולם מלא שמחה.\nאתן עשיתן והנגשתן את הארוע.\nזה שלכן.\nועכשיו זה גם של כל הקהל ובזכותכן.\nבהצלחה רבה והלוואי וניפגש שוב בעתיד בעוד ארוע.\nש. שטיין"
+    },
+    {
+      "author": "Reut Tut",
+      "author_url": "https://www.google.com/maps/contrib/117398814091407091586/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjXNG25sKkAm-WmlMrBlD_t7h6UfWMlEsr7OcsNaT-M1c91G8AeMVQ=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "הכרתי את טלי חיה שמש מ YB הפקות באירוע של טוני רובינס ! אין דברים כאלה. הפקות ענקיות, מורכבות, הסנכרון שבוצע שם היה מדהים. הסמינר היה מתוקתק במשך 4 ימים, והכי הכי חשוב - הכל הכל בחיוך. פשוט תענוג"
+    },
+    {
+      "author": "Yael Ziv",
+      "author_url": "https://www.google.com/maps/contrib/112209078410542296887/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocK-C3ucyGnQ0g4BDCyTw7-VrbcFxXzVuMIzr57mUZS0E91H=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "BY האלופים, בונים אצלי בתערוכות ביתנים מהממים. מנהלי הלקוחות תמיד שירותים, נעימים, ממליצה בחום!!"
+    },
+    {
+      "author": "Itay Gavriel",
+      "author_url": "https://www.google.com/maps/contrib/117330918778835522728/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocKtia_LCedo0t7XM6BmOKty70WNjSsE7kCIYxYBP6aY77lBHg=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "פשוט מעולה!! הכל מתוקוק זורם במקום , הצוות ממש איכפתי רואה עובר בין כולם , ואוו !! כל הכבוד"
+    },
+    {
+      "author": "גלית בן שטרית",
+      "author_url": "https://www.google.com/maps/contrib/107576341807515860547/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocKjZuJ7LT9p1dQRcaco4rtEm1rr9OQMP7u1QTF0arWmJ_BsRA=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "וואו איזה שואו מטורף אוירה מטורפת עיצוב מדהים רמה בינלאומית להרגיש בחו\"ל פה בהרצליה שאפו על ההפקה המדהימה 🏆🏆💯 …"
+    },
+    {
+      "author": "דנה טל",
+      "author_url": "https://www.google.com/maps/contrib/109313950270801949528/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjXSpWILVXc94t0gwNTezKXx63Kh0d_qAFGCSNYO6fgIHAFPSFWz=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 180,
+      "text": "אנחנו בדרך חזרה.. אחרי שרקדנו, חגגנו, צברנו חוויות בלתי נשכחות לאירוע גיבוש חברה.\nכולם מחייכים ושמחים.. נמשיך את האופוריה גם בימים הקרובים.\nתודה לכם על הירידה לפרטים הקטנים, על השקט הנפשי, על יצירתיות ומעוף.. וכמובן עמידה בתקציב.\nהרמתם אירוע מלא בסטייל ולב רחב.\nתבקשו את טלי שמש. הייתה צמודה אליי לאורך כל התהליך ולאיתן , דקלה ואייל, רועי.. אתם אלופים."
+    },
+    {
+      "author": "ליאת אושקי",
+      "author_url": "https://www.google.com/maps/contrib/109194070381036254085/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjW0p5tvsnYFk9UFjXtEqQPX9NnfCSdsOLKd8prppm81B7uTRsDY0w=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 210,
+      "text": "אם היה אפשר לתת יותר מ-5 כוכבים , לגמרי הייתי נותנת 😉\nחברת הפקות פשוט אלופים!\nיצירתיים בטירוף, עם רעיונות מקוריים וחשיבה מחוץ לקופסה כל פעם מחדש.\n\nמעבר למקצועיות (שהיא באמת מספר 1), הכי כיף זה האנשים – תמיד בנועם, בחיוך, זמינים ועם מענה מהיר לכל דבר.\nעושים את העבודה מכל הלב, וזה מורגש בכל פרט קטן.\n\nכיף גדול לעבוד איתכם, משפחת BY – התמכרתם ללקוחות מרוצים 😄\nתמשיכו לעשות קסמים! ✨\n\nליאת אושקי\nצמל מדיקל"
+    },
+    {
+      "author": "לימור מ",
+      "author_url": "https://www.google.com/maps/contrib/111539413353497747160/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocKfgL4OJHPdmej1PyzcifvUDVDMpAGakeOMAT2FDkWEpRdcjg=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 210,
+      "text": "איתן, טלי זוהר, גלעד וכל צוות B.Y המדהימים- תודה ענקית על הפקת אירוע חשיפת מיתוג מושלם!! למרות תנאי אי הוודאות המאתגרים שכולנו חווינו, שדרשו יצירתיות, גמישות מחשבתית  ושינויים מיידים, הפקתם לנו אירוע מרגש, סופר מקצועי, ומדוייק, כזה שכל עובדי ריקור יזכרו לעוד שנים רבות קדימה. תודה גדולה על השותפות, על נועם ההליכות, על המקצוענות ובעיקר על היכולת שלכם להפוך את האתגר לאירוע עם נוכחות, משמעות וזיכרון שיישאר איתנו לאורך זמן💙"
+    },
+    {
+      "author": "מירב פפר רגעים (רגע עם אמהות ובנות)",
+      "author_url": "https://www.google.com/maps/contrib/100888167681251481747/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjUmfgXa_I1Af_g6-PkbGj1W0jaahKjrYh4DvqZVPmgmZim3aVo=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 1095,
+      "text": "איתם חלומות מתגשמים!!\nאמיר וזוהר, צוות מהחלומות, מקצוענים בתחומם, בזמינות מטורפת, יצירתיים, שרותיים, נהננו לעבוד יחד כל יום, בתכלס מחכה כבר לפעם הבאה. עמותת עלם לנוער בסיכון"
+    },
+    {
+      "author": "Tania N",
+      "author_url": "https://www.google.com/maps/contrib/102738798384256672151/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjVWB0rSu8YFl-zDzj3TBlGbYQUZhdE5WdeyN7zLxsIWLBp6SJZhQQ=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 1460,
+      "text": "חברה שבמהירות שיא בעקבות המקצועיות, אנושיות, יצירתיות ומענה הופכת לשותפה ולא לעוד ספק.\nאני זוכרת את החששות שלי להרים אירוע השקה ברמה ארצית תוך חודש וחצי, בעקבות שיתוף הפעולה, מענה מהיר, ליווי צמוד פידבקים לא איחרו לבוא על איכות האירוע והשקה\nתודה משפחת BY היקרים! תמשיכו ובגדול!"
+    },
+    {
+      "author": "Luminera Derm",
+      "author_url": "https://www.google.com/maps/contrib/100356210896947975849/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocKbnnP3QIta3IkTKidmJsfU6B94yjVXeUKga28EUJNx2sL0Kw=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 1460,
+      "text": "תודה רבה לחברת BY הפקות על הפקה של נופש חברה יוצא מן הכלל.\nתודה לצוות האלופים - אמיר, אלישבע וקוצ'י על ארגון, תפעול וניהול כל ההפקה, מהשלב הראשוני ועד הסוף.\nאלישבע המהממת, שתמיד הייתה קשובה אלינו, תמיד הייתה זמינה ומצאה פתרון לכל בעיה.\nאמיר, שדאג לניהול ופיקוח כל האירוע וכמובן קוצ'י פצצת אנרגיה, שהוסיף לטיול שלנו אינסוף של צחוק וכיף.\nאנחנו מקבלים מהעובדים תגובות מדהימות.\nאין ספק שאנחנו עוד נעבוד הרבה יחד.\nתודה על הכל,\nצליל ויעל מחברת אלרגן ישראל."
+    },
+    {
+      "author": "Neta Dagan",
+      "author_url": "https://www.google.com/maps/contrib/111296826042014598682/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjULLo_nz-NvWSP33KC-W6BOrG3QyoTEh59kOMxdoEeI9X-VIoU16A=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 0,
+      "text": "חברה ברמה גבוהה, הכל מדויק ומאורגן בכל פרט ופרט. ובעיקר אנשים טובים לעבוד עימם. המלצה חמה"
+    },
+    {
+      "author": "michal zakut",
+      "author_url": "https://www.google.com/maps/contrib/115675566182300494635/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocIcxrBHXqFsFHcdG5cUXbihpcaQ_xQCGq_Yo8HZEtdh6dXGOA=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 0,
+      "text": "🥰🙏😍מיכלי, מעריכים מאוד. …"
+    },
+    {
+      "author": "אבנית יצחק",
+      "author_url": "https://www.google.com/maps/contrib/100687217259377723088/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocK0WmIAnV1UHeiki9ws8U58jxr8u9qdqWWYP00j9Xsbo_sLKg=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 7,
+      "text": "כנס מושקע עם חשיבה לפרטי פרטים. היה כיף"
+    },
+    {
+      "author": "עירית ליבנה",
+      "author_url": "https://www.google.com/maps/contrib/101589943949263730995/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocKygCX75eNfOiOJ090sLenoDKgL00DUpfF5ojH1QADXD71m_w=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 7,
+      "text": "מפגש מכבד, מאורגן לתפארת, מפתיע, מדליק, ושאפו גדול לאירוח של שלומית וצוות טרמינל"
+    },
+    {
+      "author": "Haya Schneider",
+      "author_url": "https://www.google.com/maps/contrib/102632157910400951137/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocJSO7Q4vtZxsOyrYY430tQfKW-5xd_WEcjIxgfhgw80HwzaFQ=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 7,
+      "text": "קרן זוהר,\nצוות מנצח\nחיה שניידר"
+    },
+    {
+      "author": "ענת זיו",
+      "author_url": "https://www.google.com/maps/contrib/109880101429650454273/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjX4vkcCQdHwDVhJdJW4OPft1uKNSNkPbUwI-eVwqLsj8if9zBQl=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 7,
+      "text": "מושללללם\n\nתודה"
+    },
+    {
+      "author": "galit yehezkel",
+      "author_url": "https://www.google.com/maps/contrib/107162469192470443273/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocLIu0bFlhzedAWhAR2t7fdYVQj7NFsoRRUyZOd7vQ_GQSUbPQ=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 7,
+      "text": "🙏🙏 …"
+    },
+    {
+      "author": "Almog Twito",
+      "author_url": "https://www.google.com/maps/contrib/101076518639155333793/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocKkRoNzx2pIjbVzIua6ts9yToo6rDLUraS9b2C6aM5dLXEXNw=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 7,
+      "text": "🙏🙏 …"
+    },
+    {
+      "author": "naama erez",
+      "author_url": "https://www.google.com/maps/contrib/111418401226704734435/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjW4_2i4d3j7M9vSbb5EyMrsZ2qA0FhtyGWpPJ0IMCQJecf8wjdV=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 7,
+      "text": "נעמה המון תודה"
+    },
+    {
+      "author": "Inbal Shnayderman",
+      "author_url": "https://www.google.com/maps/contrib/113998801864869686683/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocICjGC9p4aZxTTHcZNGMJdxfQvW6v-omi53wKiCgmhQeR7ROA=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 7,
+      "text": "ענבל, המון תודה."
+    },
+    {
+      "author": "שחר עידן הדרך לזוגיות מאושרת",
+      "author_url": "https://www.google.com/maps/contrib/102198040554987338540/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjXoiiVxmbvLVc0X3QyfGdc0xbp679c7Cg86Svk9zarDc-1DPfL9=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 14,
+      "text": "מדהים"
+    },
+    {
+      "author": "סיון אוזנה-שטיבל",
+      "author_url": "https://www.google.com/maps/contrib/114866283330419040164/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjUm0nHltaRheBabpDuUMA9PbMqIS6SvjLLFi6K81CcIl448AM8L-A=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 14,
+      "text": "סיוון, תודה רבה על הפידבק."
+    },
+    {
+      "author": "Yael Rozen",
+      "author_url": "https://www.google.com/maps/contrib/112974881155688850692/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocInYn2pLN_nCZrjDsRFFdew-V4evvZQZxIrLdMqRuYDP1aFoA=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 14,
+      "text": "יעל,  תודה רבה"
+    },
+    {
+      "author": "Yoav 7C's",
+      "author_url": "https://www.google.com/maps/contrib/105450843956118486193/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocKRN_Ly4K50i4rcdsiwUOoHOCNosZvtrjClTyKXpWv9kJMAqA=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 21,
+      "text": "מקצוענים, קריאטייבים וכיף לעבוד  - שותפים לדרך"
+    },
+    {
+      "author": "ענת כהן גבור",
+      "author_url": "https://www.google.com/maps/contrib/114371286831846833495/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocLoCCCwc1yF6ElY9wFoPcEK5gYeWocVsTnwRruDl5hephdkMw=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 30,
+      "text": "צוות של מקצוענים. מהחשיבה על הקונספט ועד ההפקה עצמה. יצירתיים, חדשניים ועם לב גדול."
+    },
+    {
+      "author": "אילן שמש",
+      "author_url": "https://www.google.com/maps/contrib/108919902482459386404/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjWxsY35gk_SKQzbkj4ZZcfegNIMp7GJ7te48NBq9kLlXl-u9gldOw=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 30,
+      "text": "טיול מושלם,מאורגן כמו שצריך.\nסיורים מעניינים וכייפים.\nבחירה מעולה.\nתודה לעוסקים בדבר."
+    },
+    {
+      "author": "שירן משה",
+      "author_url": "https://www.google.com/maps/contrib/110262386512402421807/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocIUdv0YDDZGGSUtQM-Oeiw2OUEvtypWmI8lB33qCoX4ncNL4w=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 30,
+      "text": "תודה רבה.\nארגון מושלם.\nלא היה חסר כלום.\nסיורים כייפים."
+    },
+    {
+      "author": "חן חיים שמש",
+      "author_url": "https://www.google.com/maps/contrib/110159428245203359939/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocK-FJJpx8FCiWs2fiqg0nPchnKtiG-1wWxxw-t1szssVFR23Q=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 30,
+      "text": "הפקה מצוינת מומלץ מאוד"
+    },
+    {
+      "author": "Vaskaniya Dawar",
+      "author_url": "https://www.google.com/maps/contrib/115948913154440437375/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjUxuiAcxJf6dOp9NjYU1zxDSoj1kreBF5POFohh6_LOTWreAdA=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 30,
+      "text": "🙏🙏 …"
+    },
+    {
+      "author": "David Armon",
+      "author_url": "https://www.google.com/maps/contrib/107405912630957918816/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjWOUFrst2pHL2kXARqQe-yu0KC0xZwiWgAW3gWuHC0x293d22U=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 30,
+      "text": "🙏🙏 …"
+    },
+    {
+      "author": "Madrid",
+      "author_url": "https://www.google.com/maps/contrib/111432707284772355056/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocL2_rAT21luSXVhX6YRhTTIficPhoHM3ZZocZEuvq-E50BXew=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 30,
+      "text": "🙏🙏 …"
+    },
+    {
+      "author": "ארז שלם (ארז שלם)",
+      "author_url": "https://www.google.com/maps/contrib/116179206080241603640/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjV4oomM3a1QpHUlRWBN0F3i63h722hN9UonSS5K_J98inx7DtIs=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 90,
+      "text": "תודה ארז"
+    },
+    {
+      "author": "Ofir Leitner",
+      "author_url": "https://www.google.com/maps/contrib/102480765936166788407/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjXLY5Spkx_0akhKIAzh1SW7YumWvo-4ulZHZAL6TUsUcHlSjX0=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 120,
+      "text": "גלעד והצוות בנו ביתן ברמה גבוהה והיו קשובים לבקשות הלקוח"
+    },
+    {
+      "author": "Aviva Moldawsky",
+      "author_url": "https://www.google.com/maps/contrib/110200623415848770605/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocKtn3rk0M8H9OGKurbl8LRExJQTbMH_9SG8KtT8mlxBQ4NJCA=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 120,
+      "text": "🙏🙏🙏 …"
+    },
+    {
+      "author": "Oshrit Abergel",
+      "author_url": "https://www.google.com/maps/contrib/101502766520753549879/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocLYRT9_Vtt3ZZR5yrY0VxLlQP_3IwviKDfhIE2Lo7H7gXihvg=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 120,
+      "text": "🙏🙏 …"
+    },
+    {
+      "author": "ליאת הרשקו",
+      "author_url": "https://www.google.com/maps/contrib/106159667141465220895/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocIdLJijYgjOUuPXe4pdK689_y2hJV-LUy3Jy_JJgbA_4wCESw=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 120,
+      "text": "ליאת🥰 …"
+    },
+    {
+      "author": "בר שובל",
+      "author_url": "https://www.google.com/maps/contrib/104844016692694689894/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocIfmvanp1nv6PIPoFyw8Dj-uLA6llVDbhU0OAv4McK-Li6akw=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 120,
+      "text": "🙏🙏 …"
+    },
+    {
+      "author": "שירי אייל",
+      "author_url": "https://www.google.com/maps/contrib/111216109933815329637/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocLb6AgnwkhdfsJoPKbFkdD_2692KG9djWwjbONgebrprhOMGw=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "אני רוצה לפרגן לטלי המפיקה עשתה איתנו כנס בסינמה סיטי סופר מקצועית,נעימה כיף לעבוד איתה"
+    },
+    {
+      "author": "liat braw",
+      "author_url": "https://www.google.com/maps/contrib/106118957807100786769/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocKDFIY0USRMAg87UqmoP29AZ-D6gwPxQLPrNiVJbr1X_GRiKA=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "עובדת איתכם כבר 10 שנים, רעיונות גדולים , אנשים מהממים ומסירות ללקוחות"
+    },
+    {
+      "author": "נופר מכלוף",
+      "author_url": "https://www.google.com/maps/contrib/103955749716502998765/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjWIMMJn59w316SGLkgrQdWDcRJd9QFlEcdxoWZf-0087M8wOVrO=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "סופר מקצועיים! אוהבים לעבוד איתם, ראש שקט."
+    },
+    {
+      "author": "Ayelet Rosenbaum",
+      "author_url": "https://www.google.com/maps/contrib/109462412611907459638/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocL6lpscCvnm_kxGDx7SUA3iel25mzaSW0x1_Dqqo-MBqqSQoQ=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "רעיונות ופתרונות יצירתיים, עבודה בשיתוף פעולה וזמינות גבוהה."
+    },
+    {
+      "author": "Shir Twig",
+      "author_url": "https://www.google.com/maps/contrib/117665555465949345441/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjW0MVkMZrWrYEC9MLsMAmPkyBGnOlG6a7rvA9qMxbC5QYZjwHXi=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "ארגון ברמה גבוהה, הכל תוקתק. כל הכבוד!"
+    },
+    {
+      "author": "Avigail Melamed",
+      "author_url": "https://www.google.com/maps/contrib/100819078825023273406/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocIJOhVGUX8gooy_ENnvYSbPG0JIz6MHBByotNtJvTgT52B7bg=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "חווית עבודה מצוינת. שרות ומקצוענות ."
+    },
+    {
+      "author": "Olga Pavlinova",
+      "author_url": "https://www.google.com/maps/contrib/112412634412709492115/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjXRSaV5qIMB-wkN3TZ4Veiy070cum-7VCWs9PqtH50oH1JsYvH9=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "Great event team! Responsible, reliable and always eager to help!"
+    },
+    {
+      "author": "Katia Naveh",
+      "author_url": "https://www.google.com/maps/contrib/100574176649669102407/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjXu-FYZ1YWlr9Z79MO4ZH_GUVbXKercludTfKzwtUt-RqDn_fgu4w=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "שירות מעולה!"
+    },
+    {
+      "author": "Yael Piastro",
+      "author_url": "https://www.google.com/maps/contrib/112305512021086415213/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjXjbkbS0xECBZQaGYojDu0JLYtJNeKUoDgsiaG5Do3zYD0AjgvR4A=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "🤩 …"
+    },
+    {
+      "author": "מורן ספקטורובסקי",
+      "author_url": "https://www.google.com/maps/contrib/102064989297167278267/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocLuHvhL0UeCpxPjVcGxpPMoC6aH-n9LK-1G_8OB__lX729BGg=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "מורן, תודה על הביקורת."
+    },
+    {
+      "author": "Viki Segal",
+      "author_url": "https://www.google.com/maps/contrib/102170077626112677733/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocJhJDks5dRMHUzHahBCvunDjZSAuty_NNCbCqyj-MAIUb1VbA=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "🤩 …"
+    },
+    {
+      "author": "aradjoel",
+      "author_url": "https://www.google.com/maps/contrib/118124859391522113727/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjW4pNDxo9KYy3INEWWuscpLJFEfz1AuezqALoskkfcNhHDt3XHvGw=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 150,
+      "text": "🤩 …"
+    },
+    {
+      "author": "רוב רוי",
+      "author_url": "https://www.google.com/maps/contrib/115216456284886235608/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjVYg9yG7Q4udjZUsh0ok4YzahVVwBpjXFv48RPpTDjWtsqDLCHX6A=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 180,
+      "text": "תודה רבה על פעילות מדהימה."
+    },
+    {
+      "author": "niv kimhi",
+      "author_url": "https://www.google.com/maps/contrib/114619752893190039613/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocLhUNHCjv--V5xYM6M4_BV6gyy362lv_EmLSy1NtvjIZ6vNdA=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 180,
+      "text": "ניב, מעריכים מאוד."
+    },
+    {
+      "author": "PAVEL CHERTOK",
+      "author_url": "https://www.google.com/maps/contrib/107693430068393948746/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocJEtoRBu1ZBdh-ZMFIGLxGwrLjENbnGRFkdl9qdtODIdj8o2ig=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 180,
+      "text": "פבל תודה רבה"
+    },
+    {
+      "author": "শামসুদ্দিন মোল্লা",
+      "author_url": "https://www.google.com/maps/contrib/113503747649577909370/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjXD3eG9hZF7WyqoZHSz1l2RwYtj6IUqjwbsR2pRkZLEHy7xywuo=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 210,
+      "text": "תודה"
+    },
+    {
+      "author": "Payel Das",
+      "author_url": "https://www.google.com/maps/contrib/107159892778090564403/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocJXkWnPKjMhJuA5LDJP8nHu12PfTEzO2507SV5wij3fBhwXOw=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 270,
+      "text": "🤩 …"
+    },
+    {
+      "author": "שושנה בסטקר",
+      "author_url": "https://www.google.com/maps/contrib/115771410622750462438/reviews",
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocIm3eXdyhwf1LUd7HM0MJ3JhCmwbCa7zAzsKmaj_4_jhjQNrw=w96-h96-p-rp-mo-br100",
+      "rating": 4,
+      "age_days": 365,
+      "text": "😍 …"
+    },
+    {
+      "author": "התאנה - ארועים וקייטרינג",
+      "author_url": "https://www.google.com/maps/contrib/106468785201282770528/reviews",
+      "photo": "https://lh3.googleusercontent.com/a-/ALV-UjVuy05vlwhX1A1gttfvoX8rS4G0ATA9_hSJjOOB9V55pmW2web2lg=w96-h96-p-rp-mo-br100",
+      "rating": 5,
+      "age_days": 1460,
+      "text": "חברה מעולה להפקות וימי גיבוש, מומלצים בחום."
+    }
+  ]
 }

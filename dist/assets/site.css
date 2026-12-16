@@ -2850,3 +2850,90 @@ html[dir="ltr"] .top::before { transform-origin: 0 50%; background: linear-gradi
   .dnav-mega .dnav-sub.cols-2 { width: auto; }
   .dnav-panel .dnav-all span { white-space: nowrap; }
 }
+
+/* ===== Reviews v2: Google badge, edge-to-edge rail of refined cards, progress line + counter ===== */
+.rv2 { --rv-pad: max(var(--gutter, 22px), calc((100vw - var(--max, 1320px)) / 2)); padding-block: clamp(84px,9vw,144px) !important; border: 0 !important; overflow: hidden; }
+.rv2 .wrap { width: auto; max-width: none; margin: 0; padding-inline: var(--rv-pad); }
+.rv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px 48px; flex-wrap: wrap; margin-bottom: clamp(36px,4vw,60px); }
+.rv-head h2 { margin: 0; font-size: clamp(40px,5.2vw,80px); font-weight: 200; letter-spacing: -.05em; line-height: 1; }
+.rv-head .pband-en { display: inline-flex; margin-bottom: 16px; }
+/* Google rating badge */
+.rv-badge { display: flex; align-items: center; gap: 18px; padding: 14px 16px 14px 24px; border-radius: 22px; background: var(--surface, #F5F2ED); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px #0b0c0e0f, 0 24px 50px -34px #0b0c0e66; }
+html[dir="rtl"] .rv-badge { padding: 14px 24px 14px 16px; }
+.rv-badge-g { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px #0b0c0e0d, 0 8px 18px -12px #0b0c0e59; flex: none; }
+.rv-badge-score { display: grid; gap: 6px; padding-inline-end: 18px; border-inline-end: 1px solid #0b0c0e1a; }
+.rv-badge-score strong { font-size: 2.6rem; font-weight: 200; letter-spacing: -.05em; line-height: .9; color: #0b0c0e; }
+.rv-badge-meta { display: grid; gap: 8px; justify-items: start; font-size: .86rem; color: var(--muted, #5d5f64); }
+.rv-all { display: inline-flex; align-items: center; gap: 8px; color: #0b0c0e; font-weight: 500; font-size: .84rem; text-decoration: none; }
+.rv-all::after { content: ""; width: 13px; height: 13px; background: currentColor; -webkit-mask: var(--arr-go) center / contain no-repeat; mask: var(--arr-go) center / contain no-repeat; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.rv-all:hover { color: #1e3a5f; }
+.rv-all:hover::after { transform: translateX(calc(var(--arr-dir) * 3px)); }
+/* stars: deep brand blue, crisp vector */
+.rv-stars { display: inline-flex; gap: 2px; color: #1e3a5f; }
+.rv-stars i { display: block; width: 15px; height: 15px; }
+.rv-stars svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.rv-stars i.off { color: #0b0c0e26; }
+.rv-stars-lg i { width: 17px; height: 17px; }
+
+/* rail */
+.rv-stage { position: relative; }
+.rv-track { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(300px, 30vw, 430px); gap: clamp(14px,1.5vw,22px); align-items: start; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--rv-pad); padding: 6px var(--rv-pad) 30px; scrollbar-width: none; }
+.rv-track::-webkit-scrollbar { display: none; }
+.rv-track:focus-visible { outline: none; }
+.rv-track:focus-visible .rv-card:first-child { outline: 2px solid #8fb3dc; outline-offset: 3px; }
+
+/* card */
+.rv-card { position: relative; margin: 0; display: flex; flex-direction: column; min-height: 340px; padding: clamp(26px,2.3vw,34px); border-radius: 24px; scroll-snap-align: start;
+  background: linear-gradient(180deg, #F7F5F1 0%, #F2EEE8 100%); box-shadow: inset 0 1px 0 #ffffffe6, 0 0 0 1px #0b0c0e0d, 0 30px 60px -44px #0b0c0e73;
+  transition: transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .6s cubic-bezier(.2,.7,.2,1); }
+.rv-card::before { content: ""; position: absolute; top: clamp(58px,5vw,70px); inset-inline-start: clamp(22px,2vw,30px); width: 46px; height: 36px; opacity: .14; pointer-events: none;
+  background: linear-gradient(135deg, #2f5d94, #1e3a5f); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 36'%3E%3Cpath d='M0 36V22C0 9.6 6.2 2.3 18.6 0l2 4.4C13.7 6.3 10.2 10.4 9.9 17H19v19H0zm27 0V22c0-12.4 6.2-19.7 18.6-22l.4 4.4C39.7 6.3 37.2 10.4 36.9 17H46v19H27z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 36'%3E%3Cpath d='M0 36V22C0 9.6 6.2 2.3 18.6 0l2 4.4C13.7 6.3 10.2 10.4 9.9 17H19v19H0zm27 0V22c0-12.4 6.2-19.7 18.6-22l.4 4.4C39.7 6.3 37.2 10.4 36.9 17H46v19H27z'/%3E%3C/svg%3E") center / contain no-repeat; }
+@media (hover: hover) { .rv-card:hover { transform: translateY(-6px); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px #0b0c0e14, 0 44px 70px -42px #0b0c0e8c; } }
+.rv-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: clamp(26px,2.4vw,34px); }
+.rv-g { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #0b0c0e0d, 0 6px 14px -10px #0b0c0e66; }
+.rv-quote { position: relative; margin: 0; flex: 1; }
+.rv-quote p { margin: 0; white-space: pre-line; font-size: clamp(16px,1.12vw,17.5px); font-weight: 300; line-height: 1.8; color: #1b1d21; display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+.rv-card.is-open .rv-quote p { -webkit-line-clamp: unset; display: block; }
+.rv-more { align-self: flex-start; margin-top: 14px; padding: 0 0 2px; border: 0; background: linear-gradient(currentColor, currentColor) right bottom / 100% 1px no-repeat; color: #1e3a5f; font: 500 .84rem/1.4 inherit; font-family: inherit; cursor: pointer; transition: background-size .4s cubic-bezier(.2,.7,.2,1); }
+html[dir="ltr"] .rv-more { background-position: left bottom; }
+.rv-more:hover { background-size: 0 1px; }
+.rv-more:focus-visible { outline: 2px solid #8fb3dc; outline-offset: 3px; border-radius: 2px; }
+.rv-by { display: flex; align-items: center; gap: 14px; margin-top: 26px; padding-top: 22px; border-top: 1px solid #0b0c0e14; }
+.rv-avatar { position: relative; flex: none; width: 46px; height: 46px; border-radius: 50%; padding: 2px; background: linear-gradient(140deg, #8fb3dc, #1e3a5f); }
+.rv-avatar img, .rv-initial { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #F4F1EC; background: #1e3a5f; color: #fff; font-weight: 500; }
+.rv-name { display: grid; gap: 3px; min-width: 0; }
+.rv-name a, .rv-name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #0b0c0e; font-weight: 500; font-size: .96rem; text-decoration: none; }
+.rv-name a:hover { color: #1e3a5f; }
+.rv-name small { font-size: .74rem; letter-spacing: .02em; color: #0b0c0e80; }
+
+/* footer: progress line, counter, controls */
+.rv-foot { display: flex; align-items: center; gap: 22px; margin-top: clamp(10px,1.4vw,18px); }
+.rv-progress { position: relative; flex: 1; height: 1px; background: #0b0c0e1f; border-radius: 1px; overflow: hidden; }
+.rv-progress span { position: absolute; inset-block: 0; inset-inline-start: 0; width: 100%; background: linear-gradient(90deg, #8fb3dc, #1e3a5f); transform-origin: 100% 50%; transform: scaleX(var(--rvp, .08)); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+html[dir="ltr"] .rv-progress span { transform-origin: 0 50%; }
+.rv-progress { height: 2px; }
+.rv-count { flex: none; font-size: .8rem; letter-spacing: .14em; color: #0b0c0e80; font-variant-numeric: tabular-nums; direction: ltr; }
+.rv-count b { font-weight: 500; color: #0b0c0e; }
+.rv-foot .rail-controls { margin: 0; flex: none; }
+.rv-foot .rail-controls button { width: 50px; height: 50px; }
+
+@media (max-width: 760px) {
+  .rv-head { align-items: flex-start; }
+  .rv-badge { width: 100%; gap: 14px; padding: 12px 14px !important; }
+  .rv-badge-g { width: 46px; height: 46px; }
+  .rv-badge-score strong { font-size: 2.1rem; }
+  .rv-badge-score { padding-inline-end: 14px; }
+  .rv-track { grid-auto-columns: 84%; }
+  .rv-card { min-height: 0; padding: 24px; border-radius: 20px; }
+  .rv-quote p { -webkit-line-clamp: 8; }
+  .rv-foot .rail-controls { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .rv-card, .rv-progress span { transition: none; } }
+/* reviews v2 refinements */
+.rv-card { min-height: clamp(400px, 31vw, 430px); }
+.rv-card::before { top: auto; bottom: 96px; inset-inline-start: auto; inset-inline-end: clamp(24px,2.2vw,32px); width: 78px; height: 60px; opacity: .07; }
+.rv-quote p[dir="ltr"] { text-align: left; }
+.rv-quote p { text-align: start; }
+@media (max-width: 760px) { .rv-card { min-height: 380px; } .rv-card::before { bottom: 88px; width: 60px; height: 46px; } }
+.rv-card::before { opacity: .055; }
+.rv-more[hidden] { display: none; }

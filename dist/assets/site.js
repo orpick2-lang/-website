@@ -567,3 +567,44 @@ for (const input of document.querySelectorAll('[data-cv]')) {
   }
   document.addEventListener('click', (event) => { if (!event.target.closest('.dnav-item')) items.forEach((item) => close(item)); });
 })();
+
+// Reviews v2: "read more" toggles, scroll progress line and counter
+(() => {
+  const band = document.querySelector('.rv2');
+  if (!band) return;
+  const track = band.querySelector('.rv-track');
+  const cards = [...track.querySelectorAll('.rv-card')];
+  const bar = band.querySelector('.rv-progress');
+  const count = band.querySelector('.rv-count b');
+  track.addEventListener('click', (event) => {
+    const more = event.target.closest('.rv-more');
+    if (!more) return;
+    const card = more.closest('.rv-card');
+    const open = card.classList.toggle('is-open');
+    more.setAttribute('aria-expanded', String(open));
+    more.textContent = open ? 'הצגת פחות' : 'להמשך קריאה';
+  });
+  // show "read more" only where the text is actually clamped
+  const clampCheck = () => cards.forEach((card) => {
+    if (card.classList.contains('is-open')) return;
+    const p = card.querySelector('.rv-quote p'), more = card.querySelector('.rv-more');
+    if (p && more) more.hidden = p.scrollHeight <= p.clientHeight + 2;
+  });
+  clampCheck();
+  window.addEventListener('resize', clampCheck, { passive: true });
+  document.fonts?.ready.then(clampCheck);
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const max = track.scrollWidth - track.clientWidth;
+    const pos = Math.abs(track.scrollLeft);
+    const visible = Math.max(1, track.clientWidth / (cards[0]?.offsetWidth || 1));
+    const ratio = max > 0 ? pos / max : 1;
+    bar?.style.setProperty('--rvp', Math.max(visible / cards.length, ratio).toFixed(4));
+    const index = Math.min(cards.length, Math.round(ratio * (cards.length - Math.floor(visible))) + 1);
+    if (count) count.textContent = String(index).padStart(2, '0');
+  };
+  track.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  update();
+})();

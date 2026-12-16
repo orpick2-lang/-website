@@ -698,32 +698,45 @@ def pillar_band(anchor, english, title, desc, parent, items, tone, cols, feature
             f'<div class="pgrid cols-{cols}">{"".join(cards)}</div></div></section>')
 
 
+GOOGLE_G = '<svg viewBox="0 0 48 48" width="{s}" height="{s}" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>'
+
+
 def reviews_section():
     data_file = Path('reviews.json')
     if not data_file.exists():
         return '', None
     data = json.loads(data_file.read_text())
-    reviews = [r for r in data.get('reviews', []) if r.get('text')]
+    reviews = [r for r in data.get('reviews', []) if r.get('text') and (r.get('rating') or 5) >= 4]
     if not reviews:
         return '', None
-    def stars(n):
+    star = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.3 5.8.68-4.29 3.96 1.15 5.73L10 14.4l-5.13 2.87 1.15-5.73L1.73 7.58l5.8-.68z"/></svg>'
+    def stars(n, cls='rv-stars'):
         n = round(n or 0)
-        return f'<span class="stars" role="img" aria-label="{n} מתוך 5 כוכבים">' + '★' * n + '<span class="off">' + '★' * (5 - n) + '</span></span>'
-    cards = ''.join(
-        f'<figure class="review"><div class="review-top">{stars(r.get("rating"))}<span class="review-when">{e(r.get("when",""))}</span></div>'
-        f'<blockquote><p>{e(r["text"])}</p></blockquote>'
-        f'<figcaption>' + (f'<img src="{href(r["photo"])}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">' if r.get('photo') else '<span class="avatar" aria-hidden="true">' + e(r.get('author', '?')[:1]) + '</span>')
-        + (f'<a href="{href(r["author_url"])}">{e(r.get("author",""))}</a>' if r.get('author_url') else f'<span>{e(r.get("author",""))}</span>')
-        + '<span class="g-mark" role="img" aria-label="ביקורת מ-Google"><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span></figcaption></figure>'
-        for r in reviews)
+        return f'<span class="{cls}" role="img" aria-label="{n} מתוך 5 כוכבים">' + ''.join(('<i class="off">' if k >= n else '<i>') + star + '</i>' for k in range(5)) + '</span>'
+    def card(i, r):
+        name = r.get('author', '')
+        avatar = (f'<img src="{href(r["photo"])}" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">' if r.get('photo')
+                  else f'<span class="rv-initial" aria-hidden="true">{e(name[:1] or "?")}</span>')
+        who = f'<a href="{href(r["author_url"])}" rel="nofollow noopener" target="_blank">{e(name)}</a>' if r.get('author_url') else f'<span>{e(name)}</span>'
+        long = len(r['text']) > 260
+        return (f'<figure class="rv-card{" is-long" if long else ""}"><div class="rv-card-top">{stars(r.get("rating"))}'
+                f'<span class="rv-g" role="img" aria-label="ביקורת מ-Google">{GOOGLE_G.format(s=18)}</span></div>'
+                f'<blockquote class="rv-quote"><p dir="{"rtl" if re.search("[\u0590-\u05FF]", r["text"]) else "ltr"}">{e(r["text"])}</p></blockquote>'
+                + '<button type="button" class="rv-more" aria-expanded="false" hidden>להמשך קריאה</button>'
+                + f'<figcaption class="rv-by"><span class="rv-avatar">{avatar}</span><span class="rv-name">{who}<small>ביקורת ב-Google</small></span></figcaption></figure>')
+    cards = ''.join(card(i, r) for i, r in enumerate(reviews))
     rating, count, url = data.get('rating'), data.get('count'), data.get('url', '')
-    summary = (f'<div class="rv-summary"><strong>{rating:.1f}</strong>{stars(rating)}<span>{count} ביקורות ב-Google</span>'
-               + (link('לכל הביקורות', url, 'textlink') if url else '') + '</div>') if rating else ''
-    html_out = f'''<section class="section wrap reviews" data-rail aria-labelledby="reviews-t">
-<div class="sectionhead"><div><span class="pband-en" lang="en" dir="ltr">TESTIMONIALS</span><h2 id="reviews-t">לקוחות מספרים</h2></div>{summary}</div>
-<div data-rail-controls hidden class="rail-controls"><button type="button" data-scroll="back" aria-label="הקודם"><span aria-hidden="true">›</span></button><button type="button" data-scroll="forward" aria-label="הבא"><span aria-hidden="true">‹</span></button></div>
-<div class="rail-track review-track" data-rail-scroll tabindex="0" aria-label="ביקורות מ-Google">{cards}</div>
-<p class="rv-source">ביקורות אמיתיות מתוך פרופיל B.Y ב-Google Business.</p></section>'''
+    badge = (f'<div class="rv-badge"><span class="rv-badge-g">{GOOGLE_G.format(s=30)}</span>'
+             f'<div class="rv-badge-score"><strong>{rating:.1f}</strong>{stars(rating, "rv-stars rv-stars-lg")}</div>'
+             f'<div class="rv-badge-meta"><span>{count} ביקורות ב-Google</span>'
+             + (f'<a class="rv-all" href="{href(url)}" rel="noopener" target="_blank">לכל הביקורות</a>' if url else '') + '</div></div>') if rating else ''
+    total = f'{len(reviews):02d}'
+    html_out = (f'<section class="section reviews rv2" data-rail aria-labelledby="reviews-t"><div class="wrap">'
+                f'<div class="rv-head"><div><span class="pband-en" lang="en" dir="ltr">TESTIMONIALS</span><h2 id="reviews-t">לקוחות מספרים</h2></div>{badge}</div></div>'
+                f'<div class="rv-stage"><div class="rail-track rv-track" data-rail-scroll tabindex="0" aria-label="ביקורות לקוחות מ-Google">{cards}</div></div>'
+                f'<div class="wrap rv-foot"><div class="rv-progress" aria-hidden="true"><span></span></div><span class="rv-count" aria-hidden="true"><b>01</b> / {total}</span>'
+                '<div data-rail-controls hidden class="rail-controls"><button type="button" data-scroll="back" aria-label="הקודם"><span aria-hidden="true">›</span></button>'
+                '<button type="button" data-scroll="forward" aria-label="הבא"><span aria-hidden="true">‹</span></button></div></div></section>')
     return html_out, None
 
 
@@ -969,7 +982,13 @@ SC_EN = {'הפקות וידאו 3D': '3D VIDEO', 'סרטוני תדמית': 'BRA
          'Smart LED': 'SMART LED', 'חנויות ופופ-אפים': 'RETAIL & POP-UPS'}
 
 
+# pages where the sub-category cards band is not shown (by request)
+SUBCATS_HIDE = {'/project_type/ביתנים-ותערוכות/'}
+
+
 def subcategory_strip(path):
+    if path in SUBCATS_HIDE:
+        return ''
     """Main categories: their sub-categories as a visual strip right under the hero."""
     if path in SUBCAT_CARDS:
         return service_cards(path)
