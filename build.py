@@ -960,6 +960,10 @@ SUBCAT_CARDS = {
 }
 
 
+SVC_EN = {'אירועי חברה': 'CORPORATE EVENTS', 'כנסים ממשלתיים': 'GOVERNMENT CONFERENCES', 'אירועים משודרים': 'BROADCAST EVENTS',
+          'נופש/אינסנטיב בארץ ובחו"ל': 'RETREATS & INCENTIVES', 'אירועי השקה': 'LAUNCH EVENTS'}
+
+
 def service_cards(path):
     found = group_parent(path)
     label = found[0] if found else ''
@@ -967,14 +971,16 @@ def service_cards(path):
     for i, (title, slug, desc) in enumerate(SUBCAT_CARDS[path]):
         address = category_path(slug)
         pic = CATEGORY_COVER.get(address, '')
-        img = f'<span class="svc-card-img"><img src="{href(pic)}" alt="" loading="lazy" decoding="async"></span>' if pic else ''
-        cards.append(f'<li><a class="svc-card" href="{href(address)}">{img}<span class="svc-card-body"><span class="svc-card-n">{i + 1:02d}</span>'
-                     f'<h3>{e(title)}</h3><p>{e(desc)}</p><span class="svc-card-go">לתחום <span aria-hidden="true">←</span></span></span></a></li>')
+        media = (f'<img src="{href(pic)}" alt="" loading="lazy" decoding="async">' if pic else '<i aria-hidden="true"></i>')
+        en = SVC_EN.get(title, '')
+        cards.append(f'<li class="svc2-item{" is-wide" if i < 2 else ""}"><a class="svc2" href="{href(address)}"><span class="svc2-media">{media}</span>'
+                     f'<span class="svc2-body"><span class="svc2-meta"><span class="svc2-n">{i + 1:02d}</span>' + (f'<span class="svc2-en" lang="en" dir="ltr">{en}</span>' if en else '') + '</span>'
+                     f'<h3>{e(title)}</h3><p>{e(desc)}</p><span class="svc2-go" aria-hidden="true">←</span></span></a></li>')
     listed = {category_path(slug) for _, slug, _ in SUBCAT_CARDS[path]}
     extra = [(c, category_path(slug)) for c, slug in (found[1] if found else []) if category_path(slug) not in listed]
-    more = ('<p class="svc-more"><span>עוד בתחום:</span>' + ''.join(link(c, a) for c, a in extra) + '</p>') if extra else ''
-    return (f'<section class="subcats svc-cards-band" aria-labelledby="subcats-t"><div class="wrap"><div class="subcats-head"><span class="pband-en" lang="en" dir="ltr">OUR SERVICES</span>'
-            f'<h2 id="subcats-t">התחומים שלנו ב{e(label)}</h2></div><ul class="svc-cards">{"".join(cards)}</ul>{more}</div></section>')
+    more = ('<div class="svc2-more"><span class="svc2-more-t">עוד בתחום</span>' + ''.join(f'<a href="{href(a)}"><span>{e(c)}</span><i aria-hidden="true"></i></a>' for c, a in extra) + '</div>') if extra else ''
+    return (f'<section class="subcats svc-cards-band svc2-band" aria-labelledby="subcats-t"><div class="wrap"><div class="subcats-head svc2-head"><span class="pband-en" lang="en" dir="ltr">OUR SERVICES</span>'
+            f'<h2 id="subcats-t">התחומים שלנו ב{e(label)}</h2></div><ul class="svc2-grid" data-rail-scroll>{"".join(cards)}</ul>{more}</div></section>')
 
 
 SC_EN = {'הפקות וידאו 3D': '3D VIDEO', 'סרטוני תדמית': 'BRAND FILMS', 'סרטוני מוצר': 'PRODUCT FILMS', 'סרטוני AI לחברות': 'AI VIDEO',
