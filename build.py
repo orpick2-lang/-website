@@ -796,9 +796,7 @@ def write_home():
         ('איך עובד תכנון ביתן לתערוכה?', SERVICES['booths'][4]),
         ('מה מפיק הסטודיו לתוכן ווידאו?', SERVICES['studio'][4]),
         ('אילו כנסים B.Y מפיקה?', SERVICES['conferences'][4]+' '+SERVICES['medical'][4])]
-    faq_html=''.join(f'<details class="faq-item"{" open" if i==0 else ""}><summary>{e(q)}</summary><div><p>{e(a)}</p></div></details>' for i,(q,a) in enumerate(qa))
-    facts=f'''<section class="section wrap home-faq" aria-labelledby="faq-t"><div class="faq-grid"><div class="faq-head"><span class="pband-en" lang="en" dir="ltr">FAQ</span><h2 id="faq-t">שאלות ותשובות</h2><p>לא מצאתם תשובה? {contact_link('דברו איתנו','home_faq','textlink')}</p></div>
-<div class="faq-list">{faq_html}</div></div></section>'''
+    facts=faq_block([(e(q), f'<p>{e(a)}</p>') for q,a in qa], 'he', anchor='faq', extra_class='home-faq', placement='home_faq')
     home_faq={'@type':'FAQPage','@id':BASE+'/#faq','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in qa]}
     webpage={'@type':'WebPage','@id':BASE+'/#webpage','url':BASE+'/','name':'B.Y הפקות ותוכן | הפקת אירועי חברה, כנסים, ביתנים ותוכן','inLanguage':'he','isPartOf':{'@id':BASE+'/#website'},'about':{'@id':BASE+'/#organization'},'primaryImageOfPage':BASE+'/assets/showreel-poster-1280.webp'}
     clientlist={'@type':'ItemList','name':'בין לקוחותינו','itemListElement':[{'@type':'ListItem','position':i+1,'name':n} for i,n in enumerate(named)]}
@@ -928,11 +926,22 @@ def original_category(path):
     return item,lead,body,faq
 
 
+def faq_block(items, lang='he', anchor='', extra_class='', placement='faq', blurb=''):
+    """Shared FAQ layout: sticky intro column + refined accordion. items = [(question_html, answer_html)]."""
+    he = lang == 'he'
+    qa = ''.join(f'<details class="faq-item"{" open" if i == 0 else ""}><summary><span class="faq-q">{q}</span><span class="faq-x" aria-hidden="true"></span></summary><div class="faq-a2">{a}</div></details>' for i, (q, a) in enumerate(items))
+    cta = contact_link('דברו איתנו', placement, 'faq-cta') if he else en_contact_link('Talk to us', placement, 'faq-cta')
+    blurb = blurb or ('לא מצאתם תשובה לשאלה שלכם? נשמח לענות על כל שאלה ולהתאים פתרון בדיוק לצורך שלכם.' if he else "Didn't find your answer? We'd be happy to help and tailor a solution to your needs.")
+    marker = f' id="{anchor}"' if anchor else ''
+    return (f'<section class="section faq2{(" " + extra_class) if extra_class else ""}"{marker} aria-labelledby="{anchor or "faq"}-t"><div class="wrap faq2-grid">'
+            f'<div class="faq2-head"><span class="pband-en" lang="en" dir="ltr">FAQ</span><h2 id="{anchor or "faq"}-t">{"שאלות ותשובות" if he else "Questions & answers"}</h2>'
+            f'<p>{e(blurb)}</p>{cta}</div><div class="faq-list faq2-list">{qa}</div></div></section>')
+
+
 def category_faq(faq,path,lang='he'):
     if not faq:
         return ''
-    questions=''.join(f'<details class="faq-item"><summary>{e(pretty(record["question"]))}</summary><div>{sanitize(record["answer"],path)}</div></details>' for record in faq)
-    return section('שאלות ותשובות' if lang=='he' else 'Questions and answers',f'<div class="faq-list">{questions}</div>',anchor='category-faq')
+    return faq_block([(e(pretty(r["question"])), sanitize(r["answer"], path)) for r in faq], lang, anchor='category-faq', placement='category_faq')
 
 
 CATEGORY_FILTERS = {
@@ -971,7 +980,7 @@ def svc2_band(label, items, more=''):
     for i, (title, address, desc, pic, en) in enumerate(items):
         media = (f'<img src="{href(pic)}" alt="" loading="lazy" decoding="async">' if pic else '<i aria-hidden="true"></i>')
         cards.append(f'<li class="svc2-item{" is-wide" if i < wide else ""}"><a class="svc2" href="{href(address)}"><span class="svc2-media">{media}</span>'
-                     f'<span class="svc2-body"><span class="svc2-meta"><span class="svc2-n">{i + 1:02d}</span>' + (f'<span class="svc2-en" lang="en" dir="ltr">{e(en)}</span>' if en else '') + '</span>'
+                     f'<span class="svc2-body">' + (f'<span class="svc2-meta"><span class="svc2-en" lang="en" dir="ltr">{e(en)}</span></span>' if en else '') + ''
                      f'<h3>{e(title)}</h3>' + (f'<p>{e(desc)}</p>' if desc else '') + '<span class="svc2-go" aria-hidden="true">←</span></span></a></li>')
     return (f'<section class="subcats svc-cards-band svc2-band" aria-labelledby="subcats-t"><div class="wrap"><div class="subcats-head svc2-head"><span class="pband-en" lang="en" dir="ltr">OUR SERVICES</span>'
             f'<h2 id="subcats-t">התחומים שלנו ב{e(label)}</h2></div><ul class="svc2-grid count-{n}" data-rail-scroll>{"".join(cards)}</ul>{more}</div></section>')
