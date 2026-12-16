@@ -2643,3 +2643,102 @@ main :is(.work-band, .pband.dark, .clients-band, .ig-band) .sectionhead .textlin
   @keyframes tab-sheen { 0%, 78% { transform: translateY(-120%); } 100% { transform: translateY(260%); } }
 }
 @media (min-width: 768px) and (prefers-reduced-motion: reduce) { .quote-tab::before { animation: none; display: none; } }
+
+/* ===== Arrow buttons v2 (sitewide): drawn vector arrow, refined orbs, "pass-through" hover ===== */
+:root {
+  --arr-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.5 12H5M10.5 6.5 5 12l5.5 5.5'/%3E%3C/svg%3E");
+  --arr-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12H19M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
+  --arrw-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.5 12H5M10.5 6.5 5 12l5.5 5.5'/%3E%3C/svg%3E");
+  --arrw-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12H19M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
+  --arrk-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0c0e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.5 12H5M10.5 6.5 5 12l5.5 5.5'/%3E%3C/svg%3E");
+  --arrk-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0c0e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12H19M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
+  --arr-go: var(--arr-l); --arr-back: var(--arr-r); --arrw-go: var(--arrw-l); --arrk-go: var(--arrk-l); --arr-dir: -1; --arr-bg-anim: arr-bg-l;
+  --orb-ink: radial-gradient(120% 120% at 32% 18%, #3a3e46 0%, #16181c 52%, #0b0c0e 100%);
+  --orb-blue: linear-gradient(150deg, #33639c 0%, #1e3a5f 58%, #142c49 100%);
+  --orb-shadow: inset 0 1px 0 #ffffff2e, inset 0 0 0 1px #ffffff12, 0 8px 18px -10px #0b0c0eb3;
+  --orb-ease: cubic-bezier(.2,.7,.2,1);
+}
+html[dir="ltr"] { --arr-go: var(--arr-r); --arr-back: var(--arr-l); --arrw-go: var(--arrw-r); --arrk-go: var(--arrk-r); --arr-dir: 1; --arr-bg-anim: arr-bg-r; }
+
+@keyframes arr-thru {
+  0% { transform: translateX(0); opacity: 1; }
+  42% { transform: translateX(calc(var(--d, -1) * 170%)); opacity: 0; }
+  43% { transform: translateX(calc(var(--d, -1) * -170%)); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes arr-bg-l { 0% { background-position: center, center; } 42% { background-position: -22px center, center; } 43% { background-position: calc(100% + 22px) center, center; } 100% { background-position: center, center; } }
+@keyframes arr-bg-r { 0% { background-position: center, center; } 42% { background-position: calc(100% + 22px) center, center; } 43% { background-position: -22px center, center; } 100% { background-position: center, center; } }
+
+/* 1) Element arrows: hide the font glyph, draw a crisp vector arrow in currentColor */
+:is(.pc-arrow, .sc2-go, .sc-go, .fl-arrow, .press-go) { font-size: 0 !important; line-height: 0; overflow: hidden; display: grid !important; place-items: center; }
+:is(.pc-arrow, .sc2-go, .sc-go, .fl-arrow, .press-go, .rail-controls button, .rel-controls button):not(.x) { position: relative; }
+.sc-go { --arr-size: 14px; } .fl-arrow { --arr-size: 16px; } .press-go, .rel-controls button { --arr-size: 19px; }
+@media (max-width: 700px) { body.is-home .pc-arrow, .sc2-go { --arr-size: 15px; } }
+:is(.pc-arrow, .sc2-go, .sc-go, .fl-arrow, .press-go)::before,
+:is(.rail-controls, .rel-controls) button::before {
+  content: ""; position: absolute; inset: 0; display: block; width: var(--arr-size, 17px); height: var(--arr-size, 17px); margin: auto; background: currentColor;
+  -webkit-mask: var(--arr-go) center / contain no-repeat; mask: var(--arr-go) center / contain no-repeat;
+  --d: var(--arr-dir);
+}
+:is(.rail-controls, .rel-controls) button { display: grid; place-items: center; overflow: hidden; font-size: 0 !important; }
+:is(.rail-controls, .rel-controls) button > span { display: none; }
+:is(.rail-controls, .rel-controls) button[data-scroll="back"]::before { -webkit-mask-image: var(--arr-back); mask-image: var(--arr-back); --d: calc(var(--arr-dir) * -1); }
+
+/* refined outline controls (rails, press rows, sub-category list) */
+:is(.rail-controls, .rel-controls) button, .press-go, .sc-go {
+  border: 1px solid #0b0c0e29 !important; background: #ffffff8c; color: #0b0c0e;
+  box-shadow: inset 0 1px 0 #fff, 0 10px 22px -16px #0b0c0e66;
+  transition: background .45s var(--orb-ease), color .45s, border-color .45s, box-shadow .45s, transform .45s var(--orb-ease) !important;
+}
+:is(.rail-controls, .rel-controls) button:hover, :is(.rail-controls, .rel-controls) button:focus-visible {
+  background: var(--orb-ink) !important; color: #fff !important; border-color: #0b0c0e !important; box-shadow: var(--orb-shadow); transform: translateY(-2px);
+}
+:is(.rail-controls, .rel-controls) button:active { transform: scale(.95); }
+:is(.rail-controls, .rel-controls) button:focus-visible { outline: 2px solid #8fb3dc; outline-offset: 3px; }
+.ig2 .rail-controls button { border-color: #ffffff3d !important; background: #ffffff0f; color: #fff; box-shadow: inset 0 1px 0 #ffffff1f; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.ig2 .rail-controls button:hover, .ig2 .rail-controls button:focus-visible { background: #fff !important; color: #0b0c0e !important; border-color: #fff !important; box-shadow: 0 14px 30px -14px #000; }
+.press-row:hover .press-go, .press-row:focus-visible .press-go { background: #fff; color: #0b0c0e; border-color: #fff !important; transform: none; }
+.subcats-list a:hover .sc-go { background: #fff; color: #0b0c0e; border-color: #fff !important; }
+
+/* glass orbs on image cards: subtle inner highlight */
+body.is-home .pc-arrow, .sc2-go { box-shadow: inset 0 1px 0 #ffffff33, 0 10px 24px -14px #0b0c0e99; }
+
+/* mobile dock CTA orb: deep blue */
+.contact-float .fl-arrow { background: var(--orb-blue) !important; box-shadow: var(--orb-shadow); color: #fff; }
+
+/* pass-through hover on the arrow itself */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pc:hover .pc-arrow::before, .sc2:hover .sc2-go::before, .subcats-list a:hover .sc-go::before,
+  .press-row:hover .press-go::before, :is(.rail-controls, .rel-controls) button:hover::before { animation: arr-thru .62s var(--orb-ease) both; }
+}
+
+/* 2) Pill links with a round arrow ("לבלוג", "לכל המאמרים", homepage section links) */
+:is(body.is-home main, main .sectionhead) .textlink::after {
+  content: "" !important; width: 36px !important; height: 36px !important;
+  background: var(--arrw-go) center / 16px no-repeat, var(--orb-ink) !important; color: transparent !important;
+  box-shadow: var(--orb-shadow); transition: background .45s var(--orb-ease), box-shadow .45s, transform .45s var(--orb-ease) !important;
+}
+:is(body.is-home main, main .sectionhead) .textlink { padding-block: 6px !important; padding-inline: 22px 6px !important; box-shadow: inset 0 1px 0 #ffffffb3, 0 12px 26px -20px #0b0c0e73; }
+:is(body.is-home main, main .sectionhead) .textlink:hover::after { background: var(--arrw-go) center / 16px no-repeat, var(--orb-blue) !important; box-shadow: inset 0 1px 0 #ffffff33, 0 0 0 4px #8fb3dc26; transform: none !important; }
+/* dark sections: white orb with an ink arrow */
+:is(body.is-home main .pband.dark, main :is(.work-band, .pband.dark, .clients-band, .ig-band) .sectionhead) .textlink { box-shadow: inset 0 1px 0 #ffffff1a; }
+:is(body.is-home main .pband.dark, main :is(.work-band, .pband.dark, .clients-band, .ig-band) .sectionhead) .textlink::after { background: var(--arrk-go) center / 16px no-repeat, linear-gradient(180deg, #fff, #e9e6e1) !important; box-shadow: inset 0 -1px 0 #0b0c0e14, 0 8px 18px -10px #000; }
+:is(body.is-home main .pband.dark, main :is(.work-band, .pband.dark, .clients-band, .ig-band) .sectionhead) .textlink:hover::after { background: var(--arrw-go) center / 16px no-repeat, var(--orb-blue) !important; }
+
+/* 3) Blog in-text CTA line */
+.post-cta-line a::after { content: "" !important; background: var(--arrk-go) center / 17px no-repeat, linear-gradient(180deg, #fff, #ebe8e3) !important; box-shadow: inset 0 -1px 0 #0b0c0e14, 0 8px 18px -10px #000; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(body.is-home main, main .sectionhead) .textlink:hover::after, .post-cta-line a:hover::after { animation: var(--arr-bg-anim) .62s var(--orb-ease) both; transform: none !important; }
+}
+@media (max-width: 700px) {
+  :is(body.is-home main, main .sectionhead) .textlink::after { width: 32px !important; height: 32px !important; background-size: 14px, auto !important; }
+  :is(body.is-home main .pband.dark, main :is(.work-band, .pband.dark, .clients-band, .ig-band) .sectionhead) .textlink::after { background-size: 14px, auto !important; }
+}
+
+/* 4) Desktop menu drawer arrows (mobile keeps its "+") */
+@media (min-width: 861px) {
+  .dw-arrow::after { content: "" !important; inset: 0; margin: auto; width: 15px; height: 15px; background: #fff; -webkit-mask: var(--arr-go) center / contain no-repeat; mask: var(--arr-go) center / contain no-repeat; }
+  .dw-arrow { box-shadow: inset 0 1px 0 #ffffff1f; }
+  .dw-group.is-active .dw-arrow { background: #ffffff14; border-color: #ffffff4d; }
+}
